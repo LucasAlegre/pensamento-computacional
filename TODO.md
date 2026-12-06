@@ -1,0 +1,9 @@
+- Labs presenciais. Deixar claro que vale nota a entrega em aula. Sem internet e proibido usode IA.
+- Talvez os labs devam ser feito do zero, muito template eles acabam não aprendendo a fazer um código do zero. 
+- AA feita em casa ao longo do semestre, com entrega de código e relatório. Proibido uso de IA.
+- Precis de uma grande motivação para mostrar para eles que usar IA para programar no primeiro semestre é uma péssima ideia, mas que eles precisam aprender a programar do zero antes de usar IA.
+  - Quem usar IA vai ser substituído.
+  - 
+- Mais aulas em laboratório, menos slides e mais live coding.
+- Slides GTA
+- processo de aprendizagem tem que contar com pratica em casa! 
