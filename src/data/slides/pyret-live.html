@@ -31,6 +31,7 @@ async function abrir(box, botao) {
     const embed = await makeEmbedConfig({
       container: editor,
       src: `${EDITOR_URL}editor.embed.html`,
+      compiler: "ts", // ver vendor/pyret-ts/README.md
       state: {
         editorContents: codigoDo(box),
         replContents: "",

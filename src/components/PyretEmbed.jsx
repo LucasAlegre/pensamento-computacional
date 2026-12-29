@@ -19,6 +19,8 @@ const PyretEmbed = ({ code = "", height }) => {
                     await makeEmbedConfig({
                         container: containerRef.current,
                         src: EDITOR_URL,
+                        // Compilador TypeScript: carrega mais rápido (ver vendor/pyret-ts/README.md)
+                        compiler: 'ts',
                         state: {
                             editorContents: code,
                             replContents: "",

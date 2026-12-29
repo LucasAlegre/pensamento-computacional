@@ -37,5 +37,9 @@ mkdirSync(join(destino, 'js'), { recursive: true });
 for (const arquivo of arquivos) {
   cpSync(join(pacote, 'build/web', arquivo), join(destino, arquivo), { recursive: true });
 }
+// Compilador TypeScript (`compiler: "ts"`), que o pacote do npm não inclui.
+for (const arquivo of ['cpo-main-ts.jarr.gz.js', 'ts-compiler.gz.js']) {
+  cpSync(join(raiz, 'vendor/pyret-ts', arquivo), join(destino, 'js', arquivo));
+}
 // Biblioteca que cria o iframe, usada pelos slides (o site a importa do pacote).
 cpSync(join(pacote, 'pyret.js'), join(destino, 'pyret.js'));
