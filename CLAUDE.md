@@ -27,7 +27,7 @@ There is no test suite. Pushing to `main` deploys automatically (`.github/workfl
 Pages load content with `import.meta.glob(..., { query: '?raw', eager: true })` or `?raw` imports, so Markdown and `.arr` files become strings in the JS bundle. Adding or editing a content file needs no code change as long as it matches an existing glob.
 
 ### Pyret rendering
-`src/components/PyretEmbed.jsx` wraps `@ironm00n/pyret-embed` (an iframe of code.pyret.org). Every Markdown renderer (`LabPage`, `ExerciseItem`, `Learning`, `DataTypes`, `PyretStyleGuide`) overrides ReactMarkdown's `code` component so that a fenced block tagged `pyret` becomes a live editor. Fence metadata `height=N` sets the editor height in pixels; without it, the height is computed from the line count. Markdown is rendered with `remark-math`/`rehype-katex` (LaTeX via `$...$`) and `remark-gfm`. The lab and topic pages also use `rehype-raw`, so raw HTML (`<img>`, `<br>`) works there.
+`src/components/PyretEmbed.jsx` wraps `pyret-embed` (version pinned in `package.json`), which opens the Pyret editor in an iframe. The editor is self-hosted: `scripts/copia-editor-pyret.mjs` copies the needed files from the package to `public/pyret-editor/` (gitignored) before `npm run dev` and `npm run build`. Always pass `src`; the package default points to a Heroku server that has gone down. The slides (`pyret-live.html`) load the same copy. Every Markdown renderer (`LabPage`, `ExerciseItem`, `Learning`, `DataTypes`, `PyretStyleGuide`) overrides ReactMarkdown's `code` component so that a fenced block tagged `pyret` becomes a live editor. Fence metadata `height=N` sets the editor height in pixels; without it, the height is computed from the line count. Markdown is rendered with `remark-math`/`rehype-katex` (LaTeX via `$...$`) and `remark-gfm`. The lab and topic pages also use `rehype-raw`, so raw HTML (`<img>`, `<br>`) works there.
 
 ### Labs (`/labs/:semesterId/:labId`)
 - `src/data/labsConfig.js` lists the semesters (newest first) and their labs. It drives `/labs`.
@@ -67,15 +67,15 @@ All exercises live in a single file, `src/data/exercises.md`. `src/utils/loadExe
 ### Topic pages
 Each topic is a hand-wired page. `Learning.jsx`, `DataTypes.jsx` and `PyretStyleGuide.jsx` each render one file from `src/data/topics/*.md`, with a duplicated ReactMarkdown setup and a `TableOfContents` sidebar (which scrapes `h2`/`h3` from the DOM). `Functions.jsx` is inline JSX. To add a topic, you need a page component, a route in `App.jsx`, a dropdown link in `components/Layout.jsx` and a card in `pages/Topics.jsx`.
 
-### Lecture slides and the Turma C schedule (`/turma-c`)
-- `src/data/slides/aulaNN-*.qmd` are Quarto revealjs decks, numbered by the 2026/2 schedule. `npm run slides` (needs `quarto`) renders them into `public/slides/`, which Vite publishes as static files. The deploy workflow installs Quarto (version pinned in `deploy.yml`) and runs `npm run slides` before the build, so `public/slides/` is gitignored: commit only the sources in `src/data/slides/`. Run `npm run slides` locally only to preview decks with `npm run dev`.
+### Lecture slides and the Turma B schedule (`/turma-b`)
+- `src/data/slides/aulaNN-*.qmd` are Quarto revealjs decks, numbered by the class number (`aula`) in the schedule, which is the same in 2026/2 and 2027/1. `npm run slides` (needs `quarto`) renders them into `public/slides/`, which Vite publishes as static files. The deploy workflow installs Quarto (version pinned in `deploy.yml`) and runs `npm run slides` before the build, so `public/slides/` is gitignored: commit only the sources in `src/data/slides/`. Run `npm run slides` locally only to preview decks with `npm run dev`.
 - Shared deck files in `src/data/slides/`:
   - `metropolis.scss`: a verbatim copy of the instructor's PAA theme.
-  - `pensamento.scss`: course helpers and the Pyret Light colors.
+  - `pensamento.scss`: course helpers, the Pyret Light colors and the semantic components: `.problema` (needs `data-nome`; children `.objetivo`, `.restricoes`, `.entrada`, `.saida`), `.definicao`, `.quadro`, `svg.diagrama-funcao` (function decomposition), `.registro`, and code sizes `.codigo-m/-p/-pp/-ppp`. Decks say what an element is; colors and borders live only here. Decks 01–16 use these components; decks 17–27 still use older markup (`.ficha`, per-deck colors).
   - Per-deck extras: `aulaNN.scss`.
   - Pyret support: `pyret.xml` (Pandoc highlighting and line structure), `pyret-highlight.html` + `pyret-mode.js` (CodeMirror tokenizer, a verbatim copy of code.pyret.org's `pyret-light-theme/pyret.js`), and `pyret-live.html` (the click-to-run editor in `.pyret-live` blocks).
-- Lectures not yet converted are linked as PDFs from `public/slides-pdf/`. The originals live in `src/data/slides/pptx/`, which is gitignored (local only).
-- `src/data/cronogramaTurmaC.js` holds the schedule rendered by `pages/TurmaC.jsx`. The page is specific to Turma C (Prof. Lucas Nunes Alegre), so the schedule lives on this page (linked from the navbar) and not on the home page.
+- All lectures are Quarto decks. The old PDFs in `public/slides-pdf/` are no longer linked. The original PowerPoint files live in `src/data/slides/pptx/`, which is gitignored (local only).
+- `src/data/cronogramaTurmaB.js` holds the schedule rendered by `pages/TurmaB.jsx`. The page is specific to Turma B (Prof. Lucas Nunes Alegre), so the schedule lives on this page (linked from the navbar) and not on the home page.
 
 ### Not part of the site
 - `src/data/codigos-aulas/`: lecture code archive. It is not imported anywhere.

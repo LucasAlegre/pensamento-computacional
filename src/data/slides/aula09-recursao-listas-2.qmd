@@ -1,0 +1,1170 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 09 – Definições Locais e Recursão e Listas II"
+subtitle: "Aula 09 – Definições Locais e Recursão e Listas II"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides parcialmente baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+# Definições Locais
+
+## Linguagem
+
+- O objetivo de uma linguagem é [transmitir informação]{.azul}.
+
+<br>
+
+::: {.fragment}
+- Para se construir uma linguagem são necessários:
+  - [Símbolos]{.azul}
+  - [Sintaxe]{.azul}
+  - [Semântica]{.azul}
+:::
+
+## Símbolos
+
+- Quando escrevemos um texto, usamos os [símbolos]{.azul} permitidos pela linguagem que estamos utilizando…
+
+## Sintaxe
+
+::: {.incremental}
+- Para escrever as frases, seguimos [as regras da sintaxe da linguagem]{.azul}, que dizem como devem ser formadas as sentenças.
+
+- Em linguagem natural, as frases tendem a ter muitas palavras (não se concentrando estritamente na essência a ser transmitida).
+
+- Linguagens de programação tendem a ser muito mais objetivas.
+:::
+
+## Semântica
+
+- [Semântica]{.azul} é o significado das palavras ou símbolos de uma linguagem.
+
+:::: {.columns style="text-align: center;"}
+::: {.column width="33%"}
+![](images/aula09/semantica-casa.png){.nostretch fig-alt="Desenho de uma casa." height=110px}
+
+[casa]{.vermelho .forte}
+:::
+::: {.column width="33%"}
+![](images/aula09/semantica-saudade.png){.nostretch fig-alt="Uma nuvem vazia: saudade não tem um desenho óbvio." height=110px}
+
+[saudade]{.vermelho .forte}
+:::
+::: {.column width="33%"}
+![](images/aula09/semantica-escolha.png){.nostretch fig-alt="Boneco pensativo diante de um caminho que se divide em várias setas." height=110px}
+
+[escolha]{.vermelho .forte}
+:::
+::::
+
+::: {.fragment}
+- Novos símbolos podem ser criados, e sua semântica definida:
+  - "Sepá"
+  - Internet
+  - `MESA = circle(200, "solid", "lightgray")`{.pyret}
+:::
+
+## Execução de Programas
+
+::: {.incremental}
+- Para entender um texto, precisamos conhecer a [semântica]{.azul} de todas as palavras usadas no [texto]{.azul}.
+
+- Para executar um programa, o computador precisa entender a [semântica]{.azul} de todas as palavras usadas no [programa]{.azul}.
+:::
+
+::: {.fragment}
+[P.]{.azul} Como o computador faz isso?
+:::
+
+::: {.incremental}
+- O computador guarda uma tabela com as palavras conhecidas e seu significado (como um dicionário).
+
+- Essa lista pode ser modificada durante a execução de um programa…
+:::
+
+## Tabela de Nomes
+
+| Nome                | Tipo      | Valor (significado)                     |
+|:--------------------|:----------|:----------------------------------------|
+| `false`{.pyret}     | constante | Valor lógico "falso"                    |
+| `num-sqr`{.pyret}   | função    | Função que eleva um número ao quadrado  |
+| `circle`{.pyret}    | função    | Função que gera a imagem de um círculo  |
+
+<br>
+
+- Em Pyret, estes nomes são [pré-definidos]{.azul}, sua semântica está embutida no processador da linguagem.
+- Mas podemos definir novos nomes!
+
+## Definindo Nomes
+
+- Novos nomes podem ser criados, e sua semântica definida:
+
+::: {.codigo-m}
+```pyret
+PI = 3.14
+MESA = circle(200, "solid", "lightgray")
+fun media(a :: Number, b :: Number) -> Number:
+  doc: "Dados dois números, retorna a média entre eles."
+  (a + b) / 2
+end
+```
+
+::: {style="font-size: 0.85em; margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `PI`{.pyret}     | constante | 3.14                                     |
++------------------+-----------+------------------------------------------+
+| `MESA`{.pyret}   | constante | Imagem de um círculo cinza de raio 200   |
++------------------+-----------+------------------------------------------+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+:::
+:::
+
+## Exemplo
+
+```{.pyret code-line-numbers="1-3"}
+fun media(a :: Number, b :: Number) -> Number:
+  (a + b) / 2
+end
+
+media(2, 4)
+```
+
+::: {style="margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+:::
+
+## Exemplo
+
+```{.pyret code-line-numbers="5"}
+fun media(a :: Number, b :: Number) -> Number:
+  (a + b) / 2
+end
+
+media(2, 4)
+```
+
+::: {style="margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+| `a`{.pyret}      | constante | 2                                        |
++------------------+-----------+------------------------------------------+
+| `b`{.pyret}      | constante | 4                                        |
++------------------+-----------+------------------------------------------+
+:::
+
+## Exemplo
+
+```{.pyret code-line-numbers="6"}
+fun media(a :: Number, b :: Number) -> Number:
+  (a + b) / 2
+end
+
+media(2, 4)
+>> 3
+```
+
+::: {style="margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+:::
+
+<br>
+
+- As constantes `a`{.pyret} e `b`{.pyret} só existem durante a execução da função `media`{.pyret}!
+
+
+## Definições Locais
+
+Muitas vezes, dentro do escopo de uma definição, podemos dar nomes a algumas expressões, com o objetivo de:
+
+- [Tornar a definição mais organizada]{.azul .forte}
+
+- [Legível]{.azul .forte}
+
+- [Evitar a repetição de cálculos]{.azul .forte}.
+
+## Exemplo
+
+Como calcular as raízes de uma equação de segundo grau?
+
+1. Calcula-se o discriminante $\Delta = b^2 - 4ac$
+
+2. Temos 3 casos:
+   - se $\Delta < 0$, não há raízes
+   - se $\Delta = 0$, há uma raiz, dada por $x = \dfrac{-b}{2a}$
+   - se $\Delta > 0$, há duas raízes: $x' = \dfrac{-b + \sqrt{\Delta}}{2a} \quad x'' = \dfrac{-b - \sqrt{\Delta}}{2a}$
+
+<br>
+
+[P.]{.azul} Por que usamos o $\Delta$? Qual o seu papel?
+
+## Exemplo
+
+::: {.codigo-p}
+```{.pyret .code-overflow-wrap code-line-numbers="4,5,7,8"}
+fun raizes(a :: Number, b :: Number, c :: Number) -> List<Number>:
+  doc: "Dado os coeficientes de uma equação quadrática, retorna as suas raízes."
+  ask:
+  | (num-sqr(b) - ((4 * a) * c)) < 0 then: empty # lista vazia
+  | (num-sqr(b) - ((4 * a) * c)) == 0 then: [list: ((0 - b) / (2 * a))]
+  | otherwise:
+    [list:  ((0 - b) + num-sqrt(num-sqr(b) - ((4 * a) * c))) / (2 * a),
+            ((0 - b) - num-sqrt(num-sqr(b) - ((4 * a) * c))) / (2 * a)]
+  end
+end
+```
+:::
+
+- A expressão para computar o [delta]{.verde} é utilizada várias vezes na definição da função.
+
+## Exemplo
+
+::: {.codigo-p}
+```{.pyret .code-overflow-wrap code-line-numbers="1-17|3|5-16"}
+fun raizes(a :: Number, b :: Number, c :: Number) -> List<Number>:
+  doc: "Dado os coeficientes de uma equação quadrática, retorna as suas raízes."
+  delta = num-sqr(b) - ((4 * a) * c)
+
+  ask:
+  # Se delta é menor que zero, devolver a lista vazia (não tem raízes)
+  | delta < 0 then: empty
+
+  # Se delta é igual a zero, devolver uma lista com a raiz única
+  | delta == 0 then: [list: ((0 - b) / (2 * a))]
+
+  # Se delta é maior que zero, devolver a lista com as duas raízes
+  | otherwise:
+    [list: ((0 - b) + num-sqrt(delta)) / (2 * a),
+           ((0 - b) - num-sqrt(delta)) / (2 * a)]
+  end
+end
+```
+:::
+
+::: {.fragment}
+- Linha 3: [definição local]{.vermelho .forte}
+
+- Linhas 5 a 16: [expressão]{.azul .forte}
+:::
+
+## Exemplo
+
+::: {.pyret-live .codigo-p data-height="520"}
+```{.pyret .code-overflow-wrap}
+fun raizes(a :: Number, b :: Number, c :: Number) -> List<Number>:
+  doc: "Dado os coeficientes de uma equação quadrática, retorna as suas raízes."
+  delta = num-sqr(b) - ((4 * a) * c)
+  menos-b = (0 - b)
+
+  ask:
+  # Se delta é menor que zero, devolver a lista vazia (não tem raízes)
+  | delta < 0 then: empty
+
+  # Se delta é igual a zero, devolver uma lista com a raiz única
+  | delta == 0 then: [list: (menos-b / (2 * a))]
+
+  # Se delta é maior que zero, devolver a lista com as duas raízes
+  | otherwise:
+    [list: (menos-b + num-sqrt(delta)) / (2 * a),
+           (menos-b - num-sqrt(delta)) / (2 * a)]
+  end
+end
+```
+:::
+
+- Linhas 3 e 4: [definições locais]{.vermelho .forte}
+
+- Linhas 6 a 17: [expressão]{.azul .forte}
+
+## Exemplo
+
+::: {.codigo-p}
+```{.pyret .code-overflow-wrap}
+fun cria-carta(nome :: String, tipo :: String) -> Image:
+    doc: "Dado o nome do Pokemon e o tipo da carta, devolve uma imagem com a carta montada."
+
+    # Coloca a borda sobre a carta
+    overlay-align("center", "center",
+        # Coloca o nome no topo da carta
+        overlay-align("middle", "top",
+            text(nome, 20, "black"),
+            # Coloca o tipo na parte inferior da carta
+            overlay-align("middle", "bottom",
+                text(tipo, 20, "black"),
+                # Coloca o fundo da carta
+                overlay(
+                    # Coloca a imagem do pokemon sobre o círculo branco
+                    overlay(
+                        seleciona-imagem-pokemon(nome),
+                        circle(60, "solid", "white")),
+                    seleciona-fundo(tipo)))),
+    BORDA)
+end
+```
+:::
+
+## Exemplo
+
+::: {.codigo-p}
+```{.pyret .code-overflow-wrap}
+fun cria-carta-v2(nome :: String, tipo :: String) -> Image:
+    doc: "Dado o nome do Pokemon e o tipo da carta, devolve uma imagem com a carta montada."
+
+    # Definições Locais:
+    # Gera imagem do pokemon sobre o círculo
+    pokemon-sobre-circulo = overlay(seleciona-imagem-pokemon(nome), circle(60, "solid", "white"))
+    # Gera fundo com o pokemon
+    fundo-com-pokemon = overlay(pokemon-sobre-circulo, seleciona-fundo(tipo))
+    # Gera carta com o tipo
+    carta-com-tipo = overlay-align("middle", "bottom", text(tipo, 20, "black"), fundo-com-pokemon)
+    # Gera carta com o nome
+    carta-com-nome = overlay-align("middle", "top", text(nome, 20, "black"), carta-com-tipo)
+    # Gera carta final com a borda
+    carta-final = overlay-align("center", "center", carta-com-nome, BORDA)
+
+    # Expressão:
+    carta-final
+end
+```
+:::
+
+# Listas
+
+## Listas {.hide-header}
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 14px;"}
+![](images/aula09/lista-compras.jpg){.nostretch fig-alt="Lista de compras escrita à mão." height=310px}
+
+![](images/aula09/lista-musicas.jpg){.nostretch fig-alt="Lista de músicas em um aplicativo de streaming." height=310px}
+
+![](images/aula09/feed-rede-social.jpg){.nostretch fig-alt="Feed de uma rede social no celular, com uma lista de postagens." height=310px}
+:::
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 14px;"}
+![](images/aula09/carrinho-compras.jpg){.nostretch fig-alt="Carrinho de uma loja virtual, com a lista de produtos escolhidos." height=290px}
+
+![](images/aula09/lista-contatos.jpg){.nostretch fig-alt="Lista de contatos no celular." height=290px}
+
+![](images/aula09/cardapio.jpg){.nostretch fig-alt="Cardápio de um café escrito em um quadro na calçada." height=290px}
+:::
+
+## Lista
+
+::: {.incremental}
+- Uma lista é uma [estrutura fundamental na computação]{.azul} usada para agrupar elementos.
+
+- Possui [tamanho indeterminado]{.vermelho};
+
+- Não se pode acessar qualquer elemento diretamente;
+  - [É necessário percorrer a partir do primeiro elemento]{.vermelho}.
+
+- [Ordem:]{.azul} Os elementos [têm ordem definida]{.vermelho} (primeiro, segundo, último).
+
+- [Tipagem Homogênea:]{.azul} Todos os elementos de uma mesma lista são do [mesmo tipo]{.vermelho}.
+
+- [Dado Anônimo:]{.azul} A lista em si não diz "o que" ela representa (ex: idades? preços?). Você, como programador(a), é quem dá o [contexto]{.vermelho}.
+:::
+
+## Indução e Recursão
+
+![](images/aula09/moeda-inducao-recursao.jpg){.nostretch fig-align="center" fig-alt="Duas moedas de um real sobrepostas: em uma está escrito INDUÇÃO, na outra RECURSÃO." width=640px}
+
+## Recursão
+
+[Ideia geral:]{.azul}
+
+- Se o problema for trivial, [resolva-o]{.azul}; [(fim)]{.vermelho}
+
+- Caso contrário:
+  - [Quebre/decomponha]{.azul} o problema
+  - [Assuma que os problemas menores estão solucionados]{.azul}
+  - [Combine]{.azul} as soluções
+
+## Conjunto Naturais
+
+O conjunto dos [números naturais]{.azul} pode ser definido pelas 3 regras a seguir:
+
+::: {.quadro}
+[R1.]{.azul} $0 \in \mathbb{N}$ [(caso base)]{.vermelho .forte .italico}
+
+[R2.]{.azul} Se $n \in \mathbb{N}$, o sucessor de $n$ pertence a $\mathbb{N}$ [(passo)]{.verde .forte .italico}
+
+[R3.]{.azul} Somente elementos obtidos a partir das regras R1 e R2 pertencem a $\mathbb{N}$ [(exclusão)]{.azul .forte .italico}
+:::
+
+## Conjunto [NumList]{.roxo}
+
+O conjunto das Listas de Números pode ser definido pelas 3 regras a seguir:
+
+::: {.quadro}
+[R1.]{.azul} `nl-empty`{.pyret} $\in$ [NumList]{.roxo} [(caso base)]{.vermelho .forte .italico}
+
+[R2.]{.azul} Se $n \in$ [Number]{.roxo} e $l \in$ [NumList]{.roxo}, então `nl-link(n, l)`{.pyret} $\in$ [NumList]{.roxo} [(passo)]{.verde .forte .italico}
+
+[R3.]{.azul} Somente elementos obtidos a partir das regras R1 e R2 pertencem a [NumList]{.roxo} [(exclusão)]{.azul .forte .italico}
+:::
+
+::: {.codigo-m}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+    # first é o primeiro número da lista, rest é o restante da lista
+end
+```
+:::
+
+## Dado vs. Programa
+
+:::: {.columns .codigo-m}
+::: {.column width="44%"}
+```pyret
+data NumList:
+  | nl-empty
+
+  | nl-link(
+      first :: Number,
+      rest :: NumList)
+end
+```
+:::
+::: {.column width="56%"}
+```pyret
+cases (NumList) nl:
+  | nl-empty => <expressão>
+
+  | nl-link(f, r) => <expressão>
+
+
+end
+```
+:::
+::::
+
+## Expressão `cases`{.pyret}
+
+Em Pyret, distinguimos as variantes de um dado condicional com a expressão `cases`{.pyret}:
+
+```pyret
+cases (NumList) nl:
+  | nl-empty => <expressão>
+  | nl-link(f, r) => <expressão>
+end
+```
+
+- [nl]{.verde} é uma expressão que avalia para um valor do tipo [NumList]{.roxo}
+
+- `f`{.pyret} e `r`{.pyret} são nomes dados para os atributos `first`{.pyret} e `rest`{.pyret}
+
+- O lado direito de todo "`=>`{.pyret}" é uma expressão
+
+## Listas - Sintaxe
+
+- Podemos usar a notação `[list: a, b, c]`{.pyret} para criar valores do tipo [List]{.roxo}.
+
+- Exemplos práticos:
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap}
+[list: 10, -1, 5, 2.3]  # (Lista de Números)
+
+[list: "maçã", "banana", "uva"]  # (Lista de Strings)
+
+shopping = [list: "pão", "leite"]  # Dando nome a uma lista
+
+[list: ]  # ou
+empty  # (Uma lista vazia. Pode parecer inútil agora, mas será muito importante depois!)
+```
+:::
+
+## Criando Listas
+
+A expressão `[list: ]`{.pyret} é apenas uma [sintaxe alternativa]{.azul} para `empty`{.pyret} e `link`{.pyret}:
+
+::: {.pyret-live .codigo-m data-height="430"}
+```pyret
+check:
+    empty is [list: ]
+
+    link(1, link(2, link(3, empty))) is [list: 1, 2, 3]
+
+    link("a", link("b", link("c", empty))) is [list: "a", "b", "c"]
+end
+```
+:::
+
+- Para criar [funções que operam sobre listas]{.azul}, precisaremos decompor listas usando `empty`{.pyret} e `link`{.pyret}!
+
+## Tipo Lista Pré-Definido
+
+- Em Pyret, o tipo [List]{.roxo} já é pré-definido:
+
+::: {.codigo-m}
+```pyret
+data List<T>:
+  | empty      # Caso Base
+
+  | link(first :: T, rest :: List<T>)  # Passo
+end
+```
+:::
+
+- Na definição acima, <[T]{.roxo}> indica que podemos criar listas de qualquer tipo [T]{.roxo}!
+
+::: {.codigo-m}
+```pyret
+l1 :: List<String> = [list: "a", "b", "c"]
+
+l2 :: List<Number> = [list: 1, 2, 3, 4, 5]
+
+l3 :: List<Boolean> = [list: true, false, true]
+```
+:::
+
+# Recursão Estrutural
+
+## Expressão `cases`{.pyret}
+
+Em Pyret, distinguimos as variantes de um dado condicional com a expressão `cases`{.pyret}:
+
+```pyret
+cases (Tipo) e:
+  | variante-1(x, y) => <expressão>
+  | ...
+  | variante-n(x, y, z) => <expressão>
+end
+```
+
+- [e]{.verde} é uma expressão que avalia para um valor do tipo [Tipo]{.roxo}
+
+- Primeiro, [e]{.verde} é avaliado e é checado se [e]{.verde} é do tipo [Tipo]{.roxo}. Se não for, [erro de execução]{.vermelho}.
+
+- Se é do [Tipo]{.roxo}, checa qual variante, e retorna a expressão à direita do `=>`{.pyret} correspondente.
+
+## Modelo da solução
+
+::: {.modelo-recursivo}
+::: {.trivial}
+se [problema trivial?]{.cond} [solução do problema trivial]{.res}
+:::
+
+::: {.dificil}
+se [problema difícil?]{.cond}
+
+[gerar problema menor 1]{.sub} [![](images/aula09/varinha-magica.png){.nostretch fig-alt="Varinha mágica: assumimos que o problema menor já está resolvido." height=28px} solução do problema menor 1]{.sol}
+
+[…]{.sub} […]{.sol}
+
+[gerar problema menor n]{.sub} [![](images/aula09/varinha-magica.png){.nostretch fig-alt="Varinha mágica: assumimos que o problema menor já está resolvido." height=28px} solução do problema menor n]{.sol}
+
+[combinar soluções]{.comb}
+:::
+:::
+
+::: {.quadro}
+Os subproblemas são instâncias menores do problema original
+:::
+
+## Template para Recursão de Listas
+
+```pyret
+fun num-list-fun(nl :: NumList) -> ???:
+  cases (NumList) nl:
+    | nl-empty => ...
+
+    | nl-link(first, rest) =>
+      ... first ...
+      ... num-list-fun(rest) ...
+  end
+end
+```
+
+- Ler: [https://dcic-world.org/2025-08-27/recursive-data.html](https://dcic-world.org/2025-08-27/recursive-data.html#%28part._.The_.Design_.Recipe%29)
+
+## Contem 7
+
+::: {.modelo-recursivo}
+::: {.trivial}
+se [lista vazia]{.cond} [falso]{.res}
+:::
+
+::: {.dificil}
+se [`link(first, rest)`{.pyret}]{.cond}
+
+[`first`{.pyret}]{.sub} [verificar se `== 7`{.pyret}]{.sol}
+
+[`rest`{.pyret}]{.sub} [verificar se contém 7]{.sol}
+
+[[1]{.n} ou [2]{.n}]{.comb}
+:::
+:::
+
+## Contem 7
+
+::: {.pyret-live .codigo-p data-height="560"}
+::: {style="display: none;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+  cases (NumList) nl:
+    # Se a lista for vazia, ela não contém o número 7
+    | nl-empty => false
+    # Se a lista não for vazia:
+    | nl-link(first, rest) =>
+        # Se o primeiro número da lista for 7, então retorna true
+        if first == 7:
+            true
+        # Se não, verificar se o resto da lista contém o número 7
+        else:
+            contem-7(rest)
+        end
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+end
+```
+:::
+
+# Recursão Estrutural para Transformar Listas
+
+## Transformando Listas
+
+- Na função [contem-7]{.azul}, processamos uma [NumList]{.roxo} sem modificá-la.
+
+- Vamos fazer uma função que aplica uma [transformação em cada elemento da lista]{.azul}!
+
+::: {.problema data-nome="dobro"}
+[Dada uma lista de números, retorna uma lista com todos os números dobrados.]{.objetivo}
+
+[Uma lista de números.]{.entrada}
+
+[Uma lista de números com todos os números multiplicados por 2.]{.saida}
+:::
+
+## dobro
+
+::: {.modelo-recursivo}
+::: {.trivial}
+se [[lista vazia]{.fragment fragment-index="1"}]{.cond} [[lista vazia]{.fragment fragment-index="2"}]{.res}
+:::
+
+::: {.dificil}
+se [[`link(first, rest)`{.pyret}]{.fragment fragment-index="3"}]{.cond}
+
+[[`first`{.pyret}]{.fragment fragment-index="5"}]{.sub} [[`* 2`{.pyret}]{.fragment fragment-index="6"}]{.sol}
+
+[[`rest`{.pyret}]{.fragment fragment-index="7"}]{.sub} [[dobro]{.fragment fragment-index="8"}]{.sol}
+
+[[`link`{.pyret}]{.fragment fragment-index="4"}]{.comb}
+:::
+:::
+
+## Dobro
+
+:::: {.columns .codigo-p}
+::: {.column width="37%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 470 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função dobro aberta: se nl é vazia, nl-empty; caso contrário, nl-link de 2 vezes o first de nl com dobro do rest de nl.">
+<defs><marker id="dobro-df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="12" y="90" width="446" height="430" rx="18"/><rect class="aba" x="2" y="70" width="83.5" height="40" rx="6"/><text class="aba-nome" x="43.75" y="90">dobro</text>
+<text x="235.0" y="20"><tspan class="var">nl</tspan><tspan class="tipo"> :: NumList</tspan></text>
+<text class="tipo" x="235.0" y="582">NumList</text>
+<rect class="ramo" x="24" y="130" width="120" height="360" rx="6"/>
+<rect class="cond" x="24" y="130" width="120" height="74" rx="6"/><text class="cond-nome" x="84" y="155">nl é</text><text class="cond-nome" x="84" y="179">vazia?</text>
+<text class="valor" x="84" y="285">nl-empty</text>
+<polyline class="seta" points="84,302 84,488" marker-end="url(#dobro-df)"/>
+<rect class="ramo" x="148" y="130" width="298" height="360" rx="6"/>
+<rect class="cond" x="148" y="130" width="298" height="74" rx="6"/><text class="cond-nome" x="297" y="167">caso contrário</text>
+<text class="var" x="238" y="228">nl</text>
+<polyline class="seta" points="238,241 238,262" marker-end="url(#dobro-df)"/>
+<rect class="op" x="190" y="262" width="96" height="42" rx="6"/><text class="op-nome" x="238" y="283">first</text>
+<text class="var" x="372" y="228">nl</text>
+<polyline class="seta" points="372,241 372,262" marker-end="url(#dobro-df)"/>
+<rect class="op" x="324" y="262" width="96" height="42" rx="6"/><text class="op-nome" x="372" y="283">rest</text>
+<rect class="op" x="190" y="337" width="96" height="42" rx="6"/><text class="op-nome" x="238" y="358">*</text>
+<rect class="op" x="324" y="337" width="96" height="42" rx="6"/><text class="op-nome" x="372" y="358">dobro</text>
+<polyline class="seta" points="238,304 238,337" marker-end="url(#dobro-df)"/>
+<polyline class="seta" points="372,304 372,337" marker-end="url(#dobro-df)"/>
+<text class="valor" x="166" y="325">2</text>
+<polyline class="seta" points="174,333 190,345" marker-end="url(#dobro-df)"/>
+<rect class="op" x="250" y="414" width="110" height="42" rx="6"/><text class="op-nome" x="305" y="435">nl-link</text>
+<polyline class="seta" points="238,379 278,414" marker-end="url(#dobro-df)"/>
+<polyline class="seta" points="372,379 332,414" marker-end="url(#dobro-df)"/>
+<polyline class="seta" points="305,456 305,488" marker-end="url(#dobro-df)"/>
+<polyline class="seta" points="235,36 235,129" marker-end="url(#dobro-df)"/>
+<polyline class="seta" points="235,490 235,566" marker-end="url(#dobro-df)"/>
+</svg>
+```
+:::
+::: {.column width="63%"}
+:::: {.pyret-live data-height="520"}
+::: {style="display: none;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun dobro(nl :: NumList) -> NumList:
+  doc: "Dado uma lista de números, devolve uma nova lista com o dobro de cada número."
+  cases (NumList) nl:
+    # Se a lista é vazia
+    | nl-empty =>
+        nl-empty
+    # Se a lista é não vazia
+    | nl-link(first, rest) =>
+        nl-link(          # "Linka"
+            2 * first,    # o dobro do primeiro
+            dobro(rest))  # resto da lista dobrada
+  end
+where:
+  dobro(nl-empty) is nl-empty
+  dobro(nl-link(1, nl-empty)) is nl-link(2, nl-empty)
+  dobro(nl-link(2, nl-link(3, nl-empty))) is nl-link(4, nl-link(6, nl-empty))
+end
+```
+::::
+:::
+::::
+
+# Recursão Estrutural para Filtrar Listas
+
+## Filtrando Listas
+
+- E se quisermos filtrar/remover determinados elementos de uma lista?
+
+- Vamos fazer uma função que mantém apenas os números positivos de uma lista.
+
+::: {.problema data-nome="Filtra Positivos"}
+[Dada uma lista de números, retorna a lista apenas com números positivos.]{.objetivo}
+
+[Uma lista de números.]{.entrada}
+
+[Uma lista de números apenas com os números positivos da lista de entrada.]{.saida}
+:::
+
+## Filtra Positivos
+
+::: {.modelo-recursivo}
+::: {.trivial}
+se [[lista vazia]{.fragment fragment-index="1"}]{.cond} [[lista vazia]{.fragment fragment-index="2"}]{.res}
+:::
+
+::: {.dificil}
+se [[`link(first, rest)`{.pyret}]{.fragment fragment-index="3"}]{.cond}
+
+[[`first`{.pyret}]{.fragment fragment-index="4"}]{.sub} [[manter `first`{.pyret} se positivo]{.fragment fragment-index="5"}]{.sol}
+
+[[`rest`{.pyret}]{.fragment fragment-index="6"}]{.sub} [[filtrar positivos]{.fragment fragment-index="7"}]{.sol}
+
+[[`link`{.pyret}]{.fragment fragment-index="8"}]{.comb}
+:::
+:::
+
+## Positivos
+
+:::: {.columns .codigo-p}
+::: {.column width="42%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 530 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função positivos aberta: se nl é vazia, empty; se o primeiro número de nl é positivo, link de first com positivos do rest; caso contrário, positivos do rest.">
+<defs><marker id="positivos-df" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="12" y="90" width="506" height="430" rx="18"/><rect class="aba" x="2" y="70" width="129.5" height="40" rx="6"/><text class="aba-nome" x="66.75" y="90">positivos</text>
+<text x="266" y="20"><tspan class="var">nl</tspan><tspan class="tipo"> :: List&lt;Number&gt;</tspan></text>
+<text class="tipo" x="266" y="582">List&lt;Number&gt;</text>
+<rect class="ramo" x="24" y="130" width="92" height="360" rx="6"/>
+<rect class="cond" x="24" y="130" width="92" height="84" rx="6"/><text class="cond-nome" x="70" y="160">nl é</text><text class="cond-nome" x="70" y="184">vazia?</text>
+<text class="valor" x="70" y="285">empty</text>
+<polyline class="seta" points="70,302 70,488" marker-end="url(#positivos-df)"/>
+<rect class="ramo" x="120" y="130" width="232" height="360" rx="6"/>
+<rect class="cond" x="120" y="130" width="232" height="84" rx="6"/><text class="cond-nome" x="236" y="160">o primeiro número</text><text class="cond-nome" x="236" y="184">de nl é positivo?</text>
+<rect class="ramo" x="356" y="130" width="150" height="360" rx="6"/>
+<rect class="cond" x="356" y="130" width="150" height="84" rx="6"/><text class="cond-nome" x="431" y="160">caso</text><text class="cond-nome" x="431" y="184">contrário</text>
+<text class="var" x="170" y="238">nl</text>
+<polyline class="seta" points="170,250 170,270" marker-end="url(#positivos-df)"/>
+<rect class="op" x="131" y="271" width="78" height="38" rx="6"/><text class="op-nome" x="170" y="290">first</text>
+<text class="var" x="284" y="238">nl</text>
+<polyline class="seta" points="284,250 284,270" marker-end="url(#positivos-df)"/>
+<rect class="op" x="245" y="271" width="78" height="38" rx="6"/><text class="op-nome" x="284" y="290">rest</text>
+<polyline class="seta" points="284,309 284,338" marker-end="url(#positivos-df)"/>
+<rect class="op" x="226" y="339" width="116" height="38" rx="6"/><text class="op-nome" x="284" y="358">positivos</text>
+<rect class="op" x="157" y="415" width="130" height="40" rx="6"/><text class="op-nome" x="222" y="435">link</text>
+<polyline class="seta" points="170,309 170,414" marker-end="url(#positivos-df)"/>
+<polyline class="seta" points="284,377 262,414" marker-end="url(#positivos-df)"/>
+<polyline class="seta" points="222,455 222,488" marker-end="url(#positivos-df)"/>
+<text class="var" x="431" y="238">nl</text>
+<polyline class="seta" points="431,250 431,270" marker-end="url(#positivos-df)"/>
+<rect class="op" x="392" y="271" width="78" height="38" rx="6"/><text class="op-nome" x="431" y="290">rest</text>
+<polyline class="seta" points="431,309 431,338" marker-end="url(#positivos-df)"/>
+<rect class="op" x="373" y="339" width="116" height="38" rx="6"/><text class="op-nome" x="431" y="358">positivos</text>
+<polyline class="seta" points="431,377 431,488" marker-end="url(#positivos-df)"/>
+<polyline class="seta" points="236,36 236,129" marker-end="url(#positivos-df)"/>
+<polyline class="seta" points="236,490 236,566" marker-end="url(#positivos-df)"/>
+</svg>
+```
+:::
+::: {.column width="58%"}
+:::: {.pyret-live .botao-acima data-height="520"}
+```{.pyret .code-overflow-wrap}
+fun positivos(nl :: List<Number>) -> List<Number>:
+  doc: "Dado uma lista de números, devolve uma nova lista contendo apenas os números positivos."
+  cases (List<Number>) nl:
+    | empty => empty
+    | link(f, r) =>
+        ask:
+          | f > 0 then:
+              link(f, positivos(r))
+          | otherwise:
+              positivos(r)
+        end
+  end
+where:
+  positivos(empty) is empty
+  positivos(link(1, empty)) is link(1, empty)
+  positivos(link(-1, link(2, empty))) is link(2, empty)
+end
+```
+::::
+:::
+::::
+
+## Filtrando Listas
+
+- Vamos remover duplicatas de uma lista!
+
+::: {.problema data-nome="Remover Duplicatas"}
+[Dada uma lista de números, retorna a lista mantendo apenas uma aparição de cada elemento repetido (o mais para o final da lista).]{.objetivo}
+
+[Uma lista de números.]{.entrada}
+
+[Uma lista de números sem duplicatas.]{.saida}
+:::
+
+## Exemplos
+
+::: {.codigo-m}
+```pyret
+examples:
+  uniq([list: 1, 2, 1, 3, 1, 2, 4, 1]) is [list: 3, 2, 4, 1]
+  uniq([list:    2, 1, 3, 1, 2, 4, 1]) is [list: 3, 2, 4, 1]
+  uniq([list:       1, 3, 1, 2, 4, 1]) is [list: 3, 2, 4, 1]
+  uniq([list:          3, 1, 2, 4, 1]) is [list: 3, 2, 4, 1]
+  uniq([list:             1, 2, 4, 1]) is [list:    2, 4, 1]
+  uniq([list:                2, 4, 1]) is [list:    2, 4, 1]
+  uniq([list:                   4, 1]) is [list:       4, 1]
+  uniq([list:                      1]) is [list:          1]
+  uniq([list:                       ]) is [list:           ]
+end
+```
+:::
+
+## Remover Duplicatas
+
+::: {.pyret-live .codigo-p data-height="560"}
+```pyret
+fun contem(n :: Number, lst :: List<Number>) -> Boolean:
+  doc: "Verifica se um número está presente em uma lista."
+  cases (List<Number>) lst:
+    | empty => false
+    | link(f, rest) =>
+        ask:
+          | f == n then: true
+          | otherwise: contem(n, rest)
+        end
+  end
+end
+```
+
+```{.pyret .code-overflow-wrap}
+fun uniq(l :: List<Number>) -> List<Number>:
+  doc: "Recebe uma lista e devolve uma nova lista com os mesmos elementos, mas sem repetições."
+  cases (List<Number>) l:
+    | empty => empty
+    | link(f, r) =>
+        ur = uniq(r)
+        if contem(f, ur):
+          ur
+        else:
+          link(f, ur)
+        end
+  end
+end
+```
+
+::: {style="display: none;"}
+```pyret
+examples:
+  uniq([list: 1, 2, 1, 3, 1, 2, 4, 1]) is [list: 3, 2, 4, 1]
+  uniq([list: 1, 2, 4, 1]) is [list: 2, 4, 1]
+  uniq([list: ]) is [list: ]
+end
+```
+:::
+:::
+
+## Funcional vs. Imperativo
+
+- Vamos comparar como escreveríamos uma função para somar todos os elementos de uma lista ou array no paradigma [funcional]{.azul} e [imperativo]{.vermelho}.
+
+:::: {.columns .codigo-p}
+::: {.column width="56%"}
+```{.pyret code-line-numbers="false"}
+fun soma(lst :: List<Number>) -> Number:
+  cases (List<Number>) lst:
+    | empty => 0
+    | link(first, rest) => first + soma(rest)
+  end
+end
+```
+:::
+::: {.column width="44%"}
+```{.c code-line-numbers="false"}
+int soma(int arr[], int n) {
+    int total = 0;
+    for (int i = 0; i < n; i++) {
+        total += arr[i];
+    }
+    return total;
+}
+```
+:::
+::::
+
+::: {style="font-size: 0.9em; margin-top: 1em;"}
+| Conceito | [Pyret (funcional)]{.azul} | [C (imperativo)]{.vermelho} |
+|:------------------|:------------------|:----------------------|
+| Estrutura | Baseada no dado | Baseada em controle |
+| Iteração | Recursão | Loop (*for*) |
+| Estado | Imutável | Mutável |
+| Forma da solução | Declarativa | Procedural |
+:::
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::
+
+## Funções Pré-Definidas sobre Listas {visibility="hidden"}
+
+- Documentação: <https://pyret.org/docs/latest/lists.html>
+
+- Ao importar algumas bibliotecas,
+
+```pyret
+import math as M        # importa a biblioteca math com o nome M
+import statistics as S
+```
+
+- Podemos acessar algumas funções úteis:
+
+```pyret
+M.max(TICKCOUNTS)     # largest number in a list
+M.sum(TICKCOUNTS)     # sum of numbers in a list
+S.mean(TICKCOUNTS)    # mean (average) of numbers in a list
+S.median(TICKCOUNTS)  # median of numbers in a list
+```
+
+- A notação "[M]{.roxo}." significa "[a função dentro da biblioteca M]{.roxo}".
+
+## Listas e Colunas de Tabelas {visibility="hidden"}
+
+## Colunas e Listas {visibility="hidden"}
+
+- Uma [lista]{.azul} tem muito em comum com uma [tabela]{.azul} de coluna única:
+
+- Os elementos têm uma [ordem]{.azul}, então faz sentido falar sobre o "primeiro", "segundo", "último"—e assim por diante—elemento de uma lista.
+
+- Todos os elementos de uma lista devem ter o [mesmo tipo]{.azul}.
+
+- A diferença é que uma lista não possui um "nome de coluna"; É [anônima]{.azul}.
+
+- Ou seja, por si só uma lista não descreve o que representa;
+
+- Essa interpretação é feita pelo nosso programa.
+
+## Extraindo uma Coluna como uma Lista {visibility="hidden"}
+
+Vamos considerar a seguinte tabela de compras de ingresso:
+
+::: {style="font-size: 0.75em;"}
+| name | email | tickcount | discount | delivery | zip |
+|:------------|:------------|:------|:------|:------|:------|
+| `"Josie Zhao"`{.pyret} | `"jo@mail.com"`{.pyret} | `2`{.pyret} | `"BIRTHDAY"`{.pyret} | `"email"`{.pyret} | `"90210"`{.pyret} |
+| `"Sam Ochibe"`{.pyret} | `"s@sweb.com"`{.pyret} | `1`{.pyret} | `""`{.pyret} | `"pickup"`{.pyret} | `"30301"`{.pyret} |
+| `"Bart Simple"`{.pyret} | `"bart@simpson.org"`{.pyret} | `5`{.pyret} | `"STUDENT"`{.pyret} | `"yes"`{.pyret} | `"60614"`{.pyret} |
+| `"Ernie O'Malley"`{.pyret} | `"ernie.mail.com"`{.pyret} | `0`{.pyret} | `"none"`{.pyret} | `"email"`{.pyret} | `"10001"`{.pyret} |
+| `"Alvina Velasquez"`{.pyret} | `"alvie@schooledu"`{.pyret} | `3`{.pyret} | `"student"`{.pyret} | `"emall"`{.pyret} | `"73301"`{.pyret} |
+| `"Zander"`{.pyret} | `"zandamany"`{.pyret} | `10`{.pyret} | `"       "`{.pyret} | `"email"`{.pyret} | `"02115"`{.pyret} |
+| `"Shweta Chowpatti"`{.pyret} | `"snc@this.org"`{.pyret} | `3`{.pyret} | `"    "`{.pyret} | `"pickup"`{.pyret} | `"02903"`{.pyret} |
+:::
+
+[P.]{.azul} Como extrair a coluna ["tickcount"]{.azul} para realizar alguma estatística?
+
+## Extraindo uma Coluna como uma Lista {visibility="hidden"}
+
+::: {.codigo-m}
+```pyret
+TICKCOUNTS :: List<Number> = EVENT-DATA.get-column("tickcount")
+
+check:
+  TICKCOUNTS is [list: 2, 1, 5, 0, 3, 10, 3]
+end
+```
+:::
+
+- O método `.get-column :: (column-name :: String) -> List`{.pyret} retorna a coluna informada como um valor do tipo [List]{.roxo}
+
+- No exemplo acima, `TICKCOUNTS`{.pyret} é do tipo [List\<Number\>]{.roxo}
+
+- Usamos a notação [List\<Tipo\>]{.roxo} para indicar o tipo dos elementos de uma lista
+
+## Perguntas Sobre Colunas {visibility="hidden"}
+
+::: {.fragment}
+- Imagine que temos uma tabela com dados de vendas de ingressos de um evento.
+:::
+
+::: {.fragment}
+[P.]{.azul} Como responderíamos as seguintes perguntas:
+:::
+
+::: {.incremental}
+- Qual o código de desconto mais utilizado?
+- Qual a média de ingressos comprados por pedido?
+- Quais foram os códigos de desconto únicos usados? (sem repetição)
+- Quem são as diferentes pessoas que compraram? (lista de emails exatos)
+:::
+
+::: {.incremental}
+- Em todos esses casos, precisamos [extrair uma coluna]{.azul} da tabela!
+
+- Para isso, trataremos colunas como [Listas]{.azul}
+:::
+
+## Combinando Listas e Tabelas {visibility="hidden"}
+
+::: {.problema data-nome="Nomes Retirada"}
+[Dada uma tabela de vendas de ingresso, retornar os nomes das pessoas que vão retirar seus ingressos.]{.objetivo}
+
+[Uma tabela com dados de vendas de ingressos.]{.entrada}
+
+[Uma lista com o nome das pessoas que irão retirar seus ingressos.]{.saida}
+:::
+
+::: {.fragment}
+- Para resolver esse problema, precisamos [filtrar as linhas da tabela]{.azul} com base na coluna ["delivery"]{.verde} e extrair a coluna ["name"]{.verde}.
+:::
+
+## Combinando Listas e Tabelas {visibility="hidden"}
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap}
+fun eh-retirada(row :: Row) -> Boolean:
+  doc: "Dado uma linha, retorna true se o valor na coluna delivery for pickup, e false caso contrário."
+  row["delivery"] == "pickup"
+end
+```
+
+::: {.fragment}
+```{.pyret .code-overflow-wrap}
+fun nomes-retirar-ingresso(table :: Table) -> List<String>:
+  doc: "Dado uma tabela, retorna o nome das pessoas que vão retirar os seus ingressos no dia do evento. Isto é, cujo valor na coluna delivery é pickup."
+  tabela-filtrada = filter-with(table, eh-retirada)
+  tabela-filtrada.get-column("name")
+where:
+  nomes-retirar-ingresso(EVENT-DATA) is [list: "Sam Ochibe", "Shweta Chowpatti"]
+end
+```
+:::
+:::
+
+## Processando Colunas como Listas {visibility="hidden"}
+
+- Agora temos uma maneira de [responder perguntas sobre colunas]{.azul}!
+
+- Podemos extrair os nomes das pessoas que vão retirar seus ingressos como lista:
+
+::: {.codigo-m}
+```pyret
+NOMES :: List<String> = nomes-retirar-ingresso(EVENT-DATA)
+```
+:::
+
+- Podemos escrever [funções que processam listas]{.azul} para [analisar os dados das colunas de uma tabela]{.azul}

@@ -4,17 +4,20 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "npm run editor-pyret",
     "dev": "vite",
+    "prebuild": "npm run editor-pyret",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "editor-pyret": "node scripts/copia-editor-pyret.mjs",
     "slides": "cd src/data/slides && quarto render",
     "predeploy": "npm run build && cp dist/index.html dist/404.html",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
-    "@ironm00n/pyret-embed": "^0.0.1",
     "katex": "^0.16.28",
+    "pyret-embed": "0.1.11",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-latex-next": "^3.0.0",

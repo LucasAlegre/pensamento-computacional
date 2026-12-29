@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 200" font-family="Lexend, Gill Sans, Arial, sans-serif" font-size="31" fill="#3a7a10">
+  <circle cx="100" cy="100" r="92" fill="#ffc000" stroke="#23373b" stroke-width="3"/>
+  <circle cx="100" cy="100" r="54" fill="#fff" stroke="#23373b" stroke-width="3"/>
+  <path d="M100,9 V100 H153" fill="none" stroke="#3a7a10" stroke-width="5"/>
+  <circle cx="100" cy="100" r="4" fill="#23373b"/>
+  <g stroke="#8c979c" stroke-width="2"><path d="M104,40 L212,28"/><path d="M130,103 L212,142"/></g>
+  <text x="217" y="38">raio-ext</text>
+  <text x="217" y="152">raio-int</text>
+</svg>

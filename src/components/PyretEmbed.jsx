@@ -1,5 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { makeEmbedConfig } from '@ironm00n/pyret-embed';
+import { makeEmbedConfig } from 'pyret-embed';
+
+// Editor hospedado junto do site (ver scripts/copia-editor-pyret.mjs)
+const EDITOR_URL = `${import.meta.env.BASE_URL}pyret-editor/editor.embed.html`;
 
 const PyretEmbed = ({ code = "", height }) => {
     const containerRef = useRef(null);
@@ -15,6 +18,7 @@ const PyretEmbed = ({ code = "", height }) => {
                 try {
                     await makeEmbedConfig({
                         container: containerRef.current,
+                        src: EDITOR_URL,
                         state: {
                             editorContents: code,
                             replContents: "",
@@ -37,10 +41,18 @@ const PyretEmbed = ({ code = "", height }) => {
             }
         };
 
-        initEmbed();
+        // Cada editor é pesado; só cria quando está perto de aparecer na tela
+        const observer = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+                observer.disconnect();
+                initEmbed();
+            }
+        }, { rootMargin: '600px' });
+        observer.observe(containerRef.current);
 
         return () => {
             active = false;
+            observer.disconnect();
             if (containerRef.current) {
                 containerRef.current.innerHTML = '';
             }

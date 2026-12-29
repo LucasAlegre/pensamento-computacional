@@ -1,0 +1,1342 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 03 – Expressões e Funções"
+subtitle: "Aula 03 – Expressões e Funções"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides parcialmente baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+      - images/aula03/tipo-image-*.jpg
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+## Bibliografia
+
+- Livro Online: <https://dcic-world.org>
+
+![](images/aula03/livro-dcic.jpg){.nostretch fig-alt="Página inicial do livro A Data-Centric Introduction to Computing." width=85% fig-align="center"}
+
+## Ambientes de Programação
+
+:::: {.columns style="text-align: center; margin-top: 3em;"}
+::: {.column width="45%"}
+[Pyret Interactive Editor<br>for VSCode]{.azul}
+
+![](images/aula03/logo-vscode.png){.nostretch fig-alt="Logotipo do VSCode." height=190px}
+:::
+::: {.column width="55%"}
+<https://code.pyret.org>
+
+![](images/aula03/code-pyret-org-logo.png){.nostretch fig-alt="Logotipo do Pyret e botões Open Editor e Sign in do code.pyret.org." width=100%}
+:::
+::::
+
+## VSCode – Pyret Extension
+
+![](images/aula03/vscode-extensao-pyret.jpg){.nostretch fig-alt="Extensão Pyret Interactive Editor na loja de extensões do VSCode." width=88% fig-align="center"}
+
+- [Instale a extensão do Pyret no seu VSCode.]{.azul}
+
+## Sugestão Opcional – Pyret VSCode Theme
+
+- Extensão com dois temas de cores (claro e escuro) para usar no VSCode
+
+![](images/aula03/vscode-tema-pyret.jpg){.nostretch fig-alt="Extensão Pyret VSCode Theme na loja de extensões do VSCode." width=100% fig-align="center"}
+
+## Linguagem de Programação: Pyret
+
+::: {.incremental}
+- Documentação da Linguagem: <https://pyret.org/docs/latest/index.html>
+- Por que Pyret? – <https://pyret.org/pyret-code/>
+  - Criada para ser uma introdução à computação
+  - Inspirada em outras linguagens funcionais (Scheme, Racket)
+  - Sintaxe simples próxima da sintaxe de Python
+  - De Pyret a Python: <https://dcic-world.org/2025-08-27/booklet_pyret-to-python.html>
+- Extensão sufixo ".arr"
+  - <http://dialectblog.com/2011/05/24/pirate-accent/>
+:::
+
+![](images/aula03/logo-pyret.png){.nostretch fig-alt="Logotipo do Pyret: caveira de pirata com tapa-olho." width=300px fig-align="right"}
+
+## Expressão
+
+::: {.fragment}
+[P.]{.azul} O que é uma expressão?
+:::
+
+::: {.fragment}
+::: {.definicao data-nome="Definição"}
+Uma [expressão]{.azul} é uma [descrição sintática]{.azul} de um [valor]{.azul}, que é determinado a partir da [avaliação]{.vermelho} da expressão.
+:::
+:::
+
+::: {.fragment}
+[Exemplo:]{.azul}
+:::
+
+::: {.fragment}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A expressão é avaliada e resulta no valor 18.">
+<defs><marker id="a03-aval1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="185" y="25"><tspan class="valor">3</tspan> + <tspan class="valor">3</tspan> * <tspan class="valor">5</tspan></text>
+<polyline class="seta" points="440,25 260,25" marker-end="url(#a03-aval1)"/>
+<text x="500" y="25"><tspan class="tipo">expressão</tspan></text>
+<polyline class="seta" points="185,45 185,160" marker-end="url(#a03-aval1)"/>
+<text x="255" y="102"><tspan class="nota">avaliação</tspan></text>
+<text class="valor" x="185" y="182">18</text>
+<polyline class="seta" points="440,182 215,182" marker-end="url(#a03-aval1)"/>
+<text class="valor" x="570" y="170">valor</text>
+<text class="valor" x="570" y="196">(resultado da avaliação)</text>
+</svg>
+```
+:::
+
+## Expressão
+
+[P.]{.azul} O que é uma expressão?
+
+::: {.definicao data-nome="Definição"}
+Uma [expressão]{.azul} é uma [descrição sintática]{.azul} de um [valor]{.azul}, que é determinado a partir da [avaliação]{.vermelho} da expressão.
+:::
+
+[Exemplo:]{.azul}
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A expressão é avaliada e resulta no valor 18.">
+<defs><marker id="a03-aval2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="185" y="25"><tspan class="var">x</tspan> + <tspan class="var">x</tspan> * <tspan class="var">y</tspan></text>
+<polyline class="seta" points="440,25 260,25" marker-end="url(#a03-aval2)"/>
+<text x="500" y="25"><tspan class="tipo">expressão</tspan></text>
+<polyline class="seta" points="185,45 185,160" marker-end="url(#a03-aval2)"/>
+<text x="372" y="102"><tspan class="nota">avaliação, considerando </tspan><tspan class="var">x</tspan><tspan class="nota">=</tspan><tspan class="valor">3</tspan><tspan class="nota"> e </tspan><tspan class="var">y</tspan><tspan class="nota">=</tspan><tspan class="valor">5</tspan></text>
+<text class="valor" x="185" y="182">18</text>
+<polyline class="seta" points="440,182 215,182" marker-end="url(#a03-aval2)"/>
+<text class="valor" x="570" y="170">valor</text>
+<text class="valor" x="570" y="196">(resultado da avaliação)</text>
+</svg>
+```
+
+Expressões podem conter [variáveis]{.verde}, cujo valor precisa ser determinado para permitir a avaliação da expressão.
+
+## Expressão
+
+- Expressões podem ser tão complicadas quanto quisermos:
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 900 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Avaliação passo a passo da expressão até o valor 31.">
+<defs><marker id="a03-passos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="270" y="25">((<tspan class="var">x</tspan> + <tspan class="var">x</tspan>) * <tspan class="var">y</tspan>) + ((num-min(<tspan class="valor">2</tspan>, <tspan class="valor">4</tspan>) / <tspan class="valor">2</tspan>))</text>
+<g class="fragment" data-fragment-index="1"><text x="270" y="81">((<tspan class="valor">3</tspan> + <tspan class="valor">3</tspan>) * <tspan class="valor">5</tspan>) + ((num-min(<tspan class="valor">2</tspan>, <tspan class="valor">4</tspan>) / <tspan class="valor">2</tspan>))</text></g>
+<g class="fragment" data-fragment-index="2"><text x="270" y="137">(<tspan class="valor">6</tspan> * <tspan class="valor">5</tspan>) + ((num-min(<tspan class="valor">2</tspan>, <tspan class="valor">4</tspan>) / <tspan class="valor">2</tspan>))</text></g>
+<g class="fragment" data-fragment-index="3"><text x="270" y="193">(<tspan class="valor">6</tspan> * <tspan class="valor">5</tspan>) + ((<tspan class="valor">2</tspan> / <tspan class="valor">2</tspan>))</text></g>
+<g class="fragment" data-fragment-index="4"><text x="270" y="249">(<tspan class="valor">6</tspan> * <tspan class="valor">5</tspan>) + (<tspan class="valor">1</tspan>)</text></g>
+<g class="fragment" data-fragment-index="5"><text x="270" y="305"><tspan class="valor">30</tspan> + <tspan class="valor">1</tspan></text></g>
+<polyline class="seta" points="600,25 480,25" marker-end="url(#a03-passos)"/>
+<text class="tipo" x="665" y="25">expressão</text>
+<g class="fragment" data-fragment-index="6"><path class="seta" d="M470,65 q10,0 10,10 V187.0 q0,8 10,8 q-10,0 -10,8 V315 q0,10 -10,10"/></g>
+<g class="fragment" data-fragment-index="6"><text x="680" y="182"><tspan class="nota">avaliação,</tspan></text></g>
+<g class="fragment" data-fragment-index="6"><text x="680" y="210"><tspan class="nota">considerando </tspan><tspan class="var">x</tspan><tspan class="nota">=</tspan><tspan class="valor">3</tspan><tspan class="nota"> e </tspan><tspan class="var">y</tspan><tspan class="nota">=</tspan><tspan class="valor">5</tspan></text></g>
+<g class="fragment" data-fragment-index="7"><text class="valor" x="270" y="361">31</text></g>
+<g class="fragment" data-fragment-index="7"><polyline class="seta" points="440,361 300,361" marker-end="url(#a03-passos)"/></g>
+<g class="fragment" data-fragment-index="7"><text class="valor" x="570" y="349">valor</text></g>
+<g class="fragment" data-fragment-index="7"><text class="valor" x="570" y="375">(resultado da avaliação)</text></g>
+</svg>
+```
+
+## Expressões em Pyret
+
+- Em [Pyret]{.azul}, devemos indicar a ordem de precedência das operações com [parênteses]{.azul} para evitar [ambiguidade]{.azul}:
+
+:::: {.columns}
+::: {.column width="60%"}
+[Erro:]{.vermelho}
+
+```{.pyret code-line-numbers="false"}
+3 + 3 * 5
+```
+
+::: {style="font-size: 0.8em;"}
+> The `+`{.pyret} and `*`{.pyret} operations are at the same grouping level. Add parentheses to group the operations, and make the order of operations clear.
+:::
+:::
+::: {.column width="40%"}
+[Correto:]{.verde}
+
+```{.pyret code-line-numbers="false"}
+3 + (3 * 5)
+```
+
+[18]{.azul .mono}
+:::
+::::
+
+- Também devemos sempre colocar espaços entre os operadores:
+  - [3+4]{.vermelho .mono} vs. [3 + 4]{.verde .mono}
+
+## Funções
+
+::: {.fragment fragment-index="1"}
+[P.]{.azul} O que é uma função?
+:::
+
+::: {.fragment fragment-index="2"}
+::: {.definicao data-nome="Definição"}
+Uma [função]{.azul} é uma [relação]{.azul} entre valores (de [entrada]{.azul} e [saída]{.azul}).
+:::
+:::
+
+::: {.fragment fragment-index="3"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 800 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Três descrições da função f: domínio e contradomínio, expressão e conjunto de relações.">
+<defs><marker id="a03-notacoes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="60" y="25">f</text>
+<text x="77" y="25">:</text>
+<text x="128" y="25"><tspan class="tipo">Número</tspan></text>
+<text x="180" y="25">×</text>
+<text x="232" y="25"><tspan class="tipo">Número</tspan></text>
+<text x="286" y="25">→</text>
+<text x="340" y="25"><tspan class="tipo">Número</tspan></text>
+<polyline class="seta" points="60,85 60,42" marker-end="url(#a03-notacoes)"/>
+<text class="valor" x="60" y="103">nome</text>
+<polyline class="seta" points="180,85 180,42" marker-end="url(#a03-notacoes)"/>
+<text class="valor" x="180" y="103">domínio</text>
+<polyline class="seta" points="340,85 340,42" marker-end="url(#a03-notacoes)"/>
+<text class="valor" x="340" y="103">contradomínio</text>
+<text x="545" y="25">f(<tspan class="var">x</tspan>, <tspan class="var">y</tspan>)</text>
+<text x="598" y="25">=</text>
+<text x="665" y="25"><tspan class="var">x</tspan> + <tspan class="var">x</tspan> * <tspan class="var">y</tspan></text>
+<polyline class="seta" points="545,85 545,42" marker-end="url(#a03-notacoes)"/>
+<text class="var" x="535" y="103">variáveis</text>
+<polyline class="seta" points="665,85 665,42" marker-end="url(#a03-notacoes)"/>
+<text class="valor" x="670" y="103">expressão</text>
+<text x="400" y="170">f = {..., ((<tspan class="var">1</tspan>, <tspan class="var">1</tspan>), <tspan class="valor">2</tspan>), ((<tspan class="var">3</tspan>, <tspan class="var">5</tspan>), <tspan class="valor">18</tspan>), ...}</text>
+<polyline class="seta" points="400,230 400,187" marker-end="url(#a03-notacoes)"/>
+<text class="valor" x="400" y="248">relações</text>
+</svg>
+```
+:::
+
+::: {.fragment fragment-index="4"}
+- O [domínio]{.azul} representa o conjunto de possíveis [entradas]{.azul}.
+:::
+
+::: {.fragment fragment-index="5"}
+- O [contradomínio]{.azul} representa o conjunto de possíveis [saídas]{.azul}.
+:::
+
+## Aplicação de Função
+
+- Toda [função]{.azul} é descrita por uma expressão (tipicamente composta de múltiplas expressões) que avalia para um [único valor]{.azul}.
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="72%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Definição de f, com variáveis e expressão, e aplicação f(3, 5) = 18.">
+<defs><marker id="a03-aplicacao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="30" y="25">f</text>
+<text x="47" y="25">:</text>
+<text x="98" y="25"><tspan class="tipo">Número</tspan></text>
+<text x="150" y="25">×</text>
+<text x="202" y="25"><tspan class="tipo">Número</tspan></text>
+<text x="256" y="25">→</text>
+<text x="310" y="25"><tspan class="tipo">Número</tspan></text>
+<text x="52" y="62">f(<tspan class="var">x</tspan>, <tspan class="var">y</tspan>)</text>
+<text x="105" y="62">=</text>
+<text x="172" y="62"><tspan class="var">x</tspan> + <tspan class="var">x</tspan> * <tspan class="var">y</tspan></text>
+<polyline class="seta" points="52,118 52,79" marker-end="url(#a03-aplicacao)"/>
+<text class="var" x="52" y="135">variáveis</text>
+<polyline class="seta" points="172,118 172,79" marker-end="url(#a03-aplicacao)"/>
+<text class="valor" x="180" y="135">expressão</text>
+<path class="seta" d="M375,12 q10,0 10,10 V72.0 q0,8 10,8 q-10,0 -10,8 V138 q0,10 -10,10"/>
+<text class="valor" x="460" y="80">Definição</text>
+<text x="52" y="215">f(<tspan class="valor">3</tspan>, <tspan class="valor">5</tspan>)</text>
+<text x="105" y="215">=</text>
+<text x="172" y="215"><tspan class="valor">3</tspan> + <tspan class="valor">3</tspan> * <tspan class="valor">5</tspan></text>
+<text x="240" y="215">=</text>
+<text class="valor" x="265" y="215">18</text>
+<polyline class="seta" points="52,271 52,232" marker-end="url(#a03-aplicacao)"/>
+<text class="valor" x="52" y="288">valores</text>
+<polyline class="seta" points="172,271 172,232" marker-end="url(#a03-aplicacao)"/>
+<text class="valor" x="200" y="288">substituição das</text>
+<text class="valor" x="200" y="313">variáveis por valores</text>
+<path class="seta" d="M375,195 q10,0 10,10 V209.5 q0,8 10,8 q-10,0 -10,8 V230 q0,10 -10,10"/>
+<text class="nota" x="460" y="217">Aplicação</text>
+<polyline class="seta" points="420,325 277,232" marker-end="url(#a03-aplicacao)"/>
+<text class="valor" x="450" y="345">resultado/valor da</text>
+<text class="valor" x="450" y="370">avaliação da expressão</text>
+</svg>
+```
+:::
+::: {.column width="28%"}
+```{=html}
+<div style="display: flex; justify-content: center; font-size: 1em;">
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span><span class="roxo">Número</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="roxo">Número</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">f</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="roxo">Número</span></div>
+</div>
+</div>
+```
+
+<br>
+
+```{=html}
+<div style="display: flex; justify-content: center; font-size: 1em;">
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span><span class="azul">3</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">5</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">f</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="azul">18</span></div>
+</div>
+</div>
+```
+:::
+::::
+
+## Aplicação de Função: Notação Visual
+
+:::: {.columns style="text-align: center; margin-top: 2em;"}
+::: {.column width="33%"}
+[2]{.azul} + [3]{.azul}
+
+```{=html}
+<div style="display: flex; justify-content: center; font-size: 1.35em;">
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span><span class="azul">2</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">3</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">+</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="azul">5</span></div>
+</div>
+</div>
+```
+:::
+::: {.column width="33%"}
+[1]{.azul} - [1]{.azul}
+
+```{=html}
+<div style="display: flex; justify-content: center; font-size: 1.35em;">
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span><span class="azul">1</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">1</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">-</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="azul">0</span></div>
+</div>
+</div>
+```
+:::
+::: {.column width="33%"}
+[6]{.azul} / [3]{.azul}
+
+```{=html}
+<div style="display: flex; justify-content: center; font-size: 1.35em;">
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span><span class="azul">6</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">3</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">/</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="azul">2</span></div>
+</div>
+</div>
+```
+:::
+::::
+
+<br>
+
+- Operações aritméticas (+, -, \*, /) também podem ser vistas como funções.
+
+## Strings
+
+::: {.incremental}
+- E se quisermos representar informação não numérica, por exemplo, o nome de alguém? Para isso, usamos *strings*.
+- Exemplo:
+  - `"Lucas"`{.pyret}
+  - `"Instituto de Informática"`{.pyret}
+  - `"No meio do caminho havia uma pedra."`{.pyret}
+  - `"aaaaAAAAAAAAAAAAAAaaaAAAAAAAAAAAaaaaaag iopaej4309u3094"`{.pyret}
+- Strings são *case-sensitive, i.e.,* `"oi"`{.pyret} $\neq$ `"Oi"`{.pyret}
+:::
+
+## Imagens
+
+- [Pyret]{.azul} tem suporte ao tipo de dados [Image]{.roxo}.
+- [Exemplo:]{.azul}
+
+:::: {.columns}
+::: {.column width="50%"}
+```{.pyret code-line-numbers="false"}
+circle(30, "solid", "red")
+```
+
+![](images/aula03/circulo-vermelho.svg){.nostretch fig-alt="Círculo vermelho preenchido." height=80px}
+:::
+::: {.column width="50%"}
+```{.pyret code-line-numbers="false"}
+circle(30, "outline", "blue")
+```
+
+![](images/aula03/circulo-azul-contorno.svg){.nostretch fig-alt="Contorno de um círculo azul." height=80px}
+:::
+::::
+
+:::: {.columns}
+::: {.column width="22%"}
+:::
+::: {.column width="56%"}
+```{.pyret code-line-numbers="false"}
+rectangle(100, 50, "solid", "purple")
+```
+
+![](images/aula03/retangulo-roxo.svg){.nostretch fig-alt="Retângulo roxo preenchido, com o dobro de largura em relação à altura." height=67px}
+:::
+::: {.column width="22%"}
+:::
+::::
+
+## Funções
+
+Podemos criar funções que utilizam [vários tipos de dados]{.azul}.
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span><span class="verde">base</span> <span class="roxo">:: Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="verde">altura</span> <span class="roxo">:: Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="verde">preenchimento</span> <span class="roxo">:: String</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="verde">cor</span> <span class="roxo">:: String</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="roxo">Image</span></div>
+</div>
+```
+
+<br>
+
+O [preenchimento]{.verde} pode ser `"solid"`{.pyret} ou `"outline"`{.pyret}.
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="65%"}
+```{.pyret code-line-numbers="false"}
+rectangle(100, 50, "solid", "purple")
+```
+:::
+::: {.column width="35%"}
+![](images/aula03/retangulo-roxo.svg){.nostretch fig-alt="Retângulo roxo preenchido." height=67px}
+:::
+::::
+
+## Funções
+
+<br>
+
+```{=html}
+<div style="display: flex; justify-content: center; gap: 1.5em; font-size: 1.15em;">
+<div class="vermelho" style="display: flex; flex-direction: column; justify-content: space-between; text-align: right;"><div>Entrada</div><div>Saída</div></div>
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="roxo">Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="roxo">Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="roxo">String</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="roxo">String</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="roxo">Image</span></div>
+</div>
+<div class="vermelho" style="display: flex; flex-direction: column; justify-content: space-between; text-align: left;"><div>Argumentos</div><div>Processamento</div><div>Resultado</div></div>
+</div>
+```
+
+<br>
+
+- Uma função é [genérica]{.azul .forte}: pode ser usada para desenhar [qualquer retângulo]{.azul}.
+
+## Funções
+
+<br>
+
+```{=html}
+<div style="display: flex; justify-content: center; gap: 1.5em; font-size: 1em;">
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="azul">50</span> ∈ <span class="roxo">Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">10</span> ∈ <span class="roxo">Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"solid"</span> ∈ <span class="roxo">String</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"orange"</span> ∈ <span class="roxo">String</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><img src="images/aula03/retangulo-laranja.svg" alt="Retângulo laranja de 50 por 10" style="height: 45px; margin: 0; vertical-align: middle;"> ∈ <span class="roxo">Image</span></div>
+</div>
+<div class="vermelho" style="display: flex; flex-direction: column; justify-content: space-between; text-align: left;"><div>Argumentos</div><div>Processamento</div><div>Resultado</div></div>
+</div>
+```
+
+## Aplicação da Função
+
+```{=html}
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2em 2.4em; font-size: 0.9em;">
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="azul">50</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">10</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"solid"</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"orange"</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><img src="images/aula03/retangulo-laranja.svg" alt="Retângulo laranja, largo e baixo" style="height: 30px; margin: 0; vertical-align: middle;"></div>
+</div>
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="azul">30</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">30</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"solid"</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"green"</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><img src="images/aula03/quadrado-verde.svg" alt="Quadrado verde" style="height: 90px; margin: 0; vertical-align: middle;"></div>
+</div>
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="azul">10</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">30</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"solid"</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"pink"</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><img src="images/aula03/retangulo-rosa.svg" alt="Retângulo rosa, estreito e alto" style="height: 90px; margin: 0; vertical-align: middle;"></div>
+</div>
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="azul">30</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">1</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"solid"</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"blue"</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><img src="images/aula03/retangulo-azul-fino.svg" alt="Linha azul" style="height: 3px; margin: 0; vertical-align: middle;"></div>
+</div>
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="azul">30</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">30</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"outline"</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="azul">"black"</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><img src="images/aula03/quadrado-contorno-preto.svg" alt="Quadrado só com contorno preto" style="height: 90px; margin: 0; vertical-align: middle;"></div>
+</div>
+</div>
+```
+
+## Tipos
+
+[P.]{.azul} Por que devemos explicitar os tipos das entradas e saídas?
+
+<br>
+
+```{=html}
+<div style="display: flex; justify-content: center; gap: 1.5em; font-size: 1.15em;">
+<div class="vermelho" style="display: flex; flex-direction: column; justify-content: space-between; text-align: right;"><div>Entrada</div><div>Saída</div></div>
+<div class="funcao-caixa-preta" style="margin: 0;">
+  <div class="entradas">
+    <div><span><span class="roxo">Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="roxo">Number</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="roxo">String</span></span><div class="seta">&#129123;</div></div>
+    <div><span><span class="roxo">String</span></span><div class="seta">&#129123;</div></div>
+  </div>
+  <div class="caixa-funcao">rectangle</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="roxo">Image</span></div>
+</div>
+</div>
+```
+
+<br>
+
+::: {.fragment}
+- Para saber o que precisa para desenhar o retângulo
+- Para saber a [ordem]{.azul} das entradas
+:::
+
+## Principais Tipos
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 900 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Os tipos Number, String, Boolean e Image como conjuntos de valores.">
+<defs><marker id="a03-tipos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="funcao" cx="115" cy="300" rx="105" ry="195"/>
+<text class="tipo" x="115" y="87">Number</text>
+<text class="valor" x="100" y="150">1</text>
+<text class="valor" x="150" y="195">0</text>
+<text class="valor" x="80" y="225">1001</text>
+<text class="valor" x="150" y="260">154</text>
+<text class="valor" x="95" y="300">-5</text>
+<text class="valor" x="155" y="335">...</text>
+<text class="valor" x="80" y="370">7.2</text>
+<text class="valor" x="120" y="425">3.141516</text>
+<ellipse class="funcao" cx="440" cy="135" rx="200" ry="98"/>
+<text class="tipo" x="440" y="19">String</text>
+<text class="valor" x="400" y="70">&quot;Oi&quot;</text>
+<text class="valor" x="505" y="92">&quot;AAAAA&quot;</text>
+<text class="valor" x="360" y="122">&quot;Era uma vez...&quot;</text>
+<text class="valor" x="540" y="145">&quot;é os guri&quot;</text>
+<text class="valor" x="430" y="185">&quot;kkkkkkkkk&quot;</text>
+<ellipse class="funcao" cx="365" cy="410" rx="105" ry="80"/>
+<text class="tipo" x="365" y="312">Boolean</text>
+<text class="valor" x="365" y="392">true</text>
+<text class="valor" x="365" y="428">false</text>
+<ellipse class="funcao" cx="690" cy="400" rx="200" ry="135"/>
+<text class="tipo" x="690" y="247">Image</text>
+<image href="images/aula03/retangulo-laranja.svg" x="560" y="350" width="120" height="24" aria-label="Retângulo laranja"/>
+<image href="images/aula03/tipo-image-noite-estrelada.jpg" x="705" y="290" width="85" height="65" aria-label="Pintura"/>
+<image href="images/aula03/tipo-image-grenal.jpg" x="545" y="395" width="110" height="73" aria-label="Escudos de Grêmio e Inter"/>
+<image href="images/aula03/tipo-image-emojis.jpg" x="675" y="435" width="95" height="63" aria-label="Emojis"/>
+<image href="images/aula03/tipo-image-praia.jpg" x="775" y="370" width="95" height="63" aria-label="Praia"/>
+</svg>
+```
+
+## Desenhando Figuras
+
+- Em Pyret, temos disponíveis várias funções para desenhar figuras
+
+<br>
+
+- Ver: <https://pyret.org/docs/horizon/image.html>
+
+<br>
+
+- Vamos desenhar algumas figuras:
+  - [https://code.pyret.org/editor#share=1ekiVDT3Vv72NoeYEfmhGWj6Lg0KCNUuU&v=918dd1f](https://code.pyret.org/editor#share=1ekiVDT3Vv72NoeYEfmhGWj6Lg0KCNUuU&v=918dd1f){style="overflow-wrap: anywhere;"}
+
+## code.pyret.org
+
+![](images/aula03/code-pyret-org.png){.nostretch fig-alt="Página inicial do code.pyret.org, com os botões Open Editor (começar a programar imediatamente) e Sign in (salvar e ver programas)." width=100% fig-align="center"}
+
+## Programa e Prompt
+
+::: {.definicao data-nome="Definição"}
+Um [programa]{.azul} é uma [sequência de expressões]{.azul} que queremos executar.
+:::
+
+![](images/aula03/editor-programa-e-prompt.png){.nostretch fig-alt="Editor do code.pyret.org: à esquerda, o programa com 3 + (3 * 5), dois círculos e um retângulo; à direita, os resultados 18, círculo vermelho, contorno de círculo azul e quadrado verde." width=100% fig-align="center"}
+
+:::: {.columns style="text-align: center;"}
+::: {.column width="50%"}
+[↑<br>[Programa]{.forte} /<br>Janela de Definições]{.vermelho}
+:::
+::: {.column width="50%"}
+[↑<br>Janela de Interações /<br>[*Prompt*]{.forte}]{.vermelho}
+:::
+::::
+
+## Cores
+
+Cores pré-definidas em Pyret:
+
+- [https://pyret.org/docs/horizon/color.html#(part._s\~3acolor-constants)](https://pyret.org/docs/horizon/color.html#(part._s~3acolor-constants))
+
+![](images/aula03/cores-predefinidas.png){.nostretch fig-alt="Parte da lista de cores pré-definidas da documentação do Pyret: orange, red, tomato, green, lime, royal-blue, cyan, entre outras, cada uma com uma amostra." width=82% fig-align="center"}
+
+[...]{.azul style="position: absolute; right: 1em; bottom: 40%;"}
+
+## Exercício
+
+[Exercício.]{.azul} Construa essas bandeiras:
+
+![](images/aula03/bandeiras-franca-belgica-nigeria.svg){.nostretch fig-alt="Três bandeiras de barras verticais: azul, branca e vermelha; preta, amarela e vermelha; verde, branca e verde." height=95px fig-align="center"}
+
+Podemos dar [nomes]{.azul} para expressões:
+
+```pyret
+barra_branca = rectangle(30, 60, "solid", "white")
+barra_azul = rectangle(30, 60, "solid", "blue")
+barra_vermelha = rectangle(30, 60, "solid", "red")
+```
+
+E depois usá-los:
+
+```pyret
+beside(beside(barra_azul, barra_branca), barra_vermelha)
+```
+
+## Exercício
+
+[Exercício.]{.azul} Construa essas bandeiras:
+
+![](images/aula03/bandeiras-franca-belgica-nigeria.svg){.nostretch fig-alt="Três bandeiras de barras verticais: azul, branca e vermelha; preta, amarela e vermelha; verde, branca e verde." height=95px fig-align="center"}
+
+Podemos dar [nomes]{.azul} também para as bandeiras!
+
+::: {.pyret-live .codigo-p data-height="430"}
+::: {style="display: none;"}
+```pyret
+use context starter2024
+
+barra_branca = rectangle(30, 60, "solid", "white")
+barra_azul = rectangle(30, 60, "solid", "blue")
+barra_vermelha = rectangle(30, 60, "solid", "red")
+barra_verde = rectangle(30, 60, "solid", "darkgreen")
+barra_preta = rectangle(30, 60, "solid", "black")
+barra_amarela = rectangle(30, 60, "solid", "gold")
+
+```
+:::
+
+```pyret
+bandeira_franca = beside(beside(barra_azul, barra_branca), barra_vermelha)
+bandeira_italia = beside(beside(barra_verde, barra_branca), barra_vermelha)
+bandeira_belgica = beside(beside(barra_preta, barra_amarela), barra_vermelha)
+bandeira_nigeria = beside(beside(barra_verde, barra_branca), barra_verde)
+```
+:::
+
+---
+
+::: {.quadro .grande}
+Quando damos um [nome]{.azul .forte} para algo, estamos trabalhando a [Abstração]{.vermelho .forte}!
+:::
+
+## Abstração
+
+[P.]{.azul} Quais as [vantagens]{.azul} de definir os [nomes]{.azul} `barra_verde`{.pyret}, `barra_branca`{.pyret}, ... ?
+
+::: {.fragment}
+:::: {.columns .codigo-m}
+::: {.column width="38%"}
+- Fica mais simples:
+  - Melhor legibilidade
+  - Código mais compacto
+  - Mais fácil de entender
+:::
+::: {.column width="62%"}
+```{.pyret code-line-numbers="false"}
+bandeira_italia =
+  beside(
+    beside(
+      rectangle(30, 60, "solid", "darkgreen"),
+      rectangle(30, 60, "solid", "white")),
+    rectangle(30, 60, "solid", "red"))
+```
+
+```{.pyret code-line-numbers="false"}
+bandeira_italia =
+  beside(
+    beside(
+      barra_verde,
+      barra_branca),
+    barra_vermelha)
+```
+:::
+::::
+
+- Podemos reutilizar um mesmo nome várias vezes:
+
+::: {.codigo-m}
+```{.pyret code-line-numbers="false"}
+bandeira_franca = beside(beside(barra_azul, barra_branca), barra_vermelha)
+```
+:::
+:::
+
+## Abstração
+
+[P.]{.azul} Quais as [vantagens]{.azul} de definir os [nomes]{.azul} `barra_verde`{.pyret}, `barra_branca`{.pyret}, ... ?
+
+::: {.fragment}
+- Podemos [mudar mais facilmente]{.azul}:
+:::
+
+::: {.fragment}
+```{.pyret code-line-numbers="false"}
+barra_vermelha = rectangle(30, 60, "solid", "red")
+barra_verde = rectangle(30, 60, "solid", "darkgreen")
+```
+
+[↓]{.vermelho style="display: block; text-align: center; font-size: 1.5em;"}
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="50%"}
+```{.pyret code-line-numbers="false"}
+bandeira_italia =
+  beside(
+    beside(
+      barra_verde,
+      barra_branca),
+    barra_vermelha)
+```
+:::
+::: {.column width="50%"}
+![](images/aula03/bandeira-italia.svg){.nostretch fig-alt="Bandeira da Itália: barras verde, branca e vermelha." height=125px}
+:::
+::::
+:::
+
+## Podemos fazer melhor?
+
+- O que tem em [comum]{.azul} nessas definições?
+- O que tem de [diferente]{.vermelho} nessas definições?
+
+<br>
+
+```pyret
+barra_branca = rectangle(30, 60, "solid", "white")
+barra_azul = rectangle(30, 60, "solid", "blue")
+barra_vermelha = rectangle(30, 60, "solid", "red")
+barra_verde = rectangle(30, 60, "solid", "darkgreen")
+barra_preta = rectangle(30, 60, "solid", "black")
+barra_amarela = rectangle(30, 60, "solid", "gold")
+```
+
+## Desenhando uma Barra
+
+::: {.fragment}
+[P.]{.azul} Imagine que você quer pedir para alguém desenhar uma barra para você de uma cor X. Como você pediria?
+:::
+
+::: {.fragment}
+- "Desenhe um [retângulo]{.azul} de [30 por 60]{.azul} todo [pintado da cor X]{.azul}."
+:::
+
+<br>
+
+::: {.fragment}
+[P.]{.azul} Agora imagine que a pessoa já sabe que uma barra é um retângulo, sabe o tamanho e que ela deve ser totalmente pintada. Como você pediria?
+:::
+
+::: {.fragment}
+- "Desenha uma [barra]{.azul} da [cor X]{.azul}."
+:::
+
+## Desenhando uma Barra
+
+::: {.fragment}
+[P.]{.azul} E se a pessoa não souber como desenhar a barra, como você explicaria como ela deve fazer esse desenho?
+:::
+
+::: {.fragment}
+- Quando eu disser [barra]{.azul .forte} e uma [cor]{.verde} você deve [desenhar um retângulo]{.vermelho} de [30 por 60 todo pintado nesta cor]{.azul}.
+:::
+
+::: {.fragment}
+- Explicação em "computês" (linguagem [Pyret]{.azul}):
+:::
+
+::: {.fragment}
+```pyret
+fun barra(cor):
+  rectangle(30, 60, "solid", cor)
+end
+```
+
+::: {.quadro style="text-align: center;"}
+Estamos descrevendo uma ação [genérica]{.azul .forte}:<br>funciona para qualquer cor!
+:::
+:::
+
+## barra é uma Função
+
+[Definição]{.azul .forte}
+
+::: {.pyret-live data-height="430"}
+::: {style="display: none;"}
+```pyret
+use context starter2024
+
+```
+:::
+
+```pyret
+fun barra(cor):
+  rectangle(30, 60, "solid", cor)
+end
+```
+:::
+
+[Aplicação]{.vermelho .forte}
+
+:::: {.columns}
+::: {.column width="50%"}
+```{.pyret code-line-numbers="false"}
+barra("blue")
+```
+
+![](images/aula03/barra-azul.svg){.nostretch fig-alt="Barra azul." height=100px}
+:::
+::: {.column width="50%"}
+```{.pyret code-line-numbers="false"}
+barra("yellow")
+```
+
+![](images/aula03/barra-amarela.svg){.nostretch fig-alt="Barra amarela." height=100px}
+:::
+::::
+
+- `"blue"`{.pyret}: [Valor]{.azul}
+- a barra desenhada: [Resultado da avaliação da expressão]{.azul}
+
+---
+
+::: {.quadro .grande}
+O uso de [variáveis]{.azul .forte} permite trabalhar a [Generalização]{.vermelho .forte}!
+:::
+
+## Como construir uma função
+
+[Passo 1]{.azul}: Escolher um nome para a função
+
+[Passo 2]{.azul}: Definir os tipos das [entradas]{.azul} e [saída]{.azul} e dar um nome aos [argumentos]{.verde}
+
+[Passo 3]{.azul}: Definir [o que a função faz]{.vermelho} com a [entrada]{.azul} para [gerar a saída]{.azul}
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="58%"}
+::: {.fragment}
+::: {.problema data-nome="Criar uma Barra"}
+[Dado o nome de uma cor, cria uma barra sólida de 30x60 com esta cor.]{.objetivo}
+
+[Um nome de cor (string).]{.entrada}
+
+[Uma imagem de barra sólida de 30x60 na cor dada.]{.saida}
+:::
+:::
+:::
+::: {.column width="42%"}
+::: {.fragment}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 400 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função barra: recebe cor, do tipo String, e chama rectangle com 30, 60, &quot;solid&quot; e cor; devolve Image.">
+<defs><marker id="a03-barra1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="40" y="75" width="330" height="235" rx="18"/><rect class="aba" x="30" y="55" width="83.5" height="40" rx="6"/><text class="aba-nome" x="71.75" y="75">barra</text>
+<text x="225" y="18"><tspan class="var">cor</tspan><tspan class="tipo"> :: String</tspan></text>
+<polyline class="seta" points="225,32 225,73" marker-end="url(#a03-barra1)"/>
+<text class="valor" x="105" y="140">30</text>
+<polyline class="seta" points="105,155 105,198" marker-end="url(#a03-barra1)"/>
+<text class="valor" x="165" y="140">60</text>
+<polyline class="seta" points="165,155 165,198" marker-end="url(#a03-barra1)"/>
+<text class="valor" x="230" y="140">&quot;solid&quot;</text>
+<polyline class="seta" points="230,155 230,198" marker-end="url(#a03-barra1)"/>
+<text class="var" x="310" y="140">cor</text>
+<polyline class="seta" points="310,155 310,198" marker-end="url(#a03-barra1)"/>
+<rect class="op" x="75" y="201" width="260" height="42" rx="6"/><text class="op-nome" x="205" y="222">rectangle</text>
+<polyline class="seta" points="205,245 205,345" marker-end="url(#a03-barra1)"/>
+<text class="tipo" x="205" y="365">Image</text>
+</svg>
+```
+:::
+:::
+::::
+
+## Como construir uma função
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="58%"}
+::: {.codigo-m}
+```{.pyret code-line-numbers="false"}
+fun barra(cor :: String) -> Image:
+  rectangle(30, 60, "solid", cor)
+end
+```
+:::
+
+::: {.explicacao}
+`barra`{.pyret} é uma função que, dada uma [cor]{.verde}, desenha um retângulo de tamanho 30 x 60 desta [cor]{.verde}.
+:::
+:::
+::: {.column width="42%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 400 385" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função barra: recebe cor, do tipo String, e chama rectangle com 30, 60, &quot;solid&quot; e cor; devolve Image.">
+<defs><marker id="a03-barra2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="40" y="75" width="330" height="235" rx="18"/><rect class="aba" x="30" y="55" width="83.5" height="40" rx="6"/><text class="aba-nome" x="71.75" y="75">barra</text>
+<text x="225" y="18"><tspan class="var">cor</tspan><tspan class="tipo"> :: String</tspan></text>
+<polyline class="seta" points="225,32 225,73" marker-end="url(#a03-barra2)"/>
+<text class="valor" x="105" y="140">30</text>
+<polyline class="seta" points="105,155 105,198" marker-end="url(#a03-barra2)"/>
+<text class="valor" x="165" y="140">60</text>
+<polyline class="seta" points="165,155 165,198" marker-end="url(#a03-barra2)"/>
+<text class="valor" x="230" y="140">&quot;solid&quot;</text>
+<polyline class="seta" points="230,155 230,198" marker-end="url(#a03-barra2)"/>
+<text class="var" x="310" y="140">cor</text>
+<polyline class="seta" points="310,155 310,198" marker-end="url(#a03-barra2)"/>
+<rect class="op" x="75" y="201" width="260" height="42" rx="6"/><text class="op-nome" x="205" y="222">rectangle</text>
+<polyline class="seta" points="205,245 205,345" marker-end="url(#a03-barra2)"/>
+<text class="tipo" x="205" y="365">Image</text>
+</svg>
+```
+:::
+::::
+
+## Como construir uma função
+
+- Sintaxe em [Pyret]{.azul}:
+
+```{.pyret code-line-numbers="false"}
+fun <nome-da-função>(<parâmetros>):
+    <expressão>
+end
+```
+
+<br>
+
+- A expressão da função também é chamada de [corpo da função]{.azul}.
+- Toda função possui uma [única expressão]{.azul}
+  - Tipicamente composta de múltiplas expressões/funções
+
+## Exercícios
+
+[Exercício 1:]{.azul} Construa expressões para desenhar essas bandeiras:
+
+![](images/aula03/bandeiras-suica-emirados-panama.png){.nostretch fig-alt="Bandeiras da Suíça, dos Emirados Árabes Unidos e do Panamá." width=90% fig-align="center"}
+
+Funções úteis (ver <https://pyret.org/docs/horizon/image.html>)
+
+::: {.codigo-m}
+```{.pyret code-line-numbers="false"}
+overlay-align :: (place-x :: XPlace, place-y :: YPlace,
+                  img1 :: Image, img2 :: Image) -> Image
+
+star :: (side-length :: Number, mode :: String, color :: ImageColor) -> Image
+
+beside :: (img1 :: Image, img2 :: Image) -> Image
+
+above :: (img1 :: Image, img2 :: Image) -> Image
+```
+:::
+
+## Exercícios
+
+[Exercício 2:]{.azul} Construa uma função que, dadas 3 cores, desenha uma bandeira nas cores dadas:
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="65%"}
+```{.pyret code-line-numbers="false"}
+bandeira("black", "gold", "red")
+```
+:::
+::: {.column width="35%"}
+![](images/aula03/bandeira-preta-amarela-vermelha.svg){.nostretch fig-alt="Bandeira com barras preta, amarela e vermelha, da esquerda para a direita." height=75px}
+:::
+::::
+
+[Exercício 3:]{.azul} Construa uma função para desenhar bandeiras no seguinte formato:
+
+![](images/aula03/bandeiras-com-estrela.svg){.nostretch fig-alt="Duas bandeiras de três barras verticais com uma estrela no centro, da mesma cor da terceira barra." height=90px fig-align="center"}
+
+## Exercícios
+
+[Exercício 4:]{.azul} Construa uma função que, dado um número, mostra o número dentro de um círculo vermelho.
+
+<br>
+
+[Exercício 5:]{.azul} Uma padaria vende pão por 2 reais, bolinho por 3 reais e croissant por 4 reais. Construa uma função que, dado o número de pães, bolinhos e croissants que o cliente quer comprar, calcula o que ele deve pagar, e mostra dentro de um círculo vermelho.
+
+## Funções Úteis (Exercício 3, 4 e 5)
+
+:::: {.columns .codigo-p}
+::: {.column width="49%"}
+```{.pyret code-line-numbers="false"}
+text :: (
+  string :: String,
+  font-size :: Number,
+  color :: ImageColor
+) -> Image
+```
+
+::: {style="font-size: 0.8em;"}
+*Constructs an image of `string`, using the given font size and color.*
+:::
+
+[Exemplos:]{.azul}
+
+```{.pyret code-line-numbers="false"}
+text("Hello", 24, "olive")
+```
+
+![](images/aula03/texto-hello.svg){.nostretch fig-alt="A palavra Hello escrita em verde-oliva." height=42px}
+
+```{.pyret code-line-numbers="false"}
+text("Goodbye", 36, "indigo")
+```
+:::
+::: {.column width="51%"}
+```{.pyret code-line-numbers="false"}
+num-to-string :: (n :: Number) -> String
+```
+
+::: {style="font-size: 0.8em;"}
+*Returns a String representing a literal form of the number.*
+:::
+
+[Exemplos:]{.azul}
+
+```{.pyret code-line-numbers="false"}
+check:
+  num-to-string(2.5) is "5/2"
+  num-to-string(2) is "2"
+  num-to-string(2/3) is "2/3"
+  num-to-string(~2.718) is "~2.718"
+  num-to-string(~6.022e23) is "~6.022e+23"
+end
+```
+:::
+::::
+
+## Cores
+
+::: {style="font-size: 0.8em;"}
+<http://docs.racket-lang.org/draw/color-database___.html>
+:::
+
+![](images/aula03/tabela-cores.png){.nostretch fig-alt="Tabela com amostras e nomes das cores aceitas como string, de Orange Red a Black." width=100% fig-align="center"}
+
+# Linguagem: Sintaxe e Semântica
+
+## Linguagem
+
+- O objetivo de uma linguagem é [transmitir informação]{.azul}.
+
+<br>
+
+::: {.fragment}
+- Para se construir uma linguagem são necessários:
+  - [Símbolos]{.azul}
+  - [Sintaxe]{.azul}
+  - [Semântica]{.azul}
+:::
+
+## Símbolos
+
+- Quando escrevemos um texto, usamos os [símbolos]{.azul} permitidos pela linguagem que estamos utilizando…
+
+## Sintaxe
+
+::: {.incremental}
+- Para escrever as frases, seguimos [as regras da sintaxe da linguagem]{.azul}, que dizem como devem ser formadas as sentenças.
+
+- Em linguagem natural, as frases tendem a ter muitas palavras (não se concentrando estritamente na essência a ser transmitida).
+
+- Linguagens de programação tendem a ser muito mais objetivas.
+:::
+
+## Semântica
+
+- [Semântica]{.azul} é o significado das palavras ou símbolos de uma linguagem.
+
+:::: {.columns style="text-align: center;"}
+::: {.column width="33%"}
+![](images/aula03/semantica-casa.png){.nostretch fig-alt="Desenho de uma casa." height=110px}
+
+[casa]{.vermelho .forte}
+:::
+::: {.column width="33%"}
+![](images/aula03/semantica-saudade.png){.nostretch fig-alt="Uma nuvem vazia: saudade não tem um desenho óbvio." height=110px}
+
+[saudade]{.vermelho .forte}
+:::
+::: {.column width="33%"}
+![](images/aula03/semantica-escolha.png){.nostretch fig-alt="Boneco pensativo diante de um caminho que se divide em várias setas." height=110px}
+
+[escolha]{.vermelho .forte}
+:::
+::::
+
+::: {.fragment}
+- Novos símbolos podem ser criados, e sua semântica definida:
+  - "Sepá"
+  - Internet
+  - `MESA = circle(200, "solid", "lightgray")`{.pyret}
+:::
+
+## Execução de Programas
+
+::: {.incremental}
+- Para entender um texto, precisamos conhecer a [semântica]{.azul} de todas as palavras usadas no [texto]{.azul}.
+
+- Para executar um programa, o computador precisa entender a [semântica]{.azul} de todas as palavras usadas no [programa]{.azul}.
+:::
+
+::: {.fragment}
+[P.]{.azul} Como o computador faz isso?
+:::
+
+::: {.incremental}
+- O computador guarda uma tabela com as palavras conhecidas e seu significado (como um dicionário).
+
+- Essa lista pode ser modificada durante a execução de um programa…
+:::
+
+## Tabela de Nomes
+
+| Nome                | Tipo      | Valor (significado)                     |
+|:--------------------|:----------|:----------------------------------------|
+| `false`{.pyret}     | constante | Valor lógico "falso"                    |
+| `num-sqr`{.pyret}   | função    | Função que eleva um número ao quadrado  |
+| `circle`{.pyret}    | função    | Função que gera a imagem de um círculo  |
+
+<br>
+
+- Em Pyret, estes nomes são [pré-definidos]{.azul}, sua semântica está embutida no processador da linguagem.
+- Mas podemos definir novos nomes!
+
+## Definindo Nomes
+
+- Novos nomes podem ser criados, e sua semântica definida:
+
+::: {.codigo-m}
+```pyret
+PI = 3.14
+MESA = circle(200, "solid", "lightgray")
+fun media(a :: Number, b :: Number) -> Number:
+  doc: "Dados dois números, retorna a média entre eles."
+  (a + b) / 2
+end
+```
+
+::: {style="font-size: 0.85em; margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `PI`{.pyret}     | constante | 3.14                                     |
++------------------+-----------+------------------------------------------+
+| `MESA`{.pyret}   | constante | Imagem de um círculo cinza de raio 200   |
++------------------+-----------+------------------------------------------+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+:::
+:::
+
+## Exemplo
+
+```{.pyret code-line-numbers="1-3"}
+fun media(a :: Number, b :: Number) -> Number:
+  (a + b) / 2
+end
+
+media(2, 4)
+```
+
+::: {style="margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+:::
+
+## Exemplo
+
+```{.pyret code-line-numbers="5"}
+fun media(a :: Number, b :: Number) -> Number:
+  (a + b) / 2
+end
+
+media(2, 4)
+```
+
+::: {style="margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+| `a`{.pyret}      | constante | 2                                        |
++------------------+-----------+------------------------------------------+
+| `b`{.pyret}      | constante | 4                                        |
++------------------+-----------+------------------------------------------+
+:::
+
+## Exemplo
+
+```{.pyret code-line-numbers="6"}
+fun media(a :: Number, b :: Number) -> Number:
+  (a + b) / 2
+end
+
+media(2, 4)
+>> 3
+```
+
+::: {style="margin-top: 1em;"}
++------------------+-----------+------------------------------------------+
+| Nome             | Tipo      | Valor (significado)                      |
++:=================+:==========+:=========================================+
+| `media`{.pyret}  | função    | ```{.pyret code-line-numbers="false"}    |
+|                  |           | fun media(a, b):                         |
+|                  |           |   (a + b) / 2                            |
+|                  |           | end                                      |
+|                  |           | ```                                      |
++------------------+-----------+------------------------------------------+
+:::
+
+<br>
+
+- As constantes `a`{.pyret} e `b`{.pyret} só existem durante a execução da função `media`{.pyret}!
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::

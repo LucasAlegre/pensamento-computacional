@@ -1,0 +1,840 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 02 – Problemas e Algoritmos"
+subtitle: "Aula 02 – Problemas e Algoritmos"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+## Pensamento Computacional
+
+::: {.definicao data-nome="Definição: Pensamento Computacional"}
+[Pensamento Computacional]{.azul .forte} é o processo mental usado para [descrever e analisar processos]{.azul .forte} de forma sistemática usando os [fundamentos e técnicas da ciência da computação]{.azul .forte}.
+:::
+
+::: {.fragment}
+Pensamento computacional envolve o domínio de
+
+- [[Problemas:]{.vermelho} analisar, comparar e descrever problemas de forma precisa, objetiva e sistemática;]{.em-foco .fragment .custom}
+- [Algoritmos e Modelos:]{.verde} criar, descrever e avaliar processos usando algoritmos e modelos computacionais.
+:::
+
+## Computação
+
+::: {.fragment}
+A [Ciência da Computação trata]{.azul} da questão de como [resolver problemas]{.azul}, incluindo:
+:::
+
+::: {.incremental}
+- Análise do que são problemas
+- Como definir, classificar, relacionar, e resolver problemas
+- Definir se é possível ou não existir uma solução automatizada para um problema
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+Uma [solução computacional]{.azul} para um problema é um [algoritmo]{.azul}.
+:::
+
+::: {.incremental}
+- O estudo dos algoritmos, incluindo técnicas, linguagens e ferramentas para projetar, analisar e automatizar algoritmos, é o núcleo da [ciência da computação]{.azul}.
+:::
+
+## Computação já existia na antiguidade ...
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="70%"}
+- [1700-2000 a.C.:]{.italico} Egípcios desenvolveram algoritmos para multiplicação
+:::
+::: {.column width="30%"}
+![](images/aula02/egipcios.jpg){.nostretch fig-alt="Três figuras egípcias antigas, em desenho." width=80%}
+:::
+::::
+
+:::: {.columns .fragment style="display: flex; align-items: center;"}
+::: {.column width="70%"}
+- [1600 a.C.:]{.italico} Babilônios desenvolveram algoritmos para fatoração
+:::
+::: {.column width="30%"}
+![](images/aula02/tabuleta-babilonica.jpg){.nostretch fig-alt="Tabuleta babilônica com escrita cuneiforme." width=80%}
+:::
+::::
+
+:::: {.columns .fragment style="display: flex; align-items: center;"}
+::: {.column width="70%"}
+- [820 d.C.:]{.italico} Al-Khawarizmi descreveu algoritmos para resolver equações lineares
+:::
+::: {.column width="30%"}
+![](images/aula02/al-khawarizmi.jpg){.nostretch fig-alt="Estátua de Al-Khawarizmi." height=190px}
+:::
+::::
+
+## Algoritmos
+
+::: {.incremental}
+- Mas a partir do século XX, cientistas começaram a investigar:
+  - que tipos de problemas podemos resolver com [algoritmos]{.azul .forte}?
+  - que técnicas se pode usar para construir [algoritmos]{.azul .forte}?
+  - que linguagens são adequadas para descrever [algoritmos]{.azul .forte}?
+  - como se pode automatizar a execução de [algoritmos]{.azul .forte}?
+  - como avaliar [algoritmos]{.azul .forte} (quantitativamente e qualitativamente)?
+:::
+
+##
+
+::: {.quadro .grande}
+[O que é um problema?]{.vermelho}
+:::
+
+## Problema
+
+[Dicionário Michaelis:]{.azul}
+
+1. [Tema, em qualquer área do conhecimento, cuja resposta requer considerável pesquisa, estudo e reflexão.]{.muted}
+2. [Questão levantada para inquirição, consideração, discussão, decisão ou solução:...]{.muted}
+3. [Dificuldade ou obstáculo que requer grande esforço para ser solucionado ou vencido:...]{.muted}
+4. [Situação conflitante; dificuldade.]{.muted}
+5. [Pessoa, coisa ou situação que causa incômodo ou preocupação.]{.muted}
+6. [Distúrbio ou disfunção orgânica ou psíquica que afeta o equilíbrio de um indivíduo:...]{.muted}
+7. [MAT - Toda questão em que se procura calcular uma ou várias quantidades desconhecidas, denominadas incógnitas, ligadas mediante relações a outras conhecidas, chamadas dados.]{.azul}
+
+## Problemas
+
+::: {.incremental}
+- Como fazer um bolo?
+- Como escolher o melhor telefone para comprar?
+- Como colocar fichas de clientes em ordem alfabética?
+- Como escolher uma música?
+- Como encontrar a cura para uma doença?
+- Como diminuir desigualdades sociais?
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+[Existem diferentes tipos de problemas ...]{.vermelho}
+:::
+
+##
+
+::: {.quadro .grande}
+["Resolver"]{.azul .forte} [envolve definir o]{.azul} [problema]{.vermelho} [e a]{.azul} [solução]{.verde} [esperada.]{.azul}
+:::
+
+## Solução
+
+[Dicionário Michaelis:]{.azul}
+
+1. [Aquilo que resolve ou soluciona uma dificuldade ou um problema; recurso.]{.muted}
+2. [Resposta correta de uma questão de uma prova; resultado.]{.muted}
+3. [Aquilo com que se considera encerrado um assunto; conclusão.]{.muted}
+4. [Palavra ou frase que representa a decifração de uma charada ou enigma; resposta.]{.muted}
+5. [MAT - Conjunto de operações que precisam ser realizadas para que se encontre a resposta de um problema ou de uma equação.]{.azul}
+6. ...
+
+::: {.quadro .center}
+[Normalmente, para encontrar uma solução para um problema usa-se um processo de [resolução]{.forte} ...]{.vermelho}
+:::
+
+## Resolução
+
+[Dicionário Michaelis:]{.azul}
+
+1. [Ato ou efeito de resolver(-se).]{.muted}
+2. [Decisão tomada para resolver uma situação duvidosa.]{.muted}
+3. [Debate para pôr fim a um impasse.]{.muted}
+4. [O resultado desse debate.]{.muted}
+5. [Potencial para deliberar.]{.muted}
+6. [LÓG - [Decomposição]{.forte} de uma proposição em outras mais simples.]{.azul}
+7. ...
+
+## Habilidades para Resolver Problemas
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="55%"}
+- capacidade de análise e síntese;
+- pensamento crítico;
+- criatividade;
+- comunicação;
+- cooperação;
+- organização;
+- capacidade de abstração;
+- conhecimento de diversas áreas;
+:::
+::: {.column width="45%"}
+![](images/aula02/cerebro.jpg){.nostretch fig-alt="Desenho de um cérebro: um lado com fórmulas matemáticas, o outro com manchas coloridas de tinta." width=100%}
+:::
+::::
+
+- [domínio de abstrações]{.azul} (matemáticas, como a aritmética, e computacionais, como formas de representar a informação e processos)
+
+## Exemplo: Como escolher um celular?
+
+:::: {.columns}
+::: {.column width="60%"}
+- Fazer uma escolha totalmente intuitiva; ou
+
+<br>
+
+- Montar uma planilha com características de cada modelo (tamanho, preço, câmera, resolução da tela, ...); Dar pesos para cada característica; Construir uma fórmula matemática que define o score de cada celular; Escolher o celular com melhor score
+:::
+::: {.column width="40%"}
+![](images/aula02/celulares.jpg){.nostretch fig-alt="Vários modelos de celular lado a lado." width=100%}
+:::
+::::
+
+::: {.quadro .center .fragment}
+[Usamos abstrações matemáticas (números, matrizes, funções) para ajudar a solucionar o problema!]{.vermelho}
+:::
+
+## Exemplo: Como escolher um celular?
+
+:::: {.columns}
+::: {.column width="60%"}
+Podemos usar o [pensamento computacional]{.azul} para ajudar na resolução, definindo o processo a ser seguido:
+
+::: {.incremental}
+1. Definir que características são relevantes;
+2. Montar uma planilha com características de cada modelo (tamanho, preço, câmera, resolução da tela, ...);
+3. Dar pesos para cada característica;
+4. Construir uma fórmula matemática que define o score de cada celular;
+5. Escolher o celular com melhor score
+:::
+:::
+::: {.column width="40%"}
+![](images/aula02/celulares.jpg){.nostretch fig-alt="Vários modelos de celular lado a lado." width=100%}
+:::
+::::
+
+::: {.quadro .center .fragment}
+[Isso é um Algoritmo!]{.vermelho}
+:::
+
+## Problema
+
+::: {.definicao data-nome="Definição: Problema"}
+Um [problema]{.azul} é definido por uma [entrada]{.azul}, que descreve os recursos e informações que podem ser usados na solução do problema, uma [saída]{.azul}, que descreve a solução esperada do problema, e uma [descrição precisa e objetiva do problema]{.azul} em si, que usualmente é formulada em forma interrogativa (pergunta). É sugerido dar um nome ao problema.
+:::
+
+Utilizaremos o seguinte modelo para definição de problemas:
+
+::: {.problema data-nome="Nome do Problema"}
+[Enunciado/pergunta do problema, evidenciando a relação entre a saída e a entrada.]{.objetivo}
+
+[Recursos/informações para solucionar o problema.]{.entrada}
+
+[Descrição da solução esperada.]{.saida}
+:::
+
+## Problema
+
+O [nome do problema]{.azul} deve dar uma pista sobre o que está sendo resolvido. Pode-se usar uma [ação]{.azul} (por exemplo, calcular média) ou um [resultado]{.azul} (por exemplo, média).
+
+::: {.problema .nome-em-foco data-nome="Nome do Problema"}
+[Enunciado/pergunta do problema, evidenciando a relação entre a saída e a entrada.]{.objetivo}
+
+[Recursos/informações para solucionar o problema.]{.entrada}
+
+[Descrição da solução esperada.]{.saida}
+:::
+
+## Problema
+
+A [entrada]{.azul} deve descrever o que [é necessário para resolver o problema]{.azul}. Dependendo do problema, podem ser informações, recursos, equipamentos, etc. Devemos sempre identificar os [tipos das entradas]{.azul} ([um]{.vermelho} número, [uma]{.vermelho} imagem, [uma]{.vermelho} pilha de cartas, [um]{.vermelho} liquidificador, etc.)
+
+::: {.problema data-nome="Nome do Problema"}
+[Enunciado/pergunta do problema, evidenciando a relação entre a saída e a entrada.]{.objetivo}
+
+[Recursos/informações para solucionar o problema.]{.entrada .em-foco}
+
+[Descrição da solução esperada.]{.saida}
+:::
+
+- Note o uso do artigo indefinido ([um]{.vermelho}/[uma]{.vermelho}). O procedimento deve ser genérico e válido para qualquer número, imagem, pilha de cartas, etc.
+
+## Problema
+
+A [saída]{.azul} deve descrever [o que achamos que é a solução]{.azul} [(e não como chegamos na solução, lembre que estamos descrevendo o problema e não como solucioná-lo).]{.italico} Aqui também devemos sempre identificar o [tipo]{.azul} da saída.
+
+::: {.problema data-nome="Nome do Problema"}
+[Enunciado/pergunta do problema, evidenciando a relação entre a saída e a entrada.]{.objetivo}
+
+[Recursos/informações para solucionar o problema.]{.entrada}
+
+[Descrição da solução esperada.]{.saida .em-foco}
+:::
+
+## Problema
+
+A [descrição do problema]{.azul} em si deve [relacionar a entrada com a saída]{.azul}. Pode-se formular esta descrição em forma afirmativa ou interrogativa, por exemplo:
+
+- Dados dois números, como calcular a média aritmética deles?
+- Dados dois números, calcular sua média aritmética.
+
+::: {.problema data-nome="Nome do Problema"}
+[Enunciado/pergunta do problema, evidenciando a relação entre a saída e a entrada.]{.objetivo .em-foco}
+
+[Recursos/informações para solucionar o problema.]{.entrada}
+
+[Descrição da solução esperada.]{.saida}
+:::
+
+## Exemplo: Bolo
+
+::: {.incremental}
+- Imagine que você gostaria de comer um bolo, mas não tem um bolo.
+- Como seria a [definição do problema]{.azul} que você tem?
+- Neste exemplo, a solução (saída) é fácil de determinar: o bolo.
+- Mas como obter um bolo?
+- Há diferentes possibilidades, dependendo do que existe à disposição
+:::
+
+![](images/aula02/bolo.jpg){.nostretch .fragment fig-alt="Um bolo redondo com furo no meio, sobre um prato." width=35% fig-align="center"}
+
+## Exemplo: Bolo
+
+::: {.problema data-nome="Obter um bolo – v1"}
+[Como obter um bolo, utilizando a receita, os ingredientes e recursos da cozinha disponíveis?]{.objetivo}
+
+[Ingredientes, receita, cozinha equipada.]{.entrada}
+
+[Bolo.]{.saida}
+:::
+
+![](images/aula02/bolo.jpg){.nostretch fig-alt="Um bolo redondo com furo no meio, sobre um prato." width=35% fig-align="center"}
+
+## Exemplo: Bolo
+
+::: {.problema data-nome="Obter um bolo – v2"}
+[Como obter um bolo, utilizando o dinheiro disponível?]{.objetivo}
+
+[Dinheiro.]{.entrada}
+
+[Bolo.]{.saida}
+:::
+
+![](images/aula02/bolo.jpg){.nostretch fig-alt="Um bolo redondo com furo no meio, sobre um prato." width=35% fig-align="center"}
+
+## Considerações
+
+::: {.incremental}
+- A definição do problema é a [primeira etapa da resolução]{.azul}.
+- Pode-se adicionar [restrições]{.azul} à definição do problema
+  - (por exemplo, não se pode sair de casa).
+- O problema deve ser descrito da forma mais [precisa e objetiva]{.azul} possível.
+- Ao discutirmos como definir um problema, já estamos inconscientemente [trabalhando na solução]{.azul}.
+:::
+
+![](images/aula02/bolo.jpg){.nostretch .fragment fig-alt="Um bolo redondo com furo no meio, sobre um prato." width=32% fig-align="center"}
+
+## Considerações
+
+::: {.fragment}
+As entradas e a saída de um problema podem ser de vários [tipos]{.azul} (dependendo do problema que se quer resolver):
+:::
+
+::: {.incremental}
+- um número;
+- uma palavra;
+- uma imagem;
+- uma música;
+- uma descrição de um processo (por exemplo, a receita de bolo);
+- ...
+:::
+
+## Exemplo: Teorema de Pitágoras
+
+::: {.problema data-nome="Provar Teorema de Pitágoras"}
+[O teorema de Pitágoras é válido?]{.objetivo}
+
+[O enunciado do Teorema de Pitágoras: "Dado um triângulo retângulo com hipotenusa $a$ e catetos $b$ e $c$: $a^2 = b^2 + c^2$."]{.entrada}
+
+[Verdadeiro ou Falso.]{.saida}
+:::
+
+::: {.problema data-nome="Obter a hipotenusa"}
+[Como obter a hipotenusa de um triângulo retângulo, dados seus catetos?]{.objetivo}
+
+[Dois números representando os catetos de um triângulo retângulo.]{.entrada}
+
+[Um número que representa a hipotenusa deste triângulo.]{.saida}
+:::
+
+## Exemplo: Sentido da Vida
+
+::: {.problema data-nome="Sentido da Vida"}
+[Qual o sentido da vida?]{.objetivo}
+
+[???]{.entrada}
+
+[???]{.saida}
+:::
+
+- Nem sempre é fácil definir o problema ...
+- Mas a própria tentativa de defini-lo exige reflexão e portanto é um [passo na direção de solucioná-lo]{.azul}!
+
+## Instâncias de Problemas
+
+::: {.definicao data-nome="Definição: Instância"}
+Uma [instância]{.azul} de um problema é uma [entrada concreta]{.azul} do problema.
+:::
+
+## Instâncias de Problemas
+
+::: {.problema data-nome="Obter a hipotenusa"}
+[Como obter a hipotenusa de um triângulo retângulo, dados seus catetos?]{.objetivo}
+
+[Dois números representando os catetos de um triângulo retângulo.]{.entrada}
+
+[Um número que representa a hipotenusa deste triângulo.]{.saida}
+:::
+
+O problema de obter a hipotenusa é [genérico]{.azul}: deve valer para [qualquer]{.azul} triângulo retângulo.
+
+Exemplo de instâncias:
+
+- [3 e 5]{.azul}
+- [1000 e 24]{.azul}
+- [10 e 10]{.azul}
+
+## Problema
+
+::: {.definicao data-nome="Definição: Problema"}
+Um [problema]{.azul} é definido por uma [entrada]{.azul}, que descreve os recursos e informações que podem ser usados na solução do problema, uma [saída]{.azul}, que descreve a solução esperada do problema, e uma [descrição precisa e objetiva do problema]{.azul} em si, que usualmente é formulada em forma interrogativa (pergunta). É sugerido dar um nome ao problema.
+:::
+
+Utilizaremos o seguinte modelo para definição de problemas:
+
+::: {.problema data-nome="Nome do Problema"}
+[Enunciado/pergunta do problema, evidenciando a relação entre a saída e a entrada.]{.objetivo}
+
+[Recursos/informações para solucionar o problema.]{.entrada}
+
+[Descrição da solução esperada.]{.saida}
+:::
+
+## Pensamento Computacional
+
+::: {.definicao data-nome="Definição: Pensamento Computacional"}
+[Pensamento Computacional]{.azul .forte} é o processo mental usado para [descrever e analisar processos]{.azul .forte} de forma sistemática usando os [fundamentos e técnicas da ciência da computação]{.azul .forte}.
+:::
+
+Pensamento computacional envolve o domínio de
+
+- [Problemas:]{.vermelho} analisar, comparar e descrever problemas de forma precisa, objetiva e sistemática;
+- [[Algoritmos e Modelos:]{.verde} criar, descrever e avaliar processos usando algoritmos e modelos computacionais.]{.em-foco}
+
+## Como solucionamos problemas?
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pensamento leva ao modelo da solução, que leva à execução">
+<defs><marker id="fluxo-construir" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="op" cx="105" cy="200" rx="95" ry="55"/><text class="op-nome" x="105" y="200">Pensamento</text>
+<rect class="cond" x="275" y="150" width="210" height="100" rx="6"/><text class="cond-nome" x="380" y="200">Modelo da Solução</text>
+<ellipse class="op" cx="655" cy="200" rx="95" ry="55"/><text class="op-nome" x="655" y="200">Execução</text>
+<polyline class="seta" points="203,200 271,200" marker-end="url(#fluxo-construir)"/>
+<polyline class="seta" points="488,200 556,200" marker-end="url(#fluxo-construir)"/>
+<g class="fragment" data-fragment-index="1"><text class="nota" x="235" y="60">Como construir o plano?</text></g>
+<g class="fragment" data-fragment-index="1"><polyline class="seta" points="235,80 235,184" marker-end="url(#fluxo-construir)"/></g>
+</svg>
+```
+
+## Problema 1
+
+- João tem uma banana e duas maçãs. Quantas frutas ele tem?
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 2em;"}
+::: {.column width="35%"}
+![](images/aula02/frutas.jpg){.nostretch fig-alt="Duas maçãs e uma banana formando um rosto sorridente." width=100%}
+:::
+::: {.column width="65%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstrair: 2 mais 1; Algoritmo: igual a 3; Interpretar: João tem 3 frutas">
+<defs><marker id="frutas" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="op" x="10" y="22" width="160" height="76" rx="6"/><text class="op-nome" x="90" y="60">Abstrair</text>
+<rect class="op" x="10" y="162" width="160" height="76" rx="6"/><text class="op-nome" x="90" y="200">Algoritmo</text>
+<rect class="op" x="10" y="302" width="160" height="76" rx="6"/><text class="op-nome" x="90" y="340">Interpretar</text>
+<polyline class="seta" points="90,99 90,160" marker-end="url(#frutas)"/>
+<polyline class="seta" points="90,239 90,300" marker-end="url(#frutas)"/>
+<text class="valor" x="310" y="60">2 + 1</text>
+<text class="tipo" x="310" y="200">= 3</text>
+<text class="var" x="310" y="340">João tem 3 frutas</text>
+<polyline class="seta" points="173,60 206,60" marker-end="url(#frutas)"/>
+<polyline class="seta" points="173,200 206,200" marker-end="url(#frutas)"/>
+<polyline class="seta" points="173,340 206,340" marker-end="url(#frutas)"/>
+</svg>
+```
+:::
+::::
+
+## Problema 2
+
+- Dada uma lista de números, ordená-la em ordem crescente.
+
+::: {style="margin-top: 4em;"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A lista 4, 1, 8, 3 deve virar 1, 3, 4, 8. Como?">
+<defs><marker id="ordena" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="op" x="18" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="50" y="120">4</text>
+<rect class="op" x="86" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="118" y="120">1</text>
+<rect class="op" x="154" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="186" y="120">8</text>
+<rect class="op" x="222" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="254" y="120">3</text>
+<rect class="op" x="434" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="466" y="120">1</text>
+<rect class="op" x="502" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="534" y="120">3</text>
+<rect class="op" x="570" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="602" y="120">4</text>
+<rect class="op" x="638" y="88" width="64" height="64" rx="6"/><text class="op-nome" x="670" y="120">8</text>
+<polyline class="seta" points="300,120 420,120" marker-end="url(#ordena)"/>
+<text class="nota" x="360" y="85">?</text>
+</svg>
+```
+:::
+
+## Problema 3
+
+- Dado o mapa abaixo, qual o caminho mais curto entre Denver e Toronto?
+
+::: {.r-stack}
+![](images/aula02/mapa-problema3.jpg){.nostretch fig-alt="Mapa dos Estados Unidos do jogo Ticket to Ride." width=800px}
+
+![](images/aula02/mapa-problema3-area.jpg){.nostretch .fragment fragment-index=1 fig-alt="O mesmo mapa, com um retângulo em volta da área entre Denver e Toronto." width=800px}
+:::
+
+::: {.fragment .center fragment-index=1}
+[Somente nesta área existem 1360 caminhos ...]{.azul}
+:::
+
+## Problema 4
+
+- Faça um jantar para 30 pessoas.
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 3em;"}
+::: {.column width="27%"}
+![](images/aula02/jantar-mesa.jpg){.nostretch fig-alt="Mesa comprida posta para um jantar." width=100%}
+:::
+::: {.column width="40%"}
+![](images/aula02/jantar-cozinha.jpg){.nostretch fig-alt="Pessoas cozinhando juntas em uma cozinha industrial." width=100%}
+:::
+::: {.column width="33%"}
+![](images/aula02/jantar-cozinheiros.jpg){.nostretch fig-alt="Desenho de três cozinheiros preparando pratos." width=100%}
+:::
+::::
+
+## Problema 5
+
+- Como jogar UNO?
+- Como ganhar no jogo de UNO?
+
+![](images/aula02/uno.jpg){.nostretch fig-alt="Cartas do jogo UNO." width=80% fig-align="center"}
+
+## Exercício
+
+Pense em um problema do mundo real que você acha bastante complexo.
+
+[P.]{.azul} Quais são as [entradas]{.azul} desse problema?
+
+[P.]{.azul} Qual [a saída esperada]{.azul} de um [algoritmo]{.azul} que resolve este problema?
+
+[P.]{.azul} É possível [decompor]{.azul} esse problema em problemas menores?
+
+[P.]{.azul} Se sim, quais são as entradas e saídas de cada subproblema?
+
+## E se os problemas fossem ...
+
+- [[Descreva]{.azul .forte} como encontrar o melhor caminho em um mapa.]{.fragment fragment-index=1}
+- [[Descreva]{.azul .forte} a estratégia para ganhar o jogo de UNO.]{.fragment fragment-index=2}
+
+::: {.quadro .center .fragment fragment-index=6}
+[Técnicas e Linguagens para Projeto de Algoritmos]{.azul}
+:::
+
+- [Dadas duas estratégias para ordenar uma lista de números, qual a [mais eficiente]{.vermelho .forte}?]{.fragment fragment-index=3}
+- [Seria [produtivo]{.vermelho .forte} contratar 10 cozinheiros?]{.fragment fragment-index=4}
+
+::: {.quadro .center .fragment fragment-index=7}
+[Análise de Algoritmos]{.azul}
+:::
+
+- [A estratégia para encontrar o melhor caminho encontra realmente [o melhor]{.verde .forte}? O [computador]{.forte} poderia ajudar a solucionar este problema?]{.fragment fragment-index=5}
+
+::: {.quadro .center .fragment fragment-index=8}
+[Técnicas para Automação]{.azul}
+:::
+
+## Questões
+
+- Quais as [abstrações]{.azul} necessárias para resolver estes problemas?
+
+<br>
+
+- Que [técnicas]{.azul} podemos usar para construir as soluções?
+
+<br>
+
+- Como fazer com que ["máquinas"]{.azul} executem a solução?
+
+## Como solucionamos problemas?
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pensamento leva ao modelo da solução, que leva à execução">
+<defs><marker id="fluxo-executar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="op" cx="105" cy="200" rx="95" ry="55"/><text class="op-nome" x="105" y="200">Pensamento</text>
+<rect class="cond" x="275" y="150" width="210" height="100" rx="6"/><text class="cond-nome" x="380" y="200">Modelo da Solução</text>
+<ellipse class="op" cx="655" cy="200" rx="95" ry="55"/><text class="op-nome" x="655" y="200">Execução</text>
+<polyline class="seta" points="203,200 271,200" marker-end="url(#fluxo-executar)"/>
+<polyline class="seta" points="488,200 556,200" marker-end="url(#fluxo-executar)"/>
+<g class="fragment" data-fragment-index="1"><text class="nota" x="520" y="60">Como executar o plano?</text></g>
+<g class="fragment" data-fragment-index="1"><polyline class="seta" points="520,80 520,184" marker-end="url(#fluxo-executar)"/></g>
+</svg>
+```
+
+## Solução de Problemas Usando Máquinas
+
+[Pensamento:]{.verde} Construir [modelo da solução (plano)]{.azul}
+
+[Execução:]{.azul} Fazer uma máquina executar este modelo
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="60%"}
+- A máquina precisa [entender]{.azul} o plano!
+  - Codificar dados
+  - Codificar algoritmo
+  - Executar
+:::
+::: {.column width="40%"}
+![](images/aula02/engrenagens.jpg){.nostretch fig-alt="Engrenagens encaixadas." width=100%}
+:::
+::::
+
+## Pensamento Computacional
+
+- Técnicas para [projetar]{.azul} e [construir]{.azul} algoritmos:
+  - [Abstrações]{.azul}
+  - [Decomposição]{.azul}
+  - [Generalização]{.azul}
+  - [Transformação]{.azul}
+
+::: {.fragment}
+- Técnicas para garantir e melhorar a [qualidade]{.azul} dos algoritmos
+  - [Viabilidade]{.azul}
+  - [Correção]{.azul}
+  - [Desempenho]{.azul}
+:::
+
+##
+
+::: {.quadro .grande}
+[O que é um algoritmo?]{.vermelho}
+:::
+
+## Algoritmo
+
+::: {.definicao data-nome="Definição: Algoritmo"}
+Um algoritmo é uma [descrição precisa e finita de um processo]{.azul .forte}.
+
+Um algoritmo passível de automatização é chamado de [modelo computacional]{.azul .forte}.
+:::
+
+Um [algoritmo]{.azul} é uma forma de descrever o [processo]{.azul} de resolução de um problema:
+
+- [Como, a partir das entradas dadas, chega-se à saída desejada?]{.vermelho}
+
+## Algoritmos
+
+::: {.incremental}
+- [Algoritmos]{.azul} descrevem [processos]{.azul}
+- Processos são entidades intangíveis
+- É difícil para o ser humano ler um algoritmo e "[enxergar]{.italico}" o que ele significa (sua semântica), pois o significado é a execução do processo (ou seja, ocorre ao longo do tempo)
+- A [habilidade de descrever processos]{.azul}, ou seja, construir algoritmos exige
+  - domínio das [abstrações]{.vermelho} que podem ser usadas para descrever informação;
+  - domínio de [técnicas]{.vermelho} para construir processos;
+  - MUITO [TREINO]{.vermelho}!
+:::
+
+## Exercícios: Voltando ao mapa
+
+![](images/aula02/mapa1-ticket-to-ride.jpg){.nostretch fig-alt="Tabuleiro do jogo Ticket to Ride: mapa dos Estados Unidos com cidades ligadas por rotas de trem." width=100% fig-align="center"}
+
+## Vamos considerar apenas uma parte do mapa...
+
+![](images/aula02/mapa1-regiao.jpg){.nostretch fig-alt="O mesmo tabuleiro, com um retângulo em volta da região central, de Helena a Pittsburgh." width=90% fig-align="center"}
+
+## Vamos visualizar este mapa de forma abstrata
+
+![](images/aula02/mapa1-recorte.jpg){.nostretch fig-alt="Recorte do tabuleiro com a região central." width=88% fig-align="center"}
+
+## Vamos chamar este mapa de [MAPA1]{.roxo}
+
+![](images/aula02/mapa1-abstrato.png){.nostretch fig-alt="Grafo com 16 cidades (Winnipeg, Sault St. Marie, Toronto, Helena, Duluth, Chicago, Pittsburgh, Omaha, Denver, Kansas City, Saint Louis, Nashville, Atlanta, Santa Fe, Oklahoma City e Little Rock) e as ligações entre elas." width=100% fig-align="center"}
+
+## Tarefa 1
+
+- Solucionar este problema para a instância [MAPA1]{.roxo}, [Denver]{.azul}, [Chicago]{.azul}
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados um [mapa]{.roxo}, uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[Um mapa, uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+## Tarefa 1
+
+- Solucionar este problema para a instância [MAPA1]{.roxo}, [Denver]{.azul}, [Chicago]{.azul}
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados o mapa [MAPA1]{.roxo}, a cidade Denver e a cidade Chicago, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[[MAPA1]{.roxo}, [Denver]{.azul}, [Chicago]{.azul}]{.entrada}
+
+[Caminho entre [Denver]{.azul} e [Chicago]{.azul} (lista de cidades).]{.saida}
+:::
+
+- [Quando se escolhe uma instância, o problema deixa de ser genérico e fica concreto.]{.azul}
+
+## Tarefa 2
+
+- Solucionar este problema para a instância [MAPA1]{.roxo}, [Winnipeg]{.azul}, [Atlanta]{.azul}
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados um [mapa]{.roxo}, uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[Um mapa, uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+## Tarefa 3
+
+- Solucionar este problema para a instância [MAPA1]{.roxo}, [Denver]{.azul}, [Chicago]{.azul}
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados um [mapa]{.roxo}, uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[Não pode haver cidades iniciadas com a letra O no caminho.]{.restricoes}
+
+[Um mapa, uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+## Tarefa 4
+
+- Solucionar este problema para a instância [MAPA1]{.roxo}, [Denver]{.azul}, [Toronto]{.azul}
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados um [mapa]{.roxo}, uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[O caminho não pode ter cidades repetidas e precisa passar por no mínimo 5 cidades (sem contar origem e destino).]{.restricoes}
+
+[Um mapa, uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+## Solução Genérica
+
+[P.]{.azul} O que seria a [solução genérica]{.azul} deste problema?
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados um [mapa]{.roxo}, uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[Um mapa, uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+- O que está sendo pedido é [uma descrição]{.azul} de como se encontra um caminho!
+- Essa descrição de como fazer algo é um [ALGORITMO]{.azul}!
+
+## Tarefa de Casa
+
+- Responder o questionário sobre Problemas e Algoritmos no Moodle.
+  - Não vale nota.
+
+<br>
+
+![](images/aula02/moodle-questionario.png){.nostretch fig-alt="Item do Moodle: Questionário sobre Problemas e Algoritmos." width=65% fig-align="center"}
+
+## Próxima Aula
+
+::: {.incremental}
+- Na próxima aula, iremos iniciar o estudo de como resolver problemas usando computação na prática.
+- [Expressões e funções]{.azul}
+- Linguagem de Programação: [Pyret]{.azul}
+:::
+
+## Ambientes de Programação
+
+:::: {.columns style="text-align: center; margin-top: 3em;"}
+::: {.column width="45%"}
+[Pyret Interactive Editor<br>for VSCode]{.azul}
+
+![](images/aula02/logo-vscode.png){.nostretch fig-alt="Logotipo do VSCode." height=190px}
+:::
+::: {.column width="55%"}
+<https://code.pyret.org>
+
+![](images/aula02/code-pyret-org.png){.nostretch fig-alt="Página do code.pyret.org: logotipo do Pyret e os botões Open Editor e Sign in." width=100%}
+:::
+::::
+
+## VSCode – Pyret Extension
+
+![](images/aula02/vscode-extensao-pyret.png){.nostretch fig-alt="Extensão Pyret Interactive Editor na loja de extensões do VSCode." width=88% fig-align="center"}
+
+- [Instale a extensão do Pyret no seu VSCode.]{.azul}
+
+## Linguagem de Programação: Pyret
+
+::: {.incremental}
+- Documentação da Linguagem: <https://pyret.org/docs/latest/index.html>
+- Por que Pyret? – <https://pyret.org/pyret-code/>
+  - Criada para ser uma introdução à computação
+  - Inspirada em outras linguagens funcionais (Scheme, Racket)
+  - Sintaxe simples próxima da sintaxe de Python
+  - De Pyret a Python: <https://dcic-world.org/2025-08-27/booklet_pyret-to-python.html>
+- Extensão sufixo ".arr"
+  - <http://dialectblog.com/2011/05/24/pirate-accent/>
+:::
+
+![](images/aula02/logo-pyret.png){.nostretch fig-alt="Logotipo do Pyret: caveira de pirata com tapa-olho." width=300px fig-align="right"}
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::
+

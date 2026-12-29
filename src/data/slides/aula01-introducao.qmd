@@ -1,0 +1,644 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 01 – Introdução"
+subtitle: "Aula 01 – Introdução"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+## UFRGS
+
+:::: {.columns}
+::: {.column width="62%"}
+- Fundada em 1934 (primeiras faculdades datam de 1895)
+
+<br>
+
+- Melhor Universidade Federal do País segundo Ministério da Educação
+
+<br>
+
+- Top 10 melhores universidades na América Latina segundo Times Higher Education
+
+![](images/aula01/logo-ufrgs.png){.nostretch fig-alt="Logotipo da UFRGS." width=130px fig-align="left"}
+:::
+::: {.column width="38%"}
+![](images/aula01/ufrgs-predio-historico.jpg){.nostretch fig-alt="Prédio histórico da UFRGS, com fachada curva de pedra." width=100%}
+
+![](images/aula01/ufrgs-letreiro.jpg){.nostretch fig-alt="Letreiro metálico da UFRGS em frente a um prédio do campus." width=100%}
+:::
+::::
+
+## Campus em Porto Alegre
+
+![](images/aula01/campi-porto-alegre.jpg){.nostretch fig-alt="Mapa de Porto Alegre com fotos dos campi da UFRGS: Centro, Saúde, Olímpico, Vale (onde fica o INF) e Litoral Norte." width=100%}
+
+## Instituto de Informática (INF)
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="50%"}
+- Um dos maiores institutos de Computação do Brasil
+- ~70 docentes
+- Graduação (>1200 alunos)
+  - Ciência da Computação
+  - Engenharia da Computação
+- Pós-Graduação
+  - Computação
+  - Microeletrônica
+  - Informática na Educação
+:::
+::: {.column width="50%"}
+![](images/aula01/nota-maxima-mec.jpg){.nostretch fig-alt="Cartaz do INF: o Bacharelado em Ciência da Computação recebe nota máxima (5) na avaliação do MEC." width=100%}
+:::
+::::
+
+## {background-image="images/aula01/auditorio-lotado.jpg" aria-label="Foto: auditório do INF lotado de estudantes."}
+
+## {background-image="images/aula01/roda-de-conversa.jpg" aria-label="Foto: professora conversa com uma turma de estudantes sentados."}
+
+## {background-image="images/aula01/salas-e-laboratorios.jpg" aria-label="Fotos: sala de convivência e dois laboratórios de computação do INF."}
+
+## {background-image="images/aula01/datacenter.jpg" aria-label="Foto: corredor de servidores no datacenter do INF."}
+
+## {background-image="images/aula01/biblioteca.jpg" aria-label="Fotos: mesas de estudo e estantes da biblioteca do INF."}
+
+## Alumni
+
+- Muitos ex-alunos do INF hoje estão em grandes empresas de tecnologia.
+
+::: {.center style="margin-top: 1.5em;"}
+![](images/aula01/logo-google.png){.nostretch fig-alt="Google" width=22%} ![](images/aula01/logo-meta.png){.nostretch fig-alt="Meta" width=22%} ![](images/aula01/logo-spotify.png){.nostretch fig-alt="Spotify" width=22%} ![](images/aula01/logo-nvidia.png){.nostretch fig-alt="NVIDIA" width=22%}
+
+![](images/aula01/logo-square-enix.png){.nostretch fig-alt="Square Enix" width=22%} ![](images/aula01/logo-nintendo.png){.nostretch fig-alt="Nintendo" width=22%} ![](images/aula01/logo-rockstar.png){.nostretch fig-alt="Rockstar Games" width=22%} ![](images/aula01/logo-disney-research.png){.nostretch fig-alt="Disney Research" width=22%}
+
+![](images/aula01/logo-imagination.png){.nostretch fig-alt="Imagination" width=22%} ![](images/aula01/logo-mlbam.png){.nostretch fig-alt="MLB Advanced Media" width=22%} ![](images/aula01/logo-synopsys.png){.nostretch fig-alt="Synopsys" width=22%}
+:::
+
+# INF05008<br>Pensamento Computacional
+
+## Professores – INF05008
+
+::: {.incremental}
+- Leila Ribeiro – [leila@inf.ufrgs.br](mailto:leila@inf.ufrgs.br)
+  - Doutora pela TU Berlin/Alemanha
+- Lucio Mauro Duarte – [lmduarte@inf.ufrgs.br](mailto:lmduarte@inf.ufrgs.br)
+  - Doutor pela University of London/Inglaterra
+- Lucas Nunes Alegre – [lnalegre@inf.ufrgs.br](mailto:lnalegre@inf.ufrgs.br)
+  - Doutor pelo INF/UFRGS com período na Vrije Universiteit Brussel/Bélgica
+- Pedro Colle – [phbcolle@inf.ufrgs.br](mailto:phbcolle@inf.ufrgs.br)
+  - Mestrando no PPGC – INF/UFRGS
+:::
+
+## Turmas
+
+- [Turma B]{.azul} (ter/qui 10:30) – Prof. Lucas Nunes Alegre
+
+<br>
+
+- A [sala de aula]{.azul} será divulgada no cronograma
+
+<!-- TODO: demais turmas de 2027/1
+Lista original (2026/2):
+Sala de Aula 109 - 43425
+Turma A (ter/qui 08:30) – Prof. Leila Ribeiro
+Turma B (ter/qui 10:30) – Prof. Lucio Mauro Duarte
+Turma C (ter/qui 13:30) – Prof. Lucas Nunes Alegre
+Turma D (ter/qui 15:30) – Prof. Pedro Colle
+-->
+
+## Monitores {visibility="hidden"}
+
+???
+
+## Aulas
+
+::: {.incremental}
+- A sala das aulas presenciais será divulgada no [cronograma]{.azul}
+- No plano de ensino estão previstas [aulas de laboratório]{.azul}
+  - salas serão divulgadas no cronograma no Moodle
+- As [atividades autônomas]{.azul} serão realizadas pelos alunos de forma individual e assíncrona
+- O [cronograma]{.azul} se encontra no Moodle da disciplina
+:::
+
+## Moodle
+
+- Moodle (UFRGS)
+
+![](images/aula01/moodle.jpg){.nostretch fig-alt="Página inicial da disciplina INF05008 no Moodle Acadêmico da UFRGS." width=70% fig-align="center"}
+
+## Bibliografia
+
+- Livro Online: <https://dcic-world.org>
+
+![](images/aula01/livro-dcic.jpg){.nostretch fig-alt="Página inicial do livro A Data-Centric Introduction to Computing." width=85% fig-align="center"}
+
+## Ambientes de Programação
+
+:::: {.columns style="text-align: center; margin-top: 3em;"}
+::: {.column width="45%"}
+[Pyret Interactive Editor<br>for VSCode]{.azul}
+
+![](images/aula01/logo-vscode.png){.nostretch fig-alt="Logotipo do VSCode." height=190px}
+:::
+::: {.column width="55%"}
+<https://code.pyret.org>
+
+![](images/aula01/code-pyret-org.png){.nostretch fig-alt="Página do code.pyret.org: logotipo do Pyret e os botões Open Editor e Sign in." width=100%}
+:::
+::::
+
+## VSCode – Pyret Extension
+
+![](images/aula01/vscode-extensao-pyret.png){.nostretch fig-alt="Extensão Pyret Interactive Editor na loja de extensões do VSCode." width=88% fig-align="center"}
+
+- [Instale a extensão do Pyret no seu VSCode.]{.azul}
+
+## Linguagem de Programação: Pyret
+
+::: {.incremental}
+- Documentação da Linguagem: <https://pyret.org/docs/latest/index.html>
+- Por que Pyret? – <https://pyret.org/pyret-code/>
+  - Criada para ser uma introdução à computação
+  - Inspirada em outras linguagens funcionais (Scheme, Racket)
+  - Sintaxe simples próxima da sintaxe de Python
+  - De Pyret a Python: <https://dcic-world.org/2025-08-27/booklet_pyret-to-python.html>
+- Extensão sufixo ".arr"
+  - <http://dialectblog.com/2011/05/24/pirate-accent/>
+:::
+
+![](images/aula01/logo-pyret.png){.nostretch fig-alt="Logotipo do Pyret: caveira de pirata com tapa-olho." width=300px fig-align="right"}
+
+## Avaliação
+
+::: {style="font-size: 0.78em;"}
+Serão realizadas três provas, [P1]{.azul}, [P2]{.azul} e [P3]{.azul}. A [média final]{.roxo} ([M]{.roxo}) será calculada da seguinte forma:
+
+::: {.quadro .center}
+[M]{.roxo} = [P1]{.azul} ∗ 0.2 + [P2]{.azul} ∗ 0.3 + [P3]{.azul} ∗ 0.3 + [AA]{.azul} ∗ 0.2,
+:::
+
+onde [AA]{.azul} corresponde à avaliação das atividades autônomas (labs e questionários) a serem realizadas pelos alunos. Cada atividade é avaliada individualmente e o valor [AA]{.azul} representa a média de aproveitamento do aluno na realização destas tarefas.
+
+A conversão da média para conceitos será realizada como descrito a seguir:
+
+| Média | Conceito |
+|:-----------|:------------------------------------------|
+| Faltas > 25% | [FF]{.vermelho} (reprovado) |
+| 0 ≤ [M]{.roxo} < 6.0 | [sem conceito (recuperação) ou D]{.vermelho} – ver Ativ. de recuperação prevista |
+| 6.0 ≤ [M]{.roxo} < 7.5 | [C]{.forte} (aprovado) |
+| 7.5 ≤ [M]{.roxo} < 9.0 | [B]{.azul} (aprovado) |
+| 9.0 ≤ [M]{.roxo} | [A]{.verde} (aprovado) |
+:::
+
+## Considerações
+
+::: {.incremental}
+- [O aluno lidera o processo de seu aprendizado]{.azul}.
+- É importante usar o [Fórum de Dúvidas]{.azul} da disciplina.
+- É importante [realizar as atividades propostas]{.azul} na disciplina [semanalmente]{.azul}.
+- É necessário estar atento às comunicações via [email]{.azul} e acompanhar os avisos no [Moodle]{.azul}.
+:::
+
+# Aprendizagem na Era da IA
+
+##
+
+:::: {.columns style="margin-top: 4.5em;"}
+::: {.column width="50%"}
+![](images/aula01/reflexo-robo-correndo.webp){.nostretch fig-alt="Robô humanoide da Boston Dynamics correndo em um gramado." width=48%} ![](images/aula01/reflexo-goleiro.jpg){.nostretch fig-alt="Goleiro saltando para defender uma bola." width=48%}
+
+![](images/aula01/reflexo-conta-simples.jpg){.nostretch fig-alt="Mão escrevendo 2 + 2 = 4." width=48%} ![](images/aula01/reflexo-guitarra.webp){.nostretch fig-alt="Mãos tocando guitarra." width=48%}
+:::
+::: {.column width="50%"}
+![](images/aula01/raciocinio-xadrez.jpg){.nostretch fig-alt="Mão movendo uma peça de xadrez." width=48%} ![](images/aula01/raciocinio-investigacao.jpg){.nostretch fig-alt="Homem agitado explica um quadro de investigação cheio de papéis ligados por fios." width=48%}
+
+![](images/aula01/raciocinio-sokoban.webp){.nostretch fig-alt="Jogo Sokoban: personagem empurra caixas em um labirinto." width=48%} ![](images/aula01/raciocinio-integral.jpg){.nostretch fig-alt="Resolução passo a passo de uma integral com números complexos." width=48%}
+:::
+::::
+
+::: {.fragment .balao}
+[Reflexivo (automático)]{.vermelho .forte} [vs.]{.forte} [Planejamento (raciocínio)]{.azul .forte}
+:::
+
+## Sistema 1 vs. Sistema 2
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="68%"}
+:::: {style="font-size: 0.72em;"}
+::: {.quadro}
+Sistema 1
+
+- [RÁPIDO]{.forte}
+- inconsciente, automático, sem esforço
+- SEM autoconsciência ou controle – "O que você vê é tudo o que existe."
+- [FUNÇÃO:]{.forte} avalia a situação, fornece atualizações
+- [98%]{.forte} do nosso pensamento
+:::
+
+::: {.quadro}
+Sistema 2
+
+- [LENTO]{.forte}
+- deliberado e consciente, exige esforço, processo mental controlado, pensamento racional
+- COM autoconsciência ou controle, lógico e cético
+- [FUNÇÃO:]{.forte} busca informações novas ou ausentes, toma decisões
+- [2%]{.forte} do nosso pensamento
+:::
+::::
+:::
+::: {.column width="32%"}
+![](images/aula01/livro-thinking-fast-and-slow.jpg){.nostretch fig-alt="Capa do livro Thinking, Fast and Slow, de Daniel Kahneman." width=100%}
+:::
+::::
+
+##
+
+:::: {.columns style="display: flex; align-items: center; text-align: center; margin-top: 4em;"}
+::: {.column width="42%"}
+Sistema 2
+
+![](images/aula01/xadrez-iniciante.jpg){.nostretch fig-alt="Menino pensativo diante de um tabuleiro de xadrez." width=100%}
+:::
+::: {.column width="16%"}
+[→]{.azul style="font-size: 3em;"}
+:::
+::: {.column width="42%"}
+Sistema 1
+
+![](images/aula01/xadrez-experiente.webp){.nostretch fig-alt="Jogadores profissionais movendo peças de xadrez rapidamente." width=100%}
+:::
+::::
+
+::: {.quadro .center}
+[Aprendizado do Sistema 2 se transforma em Sistema 1]{.azul .forte}
+:::
+
+## Aprendizagem na Era da IA
+
+- [Provê feedback imediato]{.verde}
+  - [Extremamente útil em muitas situações!]{.verde}
+
+::: {.fragment}
+- [Reduz o esforço que é crucial para o aprendizado]{.vermelho}
+  - Sistema 2 para Sistema 1
+:::
+
+:::: {.columns .fragment style="display: flex; align-items: center; text-align: center; margin-top: 2em;"}
+::: {.column width="42%"}
+![](images/aula01/xadrez-iniciante.jpg){.nostretch fig-alt="Menino pensativo diante de um tabuleiro de xadrez." width=100%}
+:::
+::: {.column width="16%"}
+![](images/aula01/placa-proibido.png){.nostretch fig-alt="Sinal de proibido: a passagem do Sistema 2 para o Sistema 1 é bloqueada." width=100%}
+:::
+::: {.column width="42%"}
+![](images/aula01/xadrez-experiente.webp){.nostretch fig-alt="Jogadores profissionais movendo peças de xadrez rapidamente." width=100%}
+:::
+::::
+
+##
+
+![](images/aula01/artigo-your-brain-on-chatgpt.jpg){.nostretch fig-alt="Primeira página do artigo Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task, com mapas de atividade cerebral." height=680px fig-align="center"}
+
+## Valores da Disciplina
+
+::: {.incremental style="font-size: 0.88em;"}
+- [Software não é escrito apenas para ser executado.]{.vermelho .forte}
+  - Ele também precisa ser escrito para ser lido e mantido por outras pessoas.
+  - Muitas vezes, essa "outra" pessoa é você mesmo, seis meses depois, que já esqueceu o que fez e por quê.
+- [Os programadores são responsáveis]{.vermelho .forte} por garantir que seus softwares atinjam os [objetivos desejados]{.vermelho} e sejam [confiáveis]{.vermelho}.
+  - Isso se reflete em várias disciplinas dentro da ciência da computação, como [testes]{.azul .forte} e [verificação]{.azul .forte}.
+- [Os programas devem ser previsíveis.]{.vermelho .forte}
+  - Precisamos saber, tanto quanto possível, [antes]{.italico} de um programa ser executado, como ele irá se comportar.
+  - Esse comportamento inclui não apenas características técnicas, como tempo de execução, uso de memória, consumo de energia, e assim por diante, mas também [impactos sociais, benefícios e danos]{.forte}.
+:::
+
+##
+
+::: {.quadro .grande}
+[O que é Computação?]{.vermelho}
+:::
+
+##
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 6em;"}
+::: {.column width="35%"}
+![](images/aula01/dijkstra.jpg){.nostretch fig-alt="Edsger Dijkstra." width=100%}
+:::
+::: {.column width="65%"}
+::: {.quadro .center style="font-size: 1.2em;"}
+"Computer science is no more about computers than astronomy is about telescopes."
+
+[Edsger Dijkstra]{.italico}
+:::
+:::
+::::
+
+## Computação
+
+::: {.fragment}
+[P.]{.azul} Se desligarmos todos os computadores do mundo, a computação deixa de existir?
+:::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="75%"}
+::: {.incremental}
+- Computação existe desde antes dos computadores modernos
+- A ideia formal de computação foi estudada por Alan Turing
+:::
+:::
+::: {.column width="25%"}
+![](images/aula01/alan-turing.jpg){.nostretch fig-alt="Alan Turing." width=100%}
+:::
+::::
+
+::: {.quadro .fragment}
+[Ideia central:]{.azul .forte}
+
+Computação é o estudo de [processos de resolução de problemas]{.vermelho .forte}.
+:::
+
+## Qual o Grande Objetivo desta Disciplina?
+
+::: {.quadro .grande .fragment}
+[Desenvolver o<br>Pensamento Computacional!]{.vermelho}
+:::
+
+## Pensamento Computacional
+
+::: {.definicao data-nome="Definição: Pensamento Computacional"}
+[Pensamento Computacional]{.azul .forte} é o processo mental usado para [descrever e analisar processos]{.azul .forte} de forma sistemática usando os [fundamentos e técnicas da ciência da computação]{.azul .forte}.
+:::
+
+::: {.fragment}
+Pensamento computacional envolve o domínio de
+:::
+
+::: {.incremental}
+- [Problemas:]{.vermelho} analisar, comparar e descrever problemas de forma precisa, objetiva e sistemática;
+- [Algoritmos e Modelos:]{.verde} criar, descrever e avaliar processos usando algoritmos e modelos computacionais.
+:::
+
+## Pensamento Computacional
+
+::: {.fragment}
+O pensamento computacional desenvolve as [capacidades]{.azul} de:
+:::
+
+::: {.incremental}
+- [Análise]{.azul}
+- [Automação]{.azul}
+- [Abstração]{.azul}
+:::
+
+## Algoritmos
+
+::: {.incremental}
+- Tipicamente, expressamos [soluções de problemas computacionais]{.vermelho} através de [algoritmos]{.azul}.
+- Antes de definirmos o que é um [algoritmo]{.azul}, vamos fazer um exercício ...
+:::
+
+## Procurando Caminhos em um Mapa
+
+- Vamos chamar o seguinte mapa de [MAPA1]{.roxo}
+
+![](images/aula01/mapa1-ticket-to-ride.jpg){.nostretch fig-alt="Tabuleiro do jogo Ticket to Ride: mapa dos Estados Unidos com cidades ligadas por rotas de trem." width=86% fig-align="center"}
+
+## Tarefa 1
+
+- No [MAPA1]{.roxo}, encontrar um caminho entre [Denver]{.azul} e [Chicago]{.azul}.
+
+::: {.problema data-nome="Caminho Denver-Chicago"}
+[Encontrar um caminho (uma lista de cidades) entre [Denver]{.azul} e [Chicago]{.azul}.]{.objetivo}
+
+[&nbsp;]{.entrada}
+
+[Caminho entre Denver e Chicago (lista de cidades).]{.saida}
+:::
+
+::: {.fragment}
+[P.]{.azul} Como [generalizar]{.vermelho}?
+:::
+
+## Tarefa 2
+
+- No [MAPA1]{.roxo}, encontrar um caminho entre uma [cidade origem]{.azul} e uma [cidade destino]{.azul}.
+
+::: {.problema data-nome="Caminho entre Duas Cidades"}
+[Dadas uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[Uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+::: {.fragment}
+[P.]{.azul} Como [generalizar]{.vermelho}?
+:::
+
+## Tarefa 3
+
+- Em um [mapa]{.roxo}, encontrar um caminho entre uma [cidade origem]{.azul} e uma [cidade destino]{.azul}.
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados um [mapa]{.roxo}, uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[Um mapa, uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+## Comparação
+
+::: {.problema data-nome="Caminho Denver-Chicago"}
+[Encontrar um caminho (uma lista de cidades) entre [Denver]{.azul} e [Chicago]{.azul}.]{.objetivo}
+
+[&nbsp;]{.entrada}
+
+[Caminho entre Denver e Chicago (lista de cidades).]{.saida}
+:::
+
+::: {.center}
+Neste problema, o [mapa]{.azul} e as [cidades]{.azul} são [fixas]{.vermelho}, portanto [a solução pode ser construída a priori]{.vermelho}.
+:::
+
+## Comparação
+
+::: {.problema data-nome="Encontrar Caminho"}
+[Dados um [mapa]{.roxo}, uma [cidade origem]{.azul} e uma [cidade destino]{.azul}, encontrar um caminho (uma lista de cidades) entre origem e destino.]{.objetivo}
+
+[Um mapa, uma cidade origem e uma cidade destino.]{.entrada}
+
+[Caminho entre cidade origem e destino (lista de cidades).]{.saida}
+:::
+
+::: {.center}
+Para solucionar este problema, é necessário [saber como construir um caminho]{.vermelho}.
+
+Cada [instância (mapa, origem, destino)]{.azul} terá uma [solução diferente]{.vermelho}.
+:::
+
+## {background-image="images/aula01/mapa1-ticket-to-ride.jpg" background-size="contain" aria-label="MAPA1 em tela cheia: tabuleiro do jogo Ticket to Ride."}
+
+## Considerações
+
+::: {.incremental}
+- O que é mais [fácil]{.azul}: [encontrar um caminho]{.azul} ou [descrever como se encontra um caminho]{.azul}?
+- O que uma pessoa precisaria saber para [conseguir entender a sua descrição (algoritmo)]{.azul} de como encontrar um caminho?
+- Qual foi o [critério]{.azul} usado para escolher o caminho a ser devolvido?
+- O algoritmo tem algum [viés]{.azul}?
+- Existe [mais de uma forma]{.azul} de encontrar um caminho? Se houver várias, como escolher ["a melhor"]{.azul}?
+- Você conseguiria estimar [quantos caminhos existem]{.azul} entre Denver e Chicago (sem repetir cidades)?
+- Será que conseguiríamos construir um programa que descobre os caminhos [automaticamente]{.azul}?
+:::
+
+## Como definir "algoritmo"?
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="70%"}
+::: {.incremental}
+- O termo [algoritmo]{.azul} é muito anterior à invenção do computador
+- [Al-Khawarizmi]{.azul}, matemático persa que descreveu procedimentos para resolver equações lineares
+- Assim, não teria sentido falar que um algoritmo necessariamente é algo que pode ser implementado em um computador
+:::
+:::
+::: {.column width="30%"}
+![](images/aula01/al-khawarizmi.jpg){.nostretch fig-alt="Estátua de Al-Khawarizmi." width=100%}
+:::
+::::
+
+## Como definir "algoritmo"?
+
+::: {.incremental}
+- Muitos definem algoritmos como ["sequências de passos"]{.azul} para realizar algo.
+- Porém, se tivermos muitas pessoas para realizar uma tarefa, várias podem executar partes da solução ao mesmo tempo. Então o algoritmo não é necessariamente uma "sequência de passos".
+- Existem inúmeras formas de descrever processos que não são baseadas em sequências de passos (usando linguagens declarativas, baseadas em eventos, etc).
+:::
+
+## Como definir "algoritmo"?
+
+Existem características comuns a todas as definições de algoritmos:
+
+- Um algoritmo descreve um [processo]{.vermelho}
+- Um algoritmo deve ser [preciso]{.vermelho}
+- Um algoritmo deve ser [finito]{.vermelho}
+
+## Algoritmo
+
+::: {.definicao data-nome="Definição: Algoritmo"}
+Um algoritmo é uma [descrição precisa e finita de um processo]{.azul .forte}.
+
+Um algoritmo passível de automatização é chamado de [modelo computacional]{.azul .forte}.
+:::
+
+## Por que implementar algoritmos?
+
+- Quantos [caminhos]{.azul} existem neste mapa entre [Denver]{.azul} e [Chicago]{.azul}?
+
+![](images/aula01/mapa1-denver-chicago.jpg){.nostretch fig-alt="Recorte do MAPA1 com a região entre Denver e Chicago." width=72% fig-align="center"}
+
+::: {.fragment .center}
+[1089 caminhos!]{.vermelho .forte}
+:::
+
+## Implementando Algoritmos
+
+::: {.incremental}
+- Se conseguirmos descrever as tarefas a serem executadas com grande precisão usando linguagens adequadas, máquinas podem realizar as tarefas para nós!!!
+- Computadores são máquinas que executam algoritmos!
+- Podemos usar vários tipos de linguagens para nos comunicarmos com computadores, mas, em geral, precisamos construir um programa (algoritmo descrito em uma linguagem de programação)
+- E os LLMs (Large Language Models)?
+:::
+
+## Foco: Pensamento Computacional
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Entrada, processamento e saída no centro; interface humano-máquina, arquivos e banco de dados dos dois lados">
+<defs><marker id="foco-pc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text x="90" y="165">Interface</text>
+<text x="90" y="190">Humano-Máquina</text>
+<text x="90" y="260">Arquivos</text>
+<text x="90" y="320">Banco de</text>
+<text x="90" y="345">Dados</text>
+<text x="870" y="165">Interface</text>
+<text x="870" y="190">Humano-Máquina</text>
+<text x="870" y="260">Arquivos</text>
+<text x="870" y="320">Banco de</text>
+<text x="870" y="345">Dados</text>
+<path class="seta" d="M130,60 Q290,240 130,440"/>
+<path class="seta" d="M830,60 Q670,240 830,440"/>
+<rect class="op" x="240" y="210" width="120" height="80" rx="6"/><text class="op-nome" x="300" y="250">Entrada</text>
+<rect class="op" x="600" y="210" width="120" height="80" rx="6"/><text class="op-nome" x="660" y="250">Saída</text>
+<rect class="cond" x="390" y="210" width="180" height="80" rx="6"/><text class="cond-nome" x="480" y="250">Processamento</text>
+<polyline class="seta" points="361,250 387,250" marker-end="url(#foco-pc)"/>
+<polyline class="seta" points="571,250 597,250" marker-end="url(#foco-pc)"/>
+<text class="valor" x="480" y="80">Como definir estes tipos de dados?</text>
+<polyline class="seta" points="450,98 305,207" marker-end="url(#foco-pc)"/>
+<polyline class="seta" points="510,98 655,207" marker-end="url(#foco-pc)"/>
+<text class="nota" x="480" y="410">Como construir esta função?</text>
+<polyline class="seta" points="480,390 480,293" marker-end="url(#foco-pc)"/>
+</svg>
+```
+
+## Foco da Disciplina
+
+::: {.incremental}
+- Definir precisamente as [soluções computacionais]{.azul}:
+  - Entradas, saídas, documentação
+- Conhecer as principais formas de [estruturar dados]{.azul}:
+  - Ex: Listas, Árvores, Grafos
+- Dominar as principais [técnicas de resolução de problemas]{.azul}:
+  - Decomposição, generalização, recursão, reuso, alta ordem
+- [Entender e analisar programas]{.azul}
+:::
+
+## Tarefa de Casa
+
+- Assistir ao vídeo sobre [Introdução a Fundamentos de Algoritmos]{.azul}
+  - <https://youtu.be/Nh4lazIvuwg>
+
+<br>
+
+- Fazer a revisão sobre [Teoria dos Conjuntos]{.azul}
+  - Ver slides no Moodle
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::
+

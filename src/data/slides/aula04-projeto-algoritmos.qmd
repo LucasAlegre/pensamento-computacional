@@ -1,0 +1,1568 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 04 – Projeto de Algoritmos"
+subtitle: "Aula 04 – Projeto de Algoritmos"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides parcialmente baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+## Exemplo
+
+- Função que calcula a [área de um círculo]{.azul}:
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1.5em;"}
+::: {.column style="width: 72%; text-align: center;"}
+[area-circ]{.azul} :: [Número → Número]{.roxo}
+
+<br>
+
+Dado um [número]{.roxo}, que representa o [raio]{.verde} de um círculo, deve-se [elevar]{.vermelho} este [número]{.roxo} ao quadrado e depois [multiplicar]{.vermelho} o resultado por $\pi$ (3.14).
+
+<br>
+
+[area-circ]{.azul}([r]{.verde}) = 3.14 * [r]{.verde}^2
+:::
+::: {.column width="28%"}
+![](images/aula04/circulo.svg){.nostretch fig-alt="Círculo com um raio r desenhado." width=85%}
+:::
+::::
+
+## Construção de uma função
+
+::: {style="font-size: 0.85em;"}
+[[Passo 1]{.azul}: Escolher um [nome]{.azul} para a função a partir do problema resolvido]{.fragment fragment-index="1"}
+
+[[Passo 2]{.azul}: Definir os tipos das [entradas]{.verde} e [saída]{.vermelho} e dar um nome aos [argumentos]{.verde}]{.fragment fragment-index="2"}
+
+[[Passo 3]{.azul}: Definir [o que a função faz]{.alert} com a entrada para gerar a saída]{.fragment fragment-index="3"}
+:::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 0.8em;"}
+::: {.column width="56%"}
+::: {.problema data-nome="Problema a ser resolvido"}
+[Dadas as entradas no formato X, gerar a saída no formato Y.]{.objetivo}
+
+[Entradas do problema como X.]{.entrada}
+
+[Saída esperada do problema como Y.]{.saida}
+:::
+:::
+::: {.column style="width: 8%; text-align: center;"}
+$\Longrightarrow$
+:::
+::: {.column width="36%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 340 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função genérica: as entradas (tipos) chegam por cima, a caixa contém uma expressão e a saída (tipo) sai por baixo.">
+<defs><marker id="g3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g class="fragment" data-fragment-index="4"><rect class="funcao" x="20" y="80" width="300" height="170" rx="18"/><rect class="aba" x="10" y="60" width="72" height="40" rx="6"/><text class="aba-nome" x="46" y="80">nome</text></g>
+<g class="fragment" data-fragment-index="5"><text class="var" x="190" y="14">Entradas (tipos)</text></g>
+<g class="fragment" data-fragment-index="5"><polyline class="seta" points="190,30 190,78" marker-end="url(#g3)"/></g>
+<g class="fragment" data-fragment-index="6"><text class="nota" x="170" y="170">EXPRESSÃO</text></g>
+<g class="fragment" data-fragment-index="5"><polyline class="seta" points="190,250 190,296" marker-end="url(#g3)"/></g>
+<g class="fragment" data-fragment-index="5"><text class="tipo" x="190" y="314">Saída (tipo)</text></g>
+</svg>
+```
+:::
+::::
+
+## Construção da função específica
+
+::: {style="font-size: 0.85em;"}
+[Passo 1]{.azul}: Escolher um [nome]{.azul} para a função a partir do problema resolvido
+
+[Passo 2]{.azul}: Definir os tipos das [entradas]{.verde} e [saída]{.vermelho} e dar um nome aos [argumentos]{.verde}
+
+[Passo 3]{.azul}: Definir [o que a função faz]{.alert} com a entrada para gerar a saída
+:::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 0.8em;"}
+::: {.column width="56%"}
+::: {.problema .fragment fragment-index="1" data-nome="Calcular área de um círculo"}
+[Dado o raio de um círculo, calcula a sua área.]{.objetivo .fragment fragment-index="2"}
+
+[Raio de um círculo.]{.entrada .fragment fragment-index="3"}
+
+[Área do círculo.]{.saida .fragment fragment-index="4"}
+:::
+:::
+::: {.column style="width: 8%; text-align: center;"}
+$\Longrightarrow$
+:::
+::: {.column width="36%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 340 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função area-circ: recebe r, um Número, calcula 3.14 * r^2 e devolve um Número.">
+<defs><marker id="g4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g class="fragment" data-fragment-index="5"><rect class="funcao" x="20" y="80" width="300" height="170" rx="18"/><rect class="aba" x="10" y="60" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="80">area-circ</text></g>
+<g class="fragment" data-fragment-index="6"><text class="tipo" x="210" y="14">Número</text></g>
+<g class="fragment" data-fragment-index="6"><polyline class="seta" points="210,30 210,96" marker-end="url(#g4)"/></g>
+<g class="fragment" data-fragment-index="6"><text class="var" x="210" y="113">r</text></g>
+<g class="fragment" data-fragment-index="8"><text class="valor" x="170" y="180">3.14 * r^2</text></g>
+<g class="fragment" data-fragment-index="7"><polyline class="seta" points="210,250 210,296" marker-end="url(#g4)"/></g>
+<g class="fragment" data-fragment-index="7"><text class="tipo" x="210" y="314">Número</text></g>
+</svg>
+```
+:::
+::::
+
+## Construção da função [area-circ]{.azul}
+
+::: {style="font-size: 0.85em;"}
+[Passo 1]{.azul}: Escolher um [nome]{.azul} para a função a partir do problema resolvido
+
+[Passo 2]{.azul}: Definir os tipos das [entradas]{.verde} e [saída]{.vermelho} e dar um nome aos [argumentos]{.verde}
+
+[Passo 3]{.azul}: Definir [o que a função faz]{.alert} com a entrada para gerar a saída
+:::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 0.8em;"}
+::: {.column width="50%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 500 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função area-circ aberta: r passa por sqr, o resultado é multiplicado por 3.14 e a saída é um Number.">
+<defs><marker id="g5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="280" height="220" rx="18"/><rect class="aba" x="10" y="50" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="70">area-circ</text>
+<text x="210" y="14"><tspan class="var">r</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="210,30 210,117" marker-end="url(#g5)"/>
+<rect class="op" x="179.75" y="116" width="60.5" height="42" rx="6"/><text class="op-nome" x="210" y="137">sqr</text>
+<polyline class="seta" points="210,158 210,212" marker-end="url(#g5)"/>
+<text class="valor" x="90" y="232">3.14</text>
+<polyline class="seta" points="118,232 178,232" marker-end="url(#g5)"/>
+<rect class="op" x="180" y="211" width="60" height="42" rx="6"/><text class="op-nome" x="210" y="232">*</text>
+<polyline class="seta" points="210,253 210,332" marker-end="url(#g5)"/>
+<text class="tipo" x="210" y="350">Number</text>
+<line class="seta" stroke-dasharray="3 5" x1="275" y1="14" x2="300" y2="14"/>
+<text x="308" y="14" style="text-anchor: start;"><tspan class="valor">representa o raio</tspan></text>
+<line class="seta" stroke-dasharray="3 5" x1="255" y1="350" x2="280" y2="350"/>
+<text x="288" y="350" style="text-anchor: start;"><tspan class="valor">representa a área</tspan></text>
+</svg>
+```
+:::
+::: {.column width="50%"}
+::: {.codigo-p}
+```pyret
+fun area-circ(r :: Number) -> Number:
+    3.14 * sqr(r)
+end
+```
+:::
+
+::: {.fragment style="font-size: 0.8em; text-align: center; margin-top: 1.5em;"}
+[area-circ]{.azul} é uma função que, dado um [raio]{.verde}, calcula a [área de um círculo]{.vermelho} com este [raio]{.verde}.
+:::
+:::
+::::
+
+## Como construir uma função
+
+- A definição matemática de uma função não é somente:
+
+::: {style="text-align: center;"}
+[area-circ]{.azul}([r]{.verde}) = 3.14 * [r]{.verde}^2
+:::
+
+- É necessário também definir o [domínio]{.azul} e o [contradomínio]{.azul} da função (que são [conjuntos]{.azul})!
+
+::: {style="width: 80%; margin: 1.5em auto 0;"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 560 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="f : Número x Número → Número, com nome f, domínio Número x Número e contradomínio Número; f(x, y) = x + x * y, com as variáveis x, y e a expressão x + x * y.">
+<defs><marker id="g6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="nota" x="90" y="14">nome</text>
+<text class="nota" x="240" y="14">domínio</text>
+<text class="nota" x="425" y="14">contradomínio</text>
+<polyline class="seta" points="90,30 90,60" marker-end="url(#g6)"/>
+<polyline class="seta" points="240,30 240,60" marker-end="url(#g6)"/>
+<polyline class="seta" points="425,30 425,60" marker-end="url(#g6)"/>
+<text class="valor" x="90" y="78">f</text>
+<text class="" x="116" y="78">:</text>
+<text class="tipo" x="240" y="78">Número × Número</text>
+<text class="" x="355" y="78">→</text>
+<text class="tipo" x="425" y="78">Número</text>
+<text class="valor" x="90" y="128">f</text>
+<text class="" x="101" y="128">(</text>
+<text class="var" x="124" y="128">x, y</text>
+<text class="" x="148" y="128">)</text>
+<text class="" x="172" y="128">=</text>
+<text class="var" x="247" y="128">x + x * y</text>
+<polyline class="seta" points="124,192 124,146" marker-end="url(#g6)"/>
+<polyline class="seta" points="247,192 247,146" marker-end="url(#g6)"/>
+<text class="var" x="124" y="212">variáveis</text>
+<text class="var" x="247" y="212">expressão</text>
+</svg>
+```
+:::
+
+##
+
+::: {.quadro .grande}
+Dado um [problema]{.vermelho}, como construir um [algoritmo]{.verde} para resolvê-lo?
+:::
+
+## Problema
+
+[Problema:]{.azul} Construir uma função para calcular a [área de um anel]{.alert}.
+
+::: {style="width: 42%; margin: 0 auto;"}
+![](images/aula04/anel.svg){.nostretch fig-alt="Anel amarelo com o raio externo (raio-ext) e o raio interno (raio-int) desenhados." width=100%}
+:::
+
+::: {.quadro style="text-align: center; margin-top: 1.2em;"}
+Quais passos devemos seguir para resolver este problema e automatizar a solução (construindo um programa)?
+:::
+
+## Construindo uma função
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="68%"}
+[Problema:]{.azul} Construir uma função para calcular a [área de um anel]{.alert}.
+:::
+::: {.column width="32%"}
+![](images/aula04/anel.svg){.nostretch fig-alt="Anel com raio-ext e raio-int." width=90%}
+:::
+::::
+
+::: {.problema data-nome="area-anel"}
+[Dados os raios externo e interno de um anel, calcular a sua área.]{.objetivo}
+
+[Os raios devem ser números positivos e o raio externo maior que o interno.]{.restricoes}
+
+[Raio externo e raio interno.]{.entrada}
+
+[Um número que representa a área do anel.]{.saida}
+:::
+
+- Em primeiro lugar, deve-se [especificar precisamente]{.azul} o problema a ser resolvido!
+
+## Etapas do Projeto de Algoritmos
+
+::: {.quadro style="width: 80%; margin: 2.5em auto 0; font-size: 1.25em; line-height: 1.6;"}
+1. [Definir]{.azul} [contrato]{.vermelho}
+2. [Definir]{.azul} [objetivo]{.vermelho}
+3. [Construir]{.azul} [exemplos]{.vermelho}
+4. [Desenvolver]{.azul} [corpo]{.vermelho} [do programa]{.azul}
+5. [Fazer]{.azul} [testes]{.vermelho}
+:::
+
+## Projeto de Algoritmos: Contrato
+
+[Etapa 1:]{.azul} [Contrato]{.vermelho .forte}
+
+<br>
+
+[Finalidade:]{.azul} Dar um nome à função, especificar os tipos das entradas e saídas.
+
+<br>
+
+[Atividade:]{.azul} Nomear a função e identificar os conjuntos aos quais pertencem as entradas e a saída da função.
+
+::: {.quadro style="width: 70%; margin: 2em auto 0; text-align: center;"}
+[nome]{.azul} :: [Tipo1 ... TipoN → TipoS]{.roxo}
+:::
+
+## Projeto de Algoritmos: Contrato
+
+[Etapa 1:]{.azul} [Contrato]{.vermelho .forte}
+
+::: {.problema data-nome="area-anel"}
+[Dados os raios externo e interno de um anel, calcular a sua área.]{.objetivo}
+
+[Os raios devem ser números positivos e o raio externo maior que o interno.]{.restricoes}
+
+[Raio externo e raio interno.]{.entrada}
+
+[Um número que representa a área do anel.]{.saida}
+:::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1em;"}
+::: {.column width="40%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span class="roxo">Number</span><span class="seta">&#129123;</span></div>
+    <div><span class="roxo">Number</span><span class="seta">&#129123;</span></div>
+  </div>
+  <div class="caixa-funcao">area-anel</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Number</div>
+</div>
+```
+:::
+::: {.column style="width: 60%; text-align: center; line-height: 1.2;"}
+[area-anel]{.azul} :: [Number Number → Number]{.roxo}<br>
+$\underbrace{\hspace{16em}}$<br>
+[Contrato]{.vermelho .forte}
+:::
+::::
+
+## Projeto de Algoritmos: Contrato
+
+[Etapa 1:]{.azul} [Contrato]{.vermelho .forte}
+
+::: {style="text-align: center; line-height: 1.2; margin: 1.5em 0;"}
+[area-anel]{.azul} :: [Number Number → Number]{.roxo}<br>
+$\underbrace{\hspace{16em}}$<br>
+[Contrato]{.vermelho .forte}
+:::
+
+Em [Pyret]{.azul}:
+
+```pyret
+fun area-anel(raio-ext :: Number, raio-int :: Number) -> Number:
+```
+
+## Projeto de Algoritmos: Objetivo
+
+[Etapa 2:]{.azul} [Objetivo]{.vermelho .forte}
+
+<br>
+
+[Finalidade:]{.azul} Descrever o [objetivo]{.vermelho} (propósito) da função.
+
+<br>
+
+[Atividade:]{.azul} Especificar um objetivo, dando uma interpretação para os elementos dos conjuntos de entrada e saída.
+
+<br>
+
+```pyret
+doc: "Dados ..., construir ... ."
+```
+
+## Projeto de Algoritmos: Objetivo
+
+[Etapa 2:]{.azul} [Objetivo]{.vermelho .forte}
+
+::: {.problema data-nome="area-anel"}
+[Dados os raios externo e interno de um anel, calcular a sua área.]{.objetivo}
+
+[Os raios devem ser números positivos e o raio externo maior que o interno.]{.restricoes}
+
+[Raio externo e raio interno.]{.entrada}
+
+[Um número que representa a área do anel.]{.saida}
+:::
+
+::: {.codigo-m style="margin-top: 1.2em;"}
+```{.pyret .code-overflow-wrap}
+doc: "Dados dois números positivos, que correspondem aos raios externo e interno de um anel, respectivamente, calcular sua área. O raio externo deve ser maior que o interno."
+```
+:::
+
+::: {style="text-align: center; line-height: 1.2;"}
+$\underbrace{\hspace{30em}}$<br>
+[Objetivo]{.vermelho .forte}
+:::
+
+## Projeto de Algoritmos: Exemplos
+
+[Etapa 3:]{.azul} [Exemplos]{.vermelho .forte}
+
+<br>
+
+[Finalidade:]{.azul} Caracterizar a relação de entrada e saída através de exemplos.
+
+<br>
+
+[Atividade:]{.azul} Criar exemplos da relação entrada-saída, levando em consideração que deve existir pelo menos um exemplo para cada caso ao qual a função pode ser aplicada.
+
+<br>
+
+```pyret
+examples:
+    nome-função(v1, ..., vn) is vs
+    nome-função(w1, ..., wn) is ws
+end
+```
+
+## Projeto de Algoritmos: Exemplos
+
+[Etapa 3:]{.azul} [Exemplos]{.vermelho .forte}
+
+::: {.problema data-nome="area-anel"}
+[Dados os raios externo e interno de um anel, calcular a sua área.]{.objetivo}
+
+[Os raios devem ser números positivos e o raio externo maior que o interno.]{.restricoes}
+
+[Raio externo e raio interno.]{.entrada}
+
+[Um número que representa a área do anel.]{.saida}
+:::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1em;"}
+::: {.column width="60%"}
+```pyret
+examples:
+    area-anel(5, 3) is 50.24
+    area-anel(2, 1) is 9.42
+end
+```
+:::
+::: {.column width="40%"}
+$\left.\rule{0em}{2.6em}\right\}$ [Exemplos]{.vermelho .forte}
+:::
+::::
+
+## Documentação
+
+Até agora, construímos o que se chama de [documentação]{.vermelho} do programa:
+
+::: {.codigo-m style="margin-top: 1.5em;"}
+```{.pyret .code-overflow-wrap}
+fun area-anel(raio-ext :: Number, raio-int :: Number) -> Number:
+    doc: "Dados dois números positivos, que correspondem aos raios externo e interno de um anel, respectivamente, calcular sua área. O raio externo deve ser maior que o interno."
+
+end
+examples:
+    area-anel(5, 3) is 50.24
+    area-anel(2, 1) is 9.42
+end
+```
+:::
+
+::: {style="text-align: center; line-height: 1.2;"}
+$\underbrace{\hspace{30em}}$<br>
+[Documentação]{.vermelho .forte}
+:::
+
+::: {style="margin-top: 1em; font-size: 0.8em;"}
+Ainda falta o [corpo]{.vermelho} da função: sem ele, o Pyret não consegue executar o programa.
+:::
+
+## Etapas do Projeto de Algoritmos
+
+:::: {.quadro style="width: 86%; margin: 2em auto 0; font-size: 1.15em; line-height: 1.6;"}
+::: {style="display: flex; gap: 1em;"}
+::: {style="white-space: nowrap;"}
+1. [Definir]{.azul} [contrato]{.vermelho}
+2. [Definir]{.azul} [objetivo]{.vermelho}
+3. [Construir]{.azul} [exemplos]{.vermelho}
+4. [Desenvolver]{.azul} [corpo]{.vermelho} [do programa]{.azul}
+5. [Fazer]{.azul} [testes]{.vermelho}
+:::
+::: {style="white-space: nowrap; padding-top: 0.5em;"}
+$\left.\rule{0em}{2.2em}\right\}$ [Documentação]{.vermelho .forte}
+:::
+:::
+::::
+
+## Projeto de Algoritmos: Corpo
+
+[Etapa 4:]{.azul} [Corpo]{.vermelho .forte}
+
+<br>
+
+[Finalidade:]{.azul} Definir a função.
+
+<br>
+
+[Atividade:]{.azul} Descrever como a função obtém o resultado (saída) a partir dos argumentos (entrada). Escrever esta solução usando Pyret.
+
+<br>
+
+```pyret
+fun nome(x1 :: Tipo1, ..., xn :: TipoN) -> TipoS:
+    <expressão>
+end
+```
+
+## Codificação
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="72%"}
+[Problema:]{.azul} Construir uma função para calcular a [área de um anel]{.alert}.
+:::
+::: {.column width="28%"}
+![](images/aula04/anel.svg){.nostretch fig-alt="Anel com raio-ext e raio-int." width=85%}
+:::
+::::
+
+::: {style="margin-top: 1em;"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 860 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função area-anel aberta: area-circ é aplicada ao raio-ext e ao raio-int, e a segunda área é subtraída da primeira.">
+<defs><marker id="g21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="460" height="240" rx="18"/><rect class="aba" x="10" y="50" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="70">area-anel</text>
+<text x="180" y="14"><tspan class="var">raio-ext</tspan><tspan class="tipo"> :: Number</tspan></text>
+<text x="390" y="14"><tspan class="var">raio-int</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="180,30 180,128" marker-end="url(#g21)"/>
+<rect class="op" x="115" y="127" width="130" height="42" rx="6"/><text class="op-nome" x="180" y="148">area-circ</text>
+<polyline class="seta" points="180,169 180,225" marker-end="url(#g21)"/>
+<polyline class="seta" points="390,30 390,128" marker-end="url(#g21)"/>
+<rect class="op" x="325" y="127" width="130" height="42" rx="6"/><text class="op-nome" x="390" y="148">area-circ</text>
+<polyline class="seta" points="390,169 390,225" marker-end="url(#g21)"/>
+<rect class="op" x="140" y="225" width="290" height="42" rx="6"/><text class="op-nome" x="285" y="246">-</text>
+<polyline class="seta" points="285,267 285,346" marker-end="url(#g21)"/>
+<text class="tipo" x="285" y="364">Number</text>
+<line class="seta" stroke-dasharray="3 5" x1="458" y1="148" x2="555" y2="148"/>
+<text x="565" y="135" style="text-anchor: start;"><tspan class="tipo">Calcular área do círculo</tspan></text>
+<text x="565" y="161" style="text-anchor: start;"><tspan class="tipo">interno e externo</tspan></text>
+<line class="seta" stroke-dasharray="3 5" x1="432" y1="246" x2="555" y2="246"/>
+<text x="565" y="246" style="text-anchor: start;"><tspan class="tipo">Subtrair as duas áreas</tspan></text>
+</svg>
+```
+:::
+
+## Codificação
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="72%"}
+[Problema:]{.azul} Construir uma função para calcular a [área de um anel]{.alert}.
+:::
+::: {.column width="28%"}
+![](images/aula04/anel.svg){.nostretch fig-alt="Anel com raio-ext e raio-int." width=85%}
+:::
+::::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1em;"}
+::: {.column width="50%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função area-anel aberta: area-circ é aplicada ao raio-ext e ao raio-int, e a segunda área é subtraída da primeira.">
+<defs><marker id="g22" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="460" height="240" rx="18"/><rect class="aba" x="10" y="50" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="70">area-anel</text>
+<text x="180" y="14"><tspan class="var">raio-ext</tspan><tspan class="tipo"> :: Number</tspan></text>
+<text x="390" y="14"><tspan class="var">raio-int</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="180,30 180,128" marker-end="url(#g22)"/>
+<rect class="op" x="115" y="127" width="130" height="42" rx="6"/><text class="op-nome" x="180" y="148">area-circ</text>
+<polyline class="seta" points="180,169 180,225" marker-end="url(#g22)"/>
+<polyline class="seta" points="390,30 390,128" marker-end="url(#g22)"/>
+<rect class="op" x="325" y="127" width="130" height="42" rx="6"/><text class="op-nome" x="390" y="148">area-circ</text>
+<polyline class="seta" points="390,169 390,225" marker-end="url(#g22)"/>
+<rect class="op" x="140" y="225" width="290" height="42" rx="6"/><text class="op-nome" x="285" y="246">-</text>
+<polyline class="seta" points="285,267 285,346" marker-end="url(#g22)"/>
+<text class="tipo" x="285" y="364">Number</text>
+</svg>
+```
+:::
+::: {.column width="50%"}
+[Código Pyret:]{.azul}
+
+::: {.codigo-p}
+```pyret
+fun area-anel(raio-ext, raio-int):
+  area-circ(raio-ext) -
+  area-circ(raio-int)
+end
+```
+:::
+
+::: {style="font-size: 0.8em; text-align: center; margin-top: 1.5em;"}
+A função [area-circ]{.azul} precisa estar definida para as chamadas de [area-anel]{.azul} executarem.
+:::
+:::
+::::
+
+## Codificação – Outra Opção
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="72%"}
+[Problema:]{.azul} Construir uma função para calcular a [área de um anel]{.alert}.
+:::
+::: {.column width="28%"}
+![](images/aula04/anel.svg){.nostretch fig-alt="Anel com raio-ext e raio-int." width=85%}
+:::
+::::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1em;"}
+::: {.column width="50%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 500 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função area-anel aberta: cada raio passa por sqr, é multiplicado por 3.14, e a segunda área é subtraída da primeira.">
+<defs><marker id="g23" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="460" height="240" rx="18"/><rect class="aba" x="10" y="50" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="70">area-anel</text>
+<text x="180" y="14"><tspan class="var">raio-ext</tspan><tspan class="tipo"> :: Number</tspan></text>
+<text x="390" y="14"><tspan class="var">raio-int</tspan><tspan class="tipo"> :: Number</tspan></text>
+<rect class="op" x="140" y="225" width="290" height="42" rx="6"/><text class="op-nome" x="285" y="246">-</text>
+<polyline class="seta" points="285,267 285,346" marker-end="url(#g23)"/>
+<text class="tipo" x="285" y="364">Number</text>
+<polyline class="seta" points="180,30 180,102" marker-end="url(#g23)"/>
+<rect class="op" x="149.75" y="103" width="60.5" height="36" rx="6"/><text class="op-nome" x="180" y="121">sqr</text>
+<polyline class="seta" points="180,139 180,168" marker-end="url(#g23)"/>
+<rect class="op" x="150" y="169" width="60" height="36" rx="6"/><text class="op-nome" x="180" y="187">*</text>
+<text class="valor" x="80" y="187">3.14</text>
+<polyline class="seta" points="108,187 148,187" marker-end="url(#g23)"/>
+<polyline class="seta" points="180,205 180,225" marker-end="url(#g23)"/>
+<polyline class="seta" points="390,30 390,102" marker-end="url(#g23)"/>
+<rect class="op" x="359.75" y="103" width="60.5" height="36" rx="6"/><text class="op-nome" x="390" y="121">sqr</text>
+<polyline class="seta" points="390,139 390,168" marker-end="url(#g23)"/>
+<rect class="op" x="360" y="169" width="60" height="36" rx="6"/><text class="op-nome" x="390" y="187">*</text>
+<text class="valor" x="290" y="187">3.14</text>
+<polyline class="seta" points="318,187 358,187" marker-end="url(#g23)"/>
+<polyline class="seta" points="390,205 390,225" marker-end="url(#g23)"/>
+</svg>
+```
+:::
+::: {.column width="50%"}
+[Código Pyret:]{.azul}
+
+::: {.codigo-p}
+```pyret
+fun area-anel(raio-ext, raio-int):
+  (3.14 * sqr(raio-ext)) -
+  (3.14 * sqr(raio-int))
+end
+```
+:::
+:::
+::::
+
+## Projeto de Algoritmos: Testes
+
+[Etapa 5:]{.azul} [Testes]{.vermelho .forte}
+
+<br>
+
+[Finalidade:]{.azul} Encontrar erros.
+
+<br>
+
+[Atividade:]{.azul} Aplicar a função aos exemplos e checar se o resultado é o esperado.
+
+:::: {.columns style="display: flex; align-items: flex-end; margin-top: 1.5em;"}
+::: {.column width="78%"}
+```pyret
+fun nome(x1 :: Tipo1, ..., xn :: TipoN) -> TipoS:
+    <expressão>
+where:
+    nome-função(v1, ..., vn) is vs
+    nome-função(w1, ..., wn) is ws
+end
+```
+:::
+::: {.column width="22%"}
+$\left.\rule{0em}{2.6em}\right\}$ [Testes]{.vermelho .forte}
+:::
+::::
+
+## Projeto de Algoritmos: Testes
+
+[Etapa 5:]{.azul} [Testes]{.vermelho .forte}
+
+::: {.problema data-nome="area-anel"}
+[Dados os raios externo e interno de um anel, calcular a sua área.]{.objetivo}
+
+[Os raios devem ser números positivos e o raio externo maior que o interno.]{.restricoes}
+
+[Raio externo e raio interno.]{.entrada}
+
+[Um número que representa a área do anel.]{.saida}
+:::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1em;"}
+::: {.column width="50%"}
+```pyret
+where:
+    area-anel(5, 3) is 50.24
+    area-anel(2, 1) is 9.42
+end
+```
+:::
+::: {.column width="28%"}
+[$\longleftarrow$ Resultado esperado]{.azul style="font-size: 0.72em;"}
+:::
+::: {.column width="22%"}
+$\left.\rule{0em}{2.2em}\right\}$ [Testes]{.vermelho .forte}
+:::
+::::
+
+## Etapas do Projeto de Algoritmos
+
+:::: {.quadro style="width: 86%; margin: 2em auto 0; font-size: 1.15em; line-height: 1.6;"}
+::: {style="display: flex; gap: 1em;"}
+::: {style="white-space: nowrap;"}
+1. [Definir]{.azul} [contrato]{.vermelho}
+2. [Definir]{.azul} [objetivo]{.vermelho}
+3. [Construir]{.azul} [exemplos]{.vermelho}
+4. [Desenvolver]{.azul} [corpo]{.vermelho} [do programa]{.azul}
+5. [Fazer]{.azul} [testes]{.vermelho}
+:::
+::: {style="white-space: nowrap; padding-top: 0.5em;"}
+$\left.\rule{0em}{2.2em}\right\}$ [Documentação]{.vermelho .forte}
+:::
+:::
+::::
+
+## Comentários
+
+::: {style="font-size: 0.85em;"}
+- Além do contrato, objetivo, exemplos, corpo e testes, é fundamental que os programas incluam [comentários]{.azul} relativos às linhas inseridas no corpo.
+
+- Em Pyret, usamos `#`{.pyret} antes dos comentários; essas linhas [não são executadas]{.vermelho}.
+:::
+
+::: {.codigo-m}
+```pyret
+# Este é um comentário de uma linha
+fun exemplo(n):
+    1 + n  # este é um comentário ao lado de uma linha de código
+end
+```
+:::
+
+::: {style="font-size: 0.85em;"}
+- É possível também criar [blocos de comentários]{.azul} entre [`#|`]{.alert} e [`|#`]{.alert}:
+:::
+
+::: {.codigo-m}
+```pyret
+fun exemplo(n):
+    #|
+        Este comentário pode
+        ter múltiplas linhas
+    |#
+    1 + n
+end
+```
+:::
+
+## Função [area-anel]{.azul}
+
+::: {.pyret-live .codigo-m data-height="430"}
+::: {style="display: none;"}
+```pyret
+fun area-circ(r :: Number) -> Number:
+    3.14 * sqr(r)
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun area-anel(raio-ext :: Number, raio-int :: Number) -> Number:
+    doc: "Dados dois números positivos, que correspondem aos raios externo e interno de um anel, respectivamente, calcular sua área. O raio externo deve ser maior que o interno."
+
+    # calcula a área do círculo externo e subtrai a do interno
+    area-circ(raio-ext) - area-circ(raio-int)
+
+where:
+    area-anel(5, 3) is 50.24
+    area-anel(2, 1) is 9.42
+end
+```
+:::
+
+::: {.fragment style="margin-top: 1em;"}
+[P.]{.azul} Como se dá a execução dessa função?
+:::
+
+## Aplicação de Função
+
+- Toda [função]{.azul} é descrita por uma expressão (tipicamente composta de múltiplas expressões) que avalia para um [único valor]{.verde}.
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 0.6em;"}
+::: {.column width="68%"}
+[Definição]{.azul .forte}
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 520 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Definição: f : Número x Número → Número; f(x, y) = x + x * y, com variáveis x, y e a expressão x + x * y.">
+<defs><marker id="g29a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="valor" x="90" y="14">f</text>
+<text class="" x="116" y="14">:</text>
+<text class="tipo" x="240" y="14">Número × Número</text>
+<text class="" x="355" y="14">→</text>
+<text class="tipo" x="425" y="14">Número</text>
+<text class="valor" x="90" y="56">f</text>
+<text class="" x="101" y="56">(</text>
+<text class="var" x="124" y="56">x, y</text>
+<text class="" x="148" y="56">)</text>
+<text class="" x="172" y="56">=</text>
+<text class="var" x="247" y="56">x + x * y</text>
+<polyline class="seta" points="124,116 124,74" marker-end="url(#g29a)"/>
+<polyline class="seta" points="247,116 247,74" marker-end="url(#g29a)"/>
+<text class="var" x="124" y="134">variáveis</text>
+<text class="var" x="247" y="134">expressão</text>
+</svg>
+```
+:::
+::: {.column width="32%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span class="roxo">Número</span><span class="seta">&#129123;</span></div>
+    <div><span class="roxo">Número</span><span class="seta">&#129123;</span></div>
+  </div>
+  <div class="caixa-funcao">f</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Número</div>
+</div>
+```
+:::
+::::
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 0.6em;"}
+::: {.column width="68%"}
+[Aplicação]{.vermelho .forte}
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 520 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Aplicação: f(3, 5) = 3 + 3 * 5 = 18. Os valores 3 e 5 substituem as variáveis, e 18 é o resultado da avaliação da expressão.">
+<defs><marker id="g29b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="valor" x="90" y="14">f</text>
+<text class="" x="101" y="14">(</text>
+<text class="valor" x="124" y="14">3, 5</text>
+<text class="" x="148" y="14">)</text>
+<text class="" x="172" y="14">=</text>
+<text class="valor" x="247" y="14">3 + 3 * 5</text>
+<text class="" x="320" y="14">=</text>
+<text class="valor" x="425" y="14">18</text>
+<polyline class="seta" points="100,74 118,32" marker-end="url(#g29b)"/>
+<text class="valor" x="60" y="92">valores</text>
+<polyline class="seta" points="247,74 247,32" marker-end="url(#g29b)"/>
+<text class="valor" x="230" y="92">substituição das</text>
+<text class="valor" x="230" y="118">variáveis por valores</text>
+<polyline class="seta" points="425,74 425,32" marker-end="url(#g29b)"/>
+<text class="nota" x="425" y="92">resultado/valor da</text>
+<text class="nota" x="425" y="118">avaliação da</text>
+<text class="nota" x="425" y="144">expressão</text>
+</svg>
+```
+:::
+::: {.column width="32%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="entradas">
+    <div><span class="azul">3</span><span class="seta">&#129123;</span></div>
+    <div><span class="azul">5</span><span class="seta">&#129123;</span></div>
+  </div>
+  <div class="caixa-funcao">f</div>
+  <div class="seta">&#129123;</div>
+  <div class="azul">18</div>
+</div>
+```
+:::
+::::
+
+##
+
+::: {.quadro .grande}
+A [execução]{.vermelho} de programas em linguagens funcionais (e.g., Pyret) equivale à [aplicação de funções]{.vermelho} matemáticas!
+:::
+
+## Execução
+
+:::: {.columns style="display: flex; align-items: flex-start; margin-top: 1.5em;"}
+::: {.column width="57%"}
+::: {.r-stack}
+::: {.fragment .fade-out fragment-index="1" style="width: 100%;"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 560 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Execução de area-anel(5, 3): 5 e 3 entram em duas aplicações de area-circ, e os resultados são subtraídos.">
+<defs><marker id="g31" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="45" width="525" height="305" rx="18"/><rect class="aba" x="10" y="25" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="45">area-anel</text>
+<text class="valor" x="215" y="12">5</text>
+<text class="valor" x="470" y="12">3</text>
+<polyline class="seta" points="215,26 215,146" marker-end="url(#g31)"/>
+<rect class="op" x="150" y="146" width="130" height="42" rx="6"/><text class="op-nome" x="215" y="167">area-circ</text>
+<polyline class="seta" points="215,188 215,315 275,315" marker-end="url(#g31)"/>
+<polyline class="seta" points="470,26 470,146" marker-end="url(#g31)"/>
+<rect class="op" x="405" y="146" width="130" height="42" rx="6"/><text class="op-nome" x="470" y="167">area-circ</text>
+<polyline class="seta" points="470,188 470,315 409,315" marker-end="url(#g31)"/>
+<rect class="op" x="277" y="294" width="130" height="42" rx="6"/><text class="op-nome" x="342" y="315">-</text>
+<polyline class="seta" points="342,336 342,376" marker-end="url(#g31)"/>
+</svg>
+```
+:::
+::: {.fragment fragment-index="1" style="width: 100%;"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 560 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Execução de area-anel(5, 3) com area-circ aberta: sqr(5) é 25 e sqr(3) é 9; vezes 3.14, dão 78.5 e 28.26; a diferença é 50.24.">
+<defs><marker id="g32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="45" width="525" height="305" rx="18"/><rect class="aba" x="10" y="25" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="45">area-anel</text>
+<text class="valor" x="215" y="12">5</text>
+<text class="valor" x="470" y="12">3</text>
+<rect class="funcao" x="50" y="95" width="230" height="167" rx="18"/><rect class="aba" x="40" y="75" width="129.5" height="40" rx="6"/><text class="aba-nome" x="104.75" y="95">area-circ</text>
+<polyline class="seta" points="215,26 215,128" marker-end="url(#g32)"/>
+<rect class="op" x="184.75" y="129" width="60.5" height="36" rx="6"/><text class="op-nome" x="215" y="147">sqr</text>
+<polyline class="seta" points="215,165 215,208" marker-end="url(#g32)"/>
+<rect class="op" x="185" y="209" width="60" height="36" rx="6"/><text class="op-nome" x="215" y="227">*</text>
+<text class="valor" x="105" y="227">3.14</text>
+<polyline class="seta" points="133,227 183,227" marker-end="url(#g32)"/>
+<polyline class="seta" points="215,245 215,315 275,315" marker-end="url(#g32)"/>
+<g class="fragment" data-fragment-index="2"><text class="valor" x="237" y="186">25</text></g>
+<g class="fragment" data-fragment-index="3"><text class="valor" x="245" y="285">78.5</text></g>
+<rect class="funcao" x="305" y="95" width="230" height="167" rx="18"/><rect class="aba" x="295" y="75" width="129.5" height="40" rx="6"/><text class="aba-nome" x="359.75" y="95">area-circ</text>
+<polyline class="seta" points="470,26 470,128" marker-end="url(#g32)"/>
+<rect class="op" x="439.75" y="129" width="60.5" height="36" rx="6"/><text class="op-nome" x="470" y="147">sqr</text>
+<polyline class="seta" points="470,165 470,208" marker-end="url(#g32)"/>
+<rect class="op" x="440" y="209" width="60" height="36" rx="6"/><text class="op-nome" x="470" y="227">*</text>
+<text class="valor" x="360" y="227">3.14</text>
+<polyline class="seta" points="388,227 438,227" marker-end="url(#g32)"/>
+<polyline class="seta" points="470,245 470,315 409,315" marker-end="url(#g32)"/>
+<g class="fragment" data-fragment-index="2"><text class="valor" x="492" y="186">9</text></g>
+<g class="fragment" data-fragment-index="3"><text class="valor" x="503" y="285">28.26</text></g>
+<rect class="op" x="277" y="294" width="130" height="42" rx="6"/><text class="op-nome" x="342" y="315">-</text>
+<polyline class="seta" points="342,336 342,376" marker-end="url(#g32)"/>
+<g class="fragment" data-fragment-index="4"><text class="valor" x="342" y="393">50.24</text></g>
+</svg>
+```
+:::
+:::
+:::
+::: {.column style="width: 43%; font-size: 0.76em; line-height: 2.1; padding-left: 1em;"}
+`area-anel(5, 3)`{.pyret}
+
+`= area-circ(5) - area-circ(3)`{.pyret}
+
+[`= (3.14 * sqr(5)) - (3.14 * sqr(3))`{.pyret}]{.fragment fragment-index="1"}
+
+[`= (3.14 * 25) - (3.14 * 9)`{.pyret}]{.fragment fragment-index="2"}
+
+[`= 78.5 - 28.26`{.pyret}]{.fragment fragment-index="3"}
+
+[`= 50.24`{.pyret}]{.fragment fragment-index="4"}
+:::
+::::
+
+## Etapas do Projeto de Algoritmos
+
+:::: {.quadro style="width: 86%; margin: 2em auto 0; font-size: 1.15em; line-height: 1.6;"}
+::: {style="display: flex; gap: 1em;"}
+::: {style="white-space: nowrap;"}
+1. [Definir]{.azul} [contrato]{.vermelho}
+2. [Definir]{.azul} [objetivo]{.vermelho}
+3. [Construir]{.azul} [exemplos]{.vermelho}
+4. [Desenvolver]{.azul} [corpo]{.vermelho} [do programa]{.azul}
+5. [Fazer]{.azul} [testes]{.vermelho}
+:::
+::: {style="white-space: nowrap; padding-top: 0.5em;"}
+$\left.\rule{0em}{2.2em}\right\}$ [Documentação]{.vermelho .forte}
+:::
+:::
+::::
+
+::: {style="text-align: center; margin-top: 1.5em;"}
+[Seguir as etapas acima auxilia muito no processo de construção da solução (algoritmo)!]{.vermelho}
+:::
+
+## Problema
+
+::: {style="font-size: 0.85em;"}
+Um dono de um teatro quer determinar o preço dos ingressos. Quanto mais ele cobra, menos espectadores podem pagar pelos ingressos. Em uma experiência recente, o dono determinou uma relação precisa entre o preço de um ingresso e a lotação máxima do teatro:
+
+- A um preço de R\$ 5.00 por ingresso, 120 espectadores compareceram.
+- Diminuindo o preço em R\$ 0.10, aumenta o comparecimento em 15 espectadores.
+- Infelizmente, o aumento na lotação tem um custo. Toda exibição custa ao dono R\$ 180.00, e cada espectador custa mais R\$ 0.04.
+
+O dono gostaria de saber [a relação exata entre o lucro e o preço do ingresso]{.vermelho} para poder determinar o preço com o qual ele possa obter o maior lucro.
+
+::: {style="text-align: right; margin-top: 0;"}
+[$\uparrow$ O que isso quer dizer?]{.vermelho}
+:::
+
+- Qual é o [problema]{.vermelho} a ser resolvido?
+:::
+
+## Problema
+
+[A relação exata entre o lucro e o preço do ingresso:]{.vermelho}
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="16%"}
+[Opção 1]{.verde}
+:::
+::: {.column width="84%"}
+::: {.problema data-nome="Lucro"}
+[Dado o valor do ingresso, calcular o lucro obtido pelo espetáculo com este valor de ingresso.]{.objetivo}
+
+[Valor do ingresso (um número).]{.entrada}
+
+[Valor do lucro (um número).]{.saida}
+:::
+:::
+::::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="16%"}
+[Opção 2]{.verde}
+:::
+::: {.column width="84%"}
+::: {.problema data-nome="Lucro"}
+[Dada uma lista de valores de ingresso, calcular os lucros obtidos pelo espetáculo com cada um desses valores de ingresso.]{.objetivo}
+
+[Lista com valores do ingresso (uma lista de números).]{.entrada}
+
+[Lista com valores do lucro (uma lista de números).]{.saida}
+:::
+:::
+::::
+
+## Problema
+
+[A relação exata entre o lucro e o preço do ingresso:]{.vermelho}
+
+::: {style="font-size: 0.88em;"}
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="13%"}
+[Opção 3]{.verde}
+:::
+::: {.column width="87%"}
+::: {.problema data-nome="Lucro"}
+[Dada uma lista de valores de ingresso, construir uma tabela tendo como colunas o valor do ingresso e o lucro correspondente.]{.objetivo}
+
+[Lista com valores do ingresso (uma lista de números).]{.entrada}
+
+[Tabela relacionando preço do ingresso com lucro.]{.saida}
+:::
+:::
+::::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="13%"}
+[Opção 4]{.verde}
+:::
+::: {.column width="87%"}
+::: {.problema data-nome="Lucro"}
+[Dados o menor valor de ingresso, o maior valor de ingresso e o incremento do valor do ingresso, devolve um gráfico mostrando a relação entre preço e lucro.]{.objetivo}
+
+[O menor e o maior valores de ingresso e o incremento (três números).]{.entrada}
+
+[Gráfico relacionando preço do ingresso com lucro (uma imagem).]{.saida}
+:::
+:::
+::::
+:::
+
+## Problema
+
+::: {style="font-size: 0.7em;"}
+Um dono de um teatro quer determinar o preço dos ingressos. Quanto mais ele cobra, menos espectadores podem pagar pelos ingressos. Em uma experiência recente, o dono determinou uma relação precisa entre o preço de um ingresso e a lotação máxima do teatro:
+
+- A um preço de R\$ 5.00 por ingresso, 120 espectadores compareceram.
+- Diminuindo o preço em R\$ 0.10, aumenta o comparecimento em 15 espectadores.
+- Infelizmente, o aumento na lotação tem um custo. Toda exibição custa ao dono R\$ 180.00, e cada espectador custa mais R\$ 0.04.
+
+O dono gostaria de saber [a relação exata entre o lucro e o preço do ingresso]{.vermelho} para poder determinar o preço com o qual ele possa obter o maior lucro.
+:::
+
+::: {style="text-align: center;"}
+[Vamos escolher a Opção 1!]{.vermelho .forte}
+:::
+
+:::: {.r-stack}
+::: {.fragment .fade-out fragment-index="1" style="width: 100%;"}
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="16%"}
+[Opção 1]{.verde}
+:::
+::: {.column width="84%"}
+::: {.problema data-nome="Lucro"}
+[Dado o valor do ingresso, calcular o lucro obtido pelo espetáculo com este valor de ingresso.]{.objetivo}
+
+[Valor do ingresso (um número).]{.entrada}
+
+[Valor do lucro (um número).]{.saida}
+:::
+:::
+::::
+:::
+::: {.fragment fragment-index="1"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div><span class="verde">preco</span> <span class="roxo">:: Number</span></div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">Lucro</div>
+  <div class="seta">&#129123;</div>
+  <div><span class="verde">lucro</span> <span class="roxo">:: Number</span></div>
+</div>
+```
+:::
+::::
+
+## Como calcular o lucro?
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1.5em;"}
+::: {.column width="46%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função lucro aberta: o preço vai para receita e custo, e o custo é subtraído da receita.">
+<defs><marker id="g41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="440" height="250" rx="18"/><rect class="aba" x="10" y="50" width="83.5" height="40" rx="6"/><text class="aba-nome" x="51.75" y="70">lucro</text>
+<text x="250" y="14"><tspan class="var">preco</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="250,30 250,105 150,105 150,143" marker-end="url(#g41)"/>
+<polyline class="seta" points="250,30 250,105 350,105 350,143" marker-end="url(#g41)"/>
+<rect class="op" x="95" y="142" width="110" height="42" rx="6"/><text class="op-nome" x="150" y="163">receita</text>
+<rect class="op" x="295" y="142" width="110" height="42" rx="6"/><text class="op-nome" x="350" y="163">custo</text>
+<polyline class="seta" points="150,184 150,238" marker-end="url(#g41)"/>
+<polyline class="seta" points="350,184 350,238" marker-end="url(#g41)"/>
+<rect class="op" x="105" y="238" width="290" height="42" rx="6"/><text class="op-nome" x="250" y="259">-</text>
+<polyline class="seta" points="250,280 250,356" marker-end="url(#g41)"/>
+<text class="tipo" x="250" y="376">Number</text>
+</svg>
+```
+:::
+::: {.column .codigo-p width="54%"}
+```{.pyret .code-overflow-wrap}
+fun lucro(preco :: Number) -> Number:
+  doc: "Dado o preço do ingresso, retorna o lucro do espetáculo."
+
+  receita(preco) - custo(preco)
+
+where:
+  ...
+end
+```
+:::
+::::
+
+## Exemplos
+
+::: {style="font-size: 0.7em;"}
+Um dono de um teatro quer determinar o preço dos ingressos. Quanto mais ele cobra, menos espectadores podem pagar pelos ingressos. Em uma experiência recente, o dono determinou uma relação precisa entre o preço de um ingresso e a lotação máxima do teatro:
+
+- A um preço de [R\$ 5.00]{.azul} por ingresso, [120 espectadores]{.vermelho} compareceram.
+- Diminuindo o preço em R\$ 0.10, aumenta o comparecimento em 15 espectadores.
+- Infelizmente, o aumento na lotação tem um custo. Toda exibição custa ao dono [R\$ 180.00, e cada espectador custa mais R\$ 0.04]{.verde}.
+
+O dono gostaria de saber a relação exata entre o [lucro]{.azul} e o preço do ingresso para poder determinar o preço com o qual ele possa obter o maior [lucro]{.azul}.
+
+[Exemplos:]{.azul}
+
+|  | [receita]{.azul} |  | [custo]{.verde} |
+|:--|:-:|:-:|:-:|
+| [lucro]{.azul}([5.0]{.azul}) is | [5.0]{.azul} \* [120]{.vermelho} | – | ([180]{.verde} + [0.04]{.verde} \* [120]{.vermelho}) |
+| [lucro]{.azul}([4.9]{.azul}) is | [4.9]{.azul} \* [135]{.vermelho} | – | ([180]{.verde} + [0.04]{.verde} \* [135]{.vermelho}) |
+| [lucro]{.azul}([4.8]{.azul}) is | [4.8]{.azul} \* [150]{.vermelho} | – | ([180]{.verde} + [0.04]{.verde} \* [150]{.vermelho}) |
+| [lucro]{.azul}([5.1]{.azul}) is | [5.1]{.azul} \* [105]{.vermelho} | – | ([180]{.verde} + [0.04]{.verde} \* [105]{.vermelho}) |
+
+::: {style="text-align: center;"}
+[120, 135, 150, 105 $\longrightarrow$ nro-espectadores]{.vermelho}
+:::
+:::
+
+## Como calcular o número de espectadores?
+
+::: {style="font-size: 0.75em;"}
+Um dono de um teatro quer determinar o preço dos ingressos. Quanto mais ele cobra, menos espectadores podem pagar pelos ingressos. Em uma experiência recente, o dono determinou uma relação precisa entre o preço de um ingresso e a lotação máxima do teatro:
+
+- A um preço de [R\$ 5.00]{.azul} por ingresso, [120 espectadores]{.vermelho} compareceram.
+- Diminuindo o preço em R\$ 0.10, aumenta o comparecimento em 15 espectadores.
+- Infelizmente, o aumento na lotação tem um custo. Toda exibição custa ao dono [R\$ 180.00, e cada espectador custa mais R\$ 0.04]{.verde}.
+
+O dono gostaria de saber a relação exata entre o lucro e o preço do ingresso para poder determinar o preço com o qual ele possa obter o maior lucro.
+
+<br>
+
+[Exemplos:]{.azul}
+
+- [nro-espectadores]{.azul}([5.0]{.azul}) is [120]{.vermelho}
+- [nro-espectadores]{.azul}([4.9]{.azul}) is [135]{.vermelho}
+- [nro-espectadores]{.azul}([4.8]{.azul}) is [150]{.vermelho}
+- [nro-espectadores]{.azul}([5.1]{.azul}) is [105]{.vermelho}
+:::
+
+## Como calcular o número de espectadores?
+
+::: {style="margin-top: 3em;"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 980 435" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função nro-espectadores aberta: 5 menos o preço, vezes 150, mais 120.">
+<defs><marker id="g44" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="400" height="290" rx="18"/><rect class="aba" x="10" y="50" width="210" height="40" rx="6"/><text class="aba-nome" x="115" y="70">nro-espectadores</text>
+<text x="310" y="14"><tspan class="var">preco</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="310,30 310,132" marker-end="url(#g44)"/>
+<rect class="op" x="270" y="131" width="80" height="42" rx="6"/><text class="op-nome" x="310" y="152">-</text>
+<text class="valor" x="190" y="152">5</text>
+<polyline class="seta" points="215,152 268,152" marker-end="url(#g44)"/>
+<rect class="op" x="270" y="207" width="80" height="42" rx="6"/><text class="op-nome" x="310" y="228">*</text>
+<text class="valor" x="190" y="228">150</text>
+<polyline class="seta" points="215,228 268,228" marker-end="url(#g44)"/>
+<rect class="op" x="270" y="283" width="80" height="42" rx="6"/><text class="op-nome" x="310" y="304">+</text>
+<text class="valor" x="190" y="304">120</text>
+<polyline class="seta" points="215,304 268,304" marker-end="url(#g44)"/>
+<polyline class="seta" points="310,173 310,206" marker-end="url(#g44)"/>
+<polyline class="seta" points="310,249 310,282" marker-end="url(#g44)"/>
+<polyline class="seta" points="310,325 310,396" marker-end="url(#g44)"/>
+<text class="tipo" x="310" y="416">Number</text>
+<line class="seta" stroke-dasharray="3 5" x1="352" y1="152" x2="455" y2="152"/>
+<line class="seta" stroke-dasharray="3 5" x1="352" y1="228" x2="455" y2="228"/>
+<line class="seta" stroke-dasharray="3 5" x1="352" y1="304" x2="455" y2="304"/>
+<text x="465" y="139" style="text-anchor: start;"><tspan class="valor">Diferença entre o </tspan><tspan class="var">preco</tspan></text>
+<text x="465" y="165" style="text-anchor: start;"><tspan class="valor">e o valor-base do ingresso (5)</tspan></text>
+<text x="465" y="215" style="text-anchor: start;"><tspan class="valor">Número a mais/menos de espectadores que</tspan></text>
+<text x="465" y="241" style="text-anchor: start;"><tspan class="valor">vêm se o valor do ingresso for </tspan><tspan class="var">preco</tspan></text>
+<text x="465" y="304" style="text-anchor: start;"><tspan class="valor">Número de espectadores que vêm com o valor </tspan><tspan class="var">preco</tspan></text>
+</svg>
+```
+:::
+
+## Como calcular o número de espectadores?
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1.5em;"}
+::: {.column width="43%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 440 435" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função nro-espectadores aberta: 5 menos o preço, vezes 150, mais 120.">
+<defs><marker id="g45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="400" height="290" rx="18"/><rect class="aba" x="10" y="50" width="210" height="40" rx="6"/><text class="aba-nome" x="115" y="70">nro-espectadores</text>
+<text x="310" y="14"><tspan class="var">preco</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="310,30 310,132" marker-end="url(#g45)"/>
+<rect class="op" x="270" y="131" width="80" height="42" rx="6"/><text class="op-nome" x="310" y="152">-</text>
+<text class="valor" x="190" y="152">5</text>
+<polyline class="seta" points="215,152 268,152" marker-end="url(#g45)"/>
+<rect class="op" x="270" y="207" width="80" height="42" rx="6"/><text class="op-nome" x="310" y="228">*</text>
+<text class="valor" x="190" y="228">150</text>
+<polyline class="seta" points="215,228 268,228" marker-end="url(#g45)"/>
+<rect class="op" x="270" y="283" width="80" height="42" rx="6"/><text class="op-nome" x="310" y="304">+</text>
+<text class="valor" x="190" y="304">120</text>
+<polyline class="seta" points="215,304 268,304" marker-end="url(#g45)"/>
+<polyline class="seta" points="310,173 310,206" marker-end="url(#g45)"/>
+<polyline class="seta" points="310,249 310,282" marker-end="url(#g45)"/>
+<polyline class="seta" points="310,325 310,396" marker-end="url(#g45)"/>
+<text class="tipo" x="310" y="416">Number</text>
+</svg>
+```
+:::
+::: {.column .codigo-p width="57%"}
+```{.pyret .code-overflow-wrap}
+fun nro-espectadores(preco :: Number) -> Number:
+  doc: "Dado o preço do ingresso, calcula o número de espectadores."
+  # Público base quando o preço é 5 é 120
+  # Para cada variação de 1 no preço, o público varia em 150
+
+  120 + (150 * (5 - preco))
+
+where:
+  nro-espectadores(5) is 120
+  nro-espectadores(4.9) is 135
+  nro-espectadores(4.8) is 150
+  nro-espectadores(5.1) is 105
+end
+```
+:::
+::::
+
+## Como calcular o lucro?
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1.5em;"}
+::: {.column width="46%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função lucro aberta: o preço vai para receita e custo, e o custo é subtraído da receita.">
+<defs><marker id="g46" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="440" height="250" rx="18"/><rect class="aba" x="10" y="50" width="83.5" height="40" rx="6"/><text class="aba-nome" x="51.75" y="70">lucro</text>
+<text x="250" y="14"><tspan class="var">preco</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="250,30 250,105 150,105 150,143" marker-end="url(#g46)"/>
+<polyline class="seta" points="250,30 250,105 350,105 350,143" marker-end="url(#g46)"/>
+<rect class="op" x="95" y="142" width="110" height="42" rx="6"/><text class="op-nome" x="150" y="163">receita</text>
+<rect class="op" x="295" y="142" width="110" height="42" rx="6"/><text class="op-nome" x="350" y="163">custo</text>
+<polyline class="seta" points="150,184 150,238" marker-end="url(#g46)"/>
+<polyline class="seta" points="350,184 350,238" marker-end="url(#g46)"/>
+<rect class="op" x="105" y="238" width="290" height="42" rx="6"/><text class="op-nome" x="250" y="259">-</text>
+<polyline class="seta" points="250,280 250,356" marker-end="url(#g46)"/>
+<text class="tipo" x="250" y="376">Number</text>
+</svg>
+```
+:::
+::: {.column .codigo-p width="54%"}
+```{.pyret .code-overflow-wrap}
+fun lucro(preco :: Number) -> Number:
+  doc: "Dado o preço do ingresso, retorna o lucro do espetáculo."
+
+  receita(preco) - custo(preco)
+
+where:
+  ...
+end
+```
+:::
+::::
+
+## Como calcular a receita?
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1.5em;"}
+::: {.column width="46%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 480 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função receita aberta: o número de espectadores para o preço é multiplicado pelo próprio preço.">
+<defs><marker id="g47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="440" height="250" rx="18"/><rect class="aba" x="10" y="50" width="106.5" height="40" rx="6"/><text class="aba-nome" x="63.25" y="70">receita</text>
+<text x="280" y="14"><tspan class="var">preco</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="280,30 280,105 160,105 160,143" marker-end="url(#g47)"/>
+<polyline class="seta" points="280,30 280,105 400,105 400,238" marker-end="url(#g47)"/>
+<rect class="op" x="55" y="142" width="210" height="42" rx="6"/><text class="op-nome" x="160" y="163">nro-espectadores</text>
+<polyline class="seta" points="160,184 160,238" marker-end="url(#g47)"/>
+<rect class="op" x="125" y="238" width="310" height="42" rx="6"/><text class="op-nome" x="280" y="259">*</text>
+<polyline class="seta" points="280,280 280,356" marker-end="url(#g47)"/>
+<text class="tipo" x="280" y="376">Number</text>
+</svg>
+```
+:::
+::: {.column .codigo-p width="54%"}
+```{.pyret .code-overflow-wrap}
+fun receita(preco :: Number) -> Number:
+  doc: "Dado o preço do ingresso, calcula a receita do espetáculo."
+  # Receita é o número de espectadores vezes o preço do ingresso
+
+  nro-espectadores(preco) * preco
+
+where:
+  receita(5) is 600
+  receita(4.9) is 661.5
+  receita(5.1) is 535.5
+end
+```
+:::
+::::
+
+## Como calcular o custo?
+
+::: {style="font-size: 0.75em;"}
+Um dono de um teatro quer determinar o preço dos ingressos. Quanto mais ele cobra, menos espectadores podem pagar pelos ingressos. Em uma experiência recente, o dono determinou uma relação precisa entre o preço de um ingresso e a lotação máxima do teatro:
+
+- A um preço de [R\$ 5.00]{.azul} por ingresso, [120 espectadores]{.vermelho} compareceram.
+- Diminuindo o preço em R\$ 0.10, aumenta o comparecimento em 15 espectadores.
+- Infelizmente, o aumento na lotação tem um [custo]{.azul}. Toda exibição custa ao dono [R\$ 180.00, e cada espectador custa mais R\$ 0.04]{.verde}.
+
+O dono gostaria de saber a relação exata entre o lucro e o preço do ingresso para poder determinar o preço com o qual ele possa obter o maior lucro.
+
+<br>
+
+[Exemplos:]{.azul}
+
+- [custo]{.azul}([5.0]{.azul}) is ([180]{.verde} + [0.04]{.verde} \* [120]{.vermelho})
+- [custo]{.azul}([4.9]{.azul}) is ([180]{.verde} + [0.04]{.verde} \* [135]{.vermelho})
+- [custo]{.azul}([4.8]{.azul}) is ([180]{.verde} + [0.04]{.verde} \* [150]{.vermelho})
+- [custo]{.azul}([5.1]{.azul}) is ([180]{.verde} + [0.04]{.verde} \* [105]{.vermelho})
+:::
+
+## Como calcular o custo?
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 1.5em;"}
+::: {.column width="43%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 440 435" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função custo aberta: o número de espectadores para o preço é multiplicado por 0.04 e somado a 180.">
+<defs><marker id="g49" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="70" width="400" height="290" rx="18"/><rect class="aba" x="10" y="50" width="83.5" height="40" rx="6"/><text class="aba-nome" x="51.75" y="70">custo</text>
+<text x="290" y="14"><tspan class="var">preco</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="290,30 290,132" marker-end="url(#g49)"/>
+<rect class="op" x="185" y="131" width="210" height="42" rx="6"/><text class="op-nome" x="290" y="152">nro-espectadores</text>
+<rect class="op" x="250" y="207" width="80" height="42" rx="6"/><text class="op-nome" x="290" y="228">*</text>
+<text class="valor" x="160" y="228">0.04</text>
+<polyline class="seta" points="190,228 248,228" marker-end="url(#g49)"/>
+<rect class="op" x="250" y="283" width="80" height="42" rx="6"/><text class="op-nome" x="290" y="304">+</text>
+<text class="valor" x="160" y="304">180</text>
+<polyline class="seta" points="190,304 248,304" marker-end="url(#g49)"/>
+<polyline class="seta" points="290,173 290,206" marker-end="url(#g49)"/>
+<polyline class="seta" points="290,249 290,282" marker-end="url(#g49)"/>
+<polyline class="seta" points="290,325 290,396" marker-end="url(#g49)"/>
+<text class="tipo" x="290" y="416">Number</text>
+</svg>
+```
+:::
+::: {.column .codigo-p width="57%"}
+```{.pyret .code-overflow-wrap}
+fun custo(preco :: Number) -> Number:
+  doc: "Dado o preço do ingresso, calcula o custo do espetáculo."
+
+  # Custo fixo do espetáculo é 180
+  # Acrescenta 0.04 por espectador
+  180 + (0.04 * nro-espectadores(preco))
+
+where:
+  custo(5) is 184.8
+  custo(4.9) is 185.4
+  custo(5.1) is 184.2
+end
+```
+:::
+::::
+
+## Lucro
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 980 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função lucro com receita e custo abertas e, dentro de cada uma, nro-espectadores aberta. Em seguida, só as operações, sem as caixas das funções auxiliares.">
+<defs><marker id="g50" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="45" width="940" height="490" rx="18"/><rect class="aba" x="10" y="25" width="83.5" height="40" rx="6"/><text class="aba-nome" x="51.75" y="45">lucro</text>
+<g class="fragment fade-out" data-fragment-index="1"><rect class="funcao" x="50" y="95" width="425" height="365" rx="18"/><rect class="aba" x="40" y="75" width="106.5" height="40" rx="6"/><text class="aba-nome" x="93.25" y="95">receita</text>
+<rect class="funcao" x="80" y="142" width="295" height="193" rx="18"/><rect class="aba" x="70" y="122" width="210" height="40" rx="6"/><text class="aba-nome" x="175" y="142">nro-espectadores</text>
+<rect class="funcao" x="520" y="95" width="415" height="365" rx="18"/><rect class="aba" x="510" y="75" width="83.5" height="40" rx="6"/><text class="aba-nome" x="551.75" y="95">custo</text>
+<rect class="funcao" x="550" y="142" width="300" height="193" rx="18"/><rect class="aba" x="540" y="122" width="210" height="40" rx="6"/><text class="aba-nome" x="645" y="142">nro-espectadores</text></g>
+<text x="490" y="12"><tspan class="var">preco</tspan><tspan class="tipo"> :: Number</tspan></text>
+<polyline class="seta" points="490,28 490,58 370,58 370,111 320,111 320,170" marker-end="url(#g50)"/>
+<polyline class="seta" points="490,28 490,58 370,58 370,111 420,111 420,352" marker-end="url(#g50)"/>
+<polyline class="seta" points="490,28 490,58 800,58 800,170" marker-end="url(#g50)"/>
+<rect class="op" x="285" y="172" width="70" height="36" rx="6"/><text class="op-nome" x="320" y="190">-</text>
+<text class="valor" x="215" y="190">5</text>
+<polyline class="seta" points="240,190 283,190" marker-end="url(#g50)"/>
+<rect class="op" x="285" y="228" width="70" height="36" rx="6"/><text class="op-nome" x="320" y="246">*</text>
+<text class="valor" x="215" y="246">150</text>
+<polyline class="seta" points="240,246 283,246" marker-end="url(#g50)"/>
+<rect class="op" x="285" y="284" width="70" height="36" rx="6"/><text class="op-nome" x="320" y="302">+</text>
+<text class="valor" x="215" y="302">120</text>
+<polyline class="seta" points="240,302 283,302" marker-end="url(#g50)"/>
+<polyline class="seta" points="320,208 320,226" marker-end="url(#g50)"/>
+<polyline class="seta" points="320,264 320,282" marker-end="url(#g50)"/>
+<polyline class="seta" points="320,320 320,352" marker-end="url(#g50)"/>
+<rect class="op" x="765" y="172" width="70" height="36" rx="6"/><text class="op-nome" x="800" y="190">-</text>
+<text class="valor" x="695" y="190">5</text>
+<polyline class="seta" points="720,190 763,190" marker-end="url(#g50)"/>
+<rect class="op" x="765" y="228" width="70" height="36" rx="6"/><text class="op-nome" x="800" y="246">*</text>
+<text class="valor" x="695" y="246">150</text>
+<polyline class="seta" points="720,246 763,246" marker-end="url(#g50)"/>
+<rect class="op" x="765" y="284" width="70" height="36" rx="6"/><text class="op-nome" x="800" y="302">+</text>
+<text class="valor" x="695" y="302">120</text>
+<polyline class="seta" points="720,302 763,302" marker-end="url(#g50)"/>
+<polyline class="seta" points="800,208 800,226" marker-end="url(#g50)"/>
+<polyline class="seta" points="800,264 800,282" marker-end="url(#g50)"/>
+<polyline class="seta" points="800,320 800,352" marker-end="url(#g50)"/>
+<rect class="op" x="285" y="354" width="170" height="36" rx="6"/><text class="op-nome" x="370" y="372">*</text>
+<polyline class="seta" points="370,390 370,500 408,500" marker-end="url(#g50)"/>
+<rect class="op" x="765" y="354" width="70" height="36" rx="6"/><text class="op-nome" x="800" y="372">*</text>
+<text class="valor" x="695" y="372">0.04</text>
+<polyline class="seta" points="722,372 763,372" marker-end="url(#g50)"/>
+<rect class="op" x="765" y="410" width="70" height="36" rx="6"/><text class="op-nome" x="800" y="428">+</text>
+<text class="valor" x="695" y="428">180</text>
+<polyline class="seta" points="722,428 763,428" marker-end="url(#g50)"/>
+<polyline class="seta" points="800,390 800,408" marker-end="url(#g50)"/>
+<polyline class="seta" points="800,446 800,500 572,500" marker-end="url(#g50)"/>
+<rect class="op" x="410" y="482" width="160" height="36" rx="6"/><text class="op-nome" x="490" y="500">-</text>
+<polyline class="seta" points="490,518 490,560" marker-end="url(#g50)"/>
+<text class="tipo" x="490" y="577">Number</text>
+</svg>
+```
+
+## Lucro
+
+::: {.pyret-live .codigo-m data-height="540"}
+```pyret
+fun lucro(preco :: Number) -> Number:
+  receita(preco) - custo(preco)
+end
+
+fun nro-espectadores(preco :: Number) -> Number:
+  120 +
+    (150 * (5 - preco))
+end
+
+fun custo(preco :: Number) -> Number:
+  180 +
+    (0.04 * nro-espectadores(preco))
+end
+
+fun receita(preco :: Number) -> Number:
+  nro-espectadores(preco) * preco
+end
+```
+:::
+
+## Lucro – Sem Decomposição
+
+<br>
+
+```pyret
+fun lucro(preco :: Number) -> Number:
+  ((120 +
+      (150 *
+        (5 - preco))) * preco)
+  -
+  (180 +
+    (0.04 * (120 +
+        (150 *
+          (5 - preco)))))
+end
+```
+
+## Qual a melhor solução?
+
+:::: {.columns .codigo-pp style="font-size: 0.96em; display: flex; align-items: center; margin-top: 1.5em;"}
+::: {.column style="width: 54.5%; text-align: center;"}
+```pyret
+fun lucro(preco :: Number) -> Number:
+  receita(preco) - custo(preco)
+end
+
+fun nro-espectadores(preco :: Number) -> Number:
+  120 +
+    (150 * (5 - preco))
+end
+
+fun custo(preco :: Number) -> Number:
+  180 +
+    (0.04 * nro-espectadores(preco))
+end
+
+fun receita(preco :: Number) -> Number:
+  nro-espectadores(preco) * preco
+end
+```
+
+[(a)]{.azul}
+:::
+::: {.column style="width: 45.5%; text-align: center;"}
+```pyret
+fun lucro(preco :: Number) -> Number:
+  ((120 +
+      (150 *
+        (5 - preco))) * preco)
+  -
+  (180 +
+    (0.04 * (120 +
+        (150 *
+          (5 - preco)))))
+end
+```
+
+[(b)]{.azul}
+:::
+::::
+
+## Qual a melhor solução?
+
+:::: {.columns style="display: flex; align-items: center; margin-top: 2em;"}
+::: {.column width="48%"}
+[Decomposição (a)]{.azul}
+
+- Mais fácil de construir
+- Mais fácil de entender
+- Mais fácil de modificar
+- Permite mais colaboração
+
+<br>
+
+[Sem Decomposição (b)]{.vermelho}
+
+- Menor
+:::
+::: {.column width="52%"}
+::: {.quadro style="text-align: center;"}
+É sempre importante pensar em [decompor]{.vermelho} o problema para solucioná-lo ([combinando]{.vermelho} as soluções das partes)!
+:::
+:::
+::::
+
+## Exercícios
+
+- Determine o lucro que o dono do teatro faz com preços do ingresso a \$3,00, \$4,00 e \$6,00 usando o programa desenvolvido.
+
+<br>
+
+- Depois de estudar a estrutura de custo de uma exibição, o dono do teatro descobriu várias maneiras de diminuir custos. Como resultado, ele não possui mais um custo fixo. Agora ele simplesmente paga \$1,50 por espectador. Além disso, ele observou que o número de espectadores agora aumenta em 20 a cada \$ 0,10 de redução no preço do ingresso.
+
+  Modifique as duas variantes do programa para refletir estas mudanças.
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::

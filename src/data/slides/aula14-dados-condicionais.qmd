@@ -1,0 +1,720 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 14 – Dados Condicionais"
+subtitle: "Aula 14 – Dados Condicionais"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+## Definição de Estrutura
+
+<br>
+
+```pyret
+data NomeEstrutura:
+    # Um elemento do conjunto NomeEstrutura tem o formato:
+    nome-estrutura(
+        atr1 :: Tipo1,      # <Interpretação do atr1>
+        ...
+        atrn :: TipoN       # <Interpretação do atrn>
+    )
+end
+```
+
+## Tipos de Dados
+
+Dados podem ser de vários [tipos (conjuntos)]{.azul}:
+
+- [Number]{.roxo}
+- [Boolean]{.roxo}
+- [String]{.roxo}
+- [Image]{.roxo}
+- [Estruturas]{.azul} ([Ponto]{.roxo}, [Aluno]{.roxo}, [Musico]{.roxo}, [Carro]{.roxo}, ...)
+- ...
+
+## Tipos de Dados
+
+::: {.fragment}
+Muitas vezes, precisamos representar [dados que possuem mais de uma variante]{.azul}:
+:::
+
+::: {.incremental}
+- O dado pode estar em uma entre várias formas possíveis (OU)
+- Cada forma pode ter campos diferentes
+- Precisamos saber qual variante está sendo usada
+- Cada variante pode exigir tratamento diferente no programa
+:::
+
+::: {.fragment}
+[Exemplo:]{.azul} Um pagamento pode ser:
+:::
+
+::: {.incremental}
+- Dinheiro (valor)
+- Cartão (número, validade)
+- Pix (chave)
+- Um pagamento é Dinheiro OU Cartão OU Pix — nunca todos ao mesmo tempo.
+:::
+
+## Definição do Conjunto [Ponto]{.roxo}
+
+Na aula anterior, definimos um dado estruturado [Ponto]{.roxo}:
+
+::: {.codigo-m}
+```pyret
+data Ponto:
+    # Um elemento do conjunto Ponto tem o formato:
+    ponto2d(
+        coord-x :: Number,  # Coordenada x do ponto
+        coord-y :: Number   # Coordenada y do ponto
+    )
+end
+```
+:::
+
+[P.]{.azul} Mas e se quisermos trabalhar com pontos no [espaço 3D]{.azul} também?
+
+::: {.fragment}
+- Podemos adicionar uma nova variante ao tipo [Ponto]{.roxo}!
+:::
+
+## Definição do Conjunto [Ponto]{.roxo}
+
+::: {.codigo-m}
+```pyret
+data Ponto:
+  # Um elemento do conjunto Ponto tem o formato:
+  | ponto2d(
+      coord-x :: Number,   # Coordenada x do ponto
+      coord-y :: Number    # Coordenada y do ponto
+    )
+  # Ou:
+  | ponto3d(
+      coord-x :: Number,   # Coordenada x do ponto
+      coord-y :: Number,   # Coordenada y do ponto
+      coord-z :: Number    # Coordenada z do ponto
+    )
+end
+```
+:::
+
+::: {.incremental}
+- Cada "[|]{.vermelho .forte}" introduz uma nova variante.
+- O tipo [Ponto]{.roxo} é a [UNIÃO]{.vermelho} de ponto2d e ponto3d.
+:::
+
+## Conjunto [Ponto]{.roxo}
+
+- O tipo [Ponto]{.roxo} é a [UNIÃO]{.vermelho} de ponto2d e ponto3d.
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conjunto Ponto representado de duas formas: à esquerda, caixas com os valores das coordenadas e o nome da variante; à direita, os mesmos elementos escritos como ponto2d(5, 5), ponto3d(1, 0, 2) etc.">
+<defs><marker id="cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="funcao" cx="245" cy="260" rx="238" ry="250"/>
+<ellipse class="funcao" cx="755" cy="260" rx="238" ry="250"/>
+<rect class="op" x="292" y="56" width="38" height="38"/><text class="op-nome" x="311" y="75">5</text>
+<rect class="op" x="330" y="56" width="38" height="38"/><text class="op-nome" x="349" y="75">5</text>
+<rect class="op" x="287" y="94" width="86" height="32"/><text class="op-nome" x="330" y="110">ponto2d</text>
+<text x="750" y="95">ponto2d(<tspan class="valor">5</tspan>, <tspan class="valor">5</tspan>)</text>
+<rect class="op" x="128" y="106" width="38" height="38"/><text class="op-nome" x="147" y="125">1</text>
+<rect class="op" x="166" y="106" width="38" height="38"/><text class="op-nome" x="185" y="125">0</text>
+<rect class="op" x="204" y="106" width="38" height="38"/><text class="op-nome" x="223" y="125">2</text>
+<rect class="op" x="128" y="144" width="114" height="32"/><text class="op-nome" x="185" y="160">ponto3d</text>
+<text x="655" y="165">ponto3d(<tspan class="valor">1</tspan>, <tspan class="valor">0</tspan>, <tspan class="valor">2</tspan>)</text>
+<rect class="op" x="72" y="216" width="38" height="38"/><text class="op-nome" x="91" y="235">1</text>
+<rect class="op" x="110" y="216" width="38" height="38"/><text class="op-nome" x="129" y="235">2</text>
+<rect class="op" x="67" y="254" width="86" height="32"/><text class="op-nome" x="110" y="270">ponto2d</text>
+<text x="690" y="235">ponto2d(<tspan class="valor">1</tspan>, <tspan class="valor">2</tspan>)</text>
+<rect class="op" x="282" y="196" width="38" height="38"/><text class="op-nome" x="301" y="215">5</text>
+<rect class="op" x="320" y="196" width="38" height="38"/><text class="op-nome" x="339" y="215">2</text>
+<rect class="op" x="277" y="234" width="86" height="32"/><text class="op-nome" x="320" y="250">ponto2d</text>
+<text x="850" y="210">ponto2d(<tspan class="valor">5</tspan>, <tspan class="valor">2</tspan>)</text>
+<rect class="op" x="62" y="331" width="38" height="38"/><text class="op-nome" x="81" y="350">0</text>
+<rect class="op" x="100" y="331" width="38" height="38"/><text class="op-nome" x="119" y="350">0</text>
+<rect class="op" x="57" y="369" width="86" height="32"/><text class="op-nome" x="100" y="385">ponto2d</text>
+<text x="640" y="320">ponto2d(<tspan class="valor">0</tspan>, <tspan class="valor">0</tspan>)</text>
+<rect class="op" x="323" y="316" width="38" height="38"/><text class="op-nome" x="342" y="335">0</text>
+<rect class="op" x="361" y="316" width="38" height="38"/><text class="op-nome" x="380" y="335">5</text>
+<rect class="op" x="399" y="316" width="38" height="38"/><text class="op-nome" x="418" y="335">2</text>
+<rect class="op" x="323" y="354" width="114" height="32"/><text class="op-nome" x="380" y="370">ponto3d</text>
+<text x="850" y="325">ponto3d(<tspan class="valor">0</tspan>, <tspan class="valor">5</tspan>, <tspan class="valor">2</tspan>)</text>
+<rect class="op" x="178" y="381" width="38" height="38"/><text class="op-nome" x="197" y="400">0</text>
+<rect class="op" x="216" y="381" width="38" height="38"/><text class="op-nome" x="235" y="400">0</text>
+<rect class="op" x="254" y="381" width="38" height="38"/><text class="op-nome" x="273" y="400">0</text>
+<rect class="op" x="178" y="419" width="114" height="32"/><text class="op-nome" x="235" y="435">ponto3d</text>
+<text x="735" y="405">ponto3d(<tspan class="valor">0</tspan>, <tspan class="valor">0</tspan>, <tspan class="valor">0</tspan>)</text>
+<text x="235" y="300">...</text>
+</svg>
+```
+
+## distancia-origem
+
+- Dado um ponto no plano, retorna a [distância]{.azul} deste ponto à origem.
+- [Exemplos:]{.azul}
+  - `distancia-origem(ponto2d(2, 0)) is 2`{.pyret}
+  - `distancia-origem(ponto2d(3, 4)) is 5`{.pyret}
+
+<br>
+
+:::: {.columns style="align-items: center;"}
+::: {.column width="36%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="roxo">Ponto</div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao" style="white-space: nowrap;">distancia-origem</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Number</div>
+</div>
+```
+:::
+::: {.column width="64%"}
+::: {style="font-size: 0.7em; white-space: nowrap;"}
+[distancia-origem]{.azul}([ponto]{.verde}) = $\sqrt{\begin{array}{c}(\text{coordenada x do ponto})^2 \\ + \\ (\text{coordenada y do ponto})^2\end{array}}$
+:::
+:::
+::::
+
+## distancia-origem
+
+::: {.r-stack}
+::: {.fragment .fade-out fragment-index="1" style="font-size: 0.8em;"}
+[distancia-origem]{.azul}([ponto]{.verde}) = $\sqrt{\begin{array}{c}(\text{coordenada x do ponto})^2 \\ + \\ (\text{coordenada y do ponto})^2\end{array}}$
+:::
+
+::: {.quadro .fragment fragment-index="1"}
+Como [adaptamos]{.azul} essa função para a nova definição do tipo [Ponto]{.roxo} que inclui [pontos 3D]{.azul}?
+:::
+:::
+
+:::: {.columns .codigo-p style="align-items: center;"}
+::: {.column width="44%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função distancia-origem: soma os quadrados de coord-x e coord-y e tira a raiz quadrada.">
+<defs><marker id="do1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="60" width="480" height="310" rx="18"/><rect class="aba" x="10" y="40" width="210" height="40" rx="6"/><text class="aba-nome" x="115" y="60">distancia-origem</text>
+<text x="260.0" y="14"><tspan class="var">p</tspan><tspan class="tipo"> :: Ponto</tspan></text>
+<polyline class="seta" points="260,28 260,88"/>
+<polyline class="seta" points="260,88 205,122" marker-end="url(#do1)"/>
+<rect class="op" x="110" y="122" width="130" height="36" rx="6"/><text class="op-nome" x="175" y="140">.coord-x</text>
+<polyline class="seta" points="175,158 175,186" marker-end="url(#do1)"/>
+<rect class="op" x="110" y="186" width="130" height="36" rx="6"/><text class="op-nome" x="175" y="204">sqr</text>
+<polyline class="seta" points="175,222 225,252" marker-end="url(#do1)"/>
+<polyline class="seta" points="260,88 315,122" marker-end="url(#do1)"/>
+<rect class="op" x="280" y="122" width="130" height="36" rx="6"/><text class="op-nome" x="345" y="140">.coord-y</text>
+<polyline class="seta" points="345,158 345,186" marker-end="url(#do1)"/>
+<rect class="op" x="280" y="186" width="130" height="36" rx="6"/><text class="op-nome" x="345" y="204">sqr</text>
+<polyline class="seta" points="345,222 295,252" marker-end="url(#do1)"/>
+<rect class="op" x="195" y="252" width="130" height="36" rx="6"/><text class="op-nome" x="260" y="270">+</text>
+<polyline class="seta" points="260,288 260,316" marker-end="url(#do1)"/>
+<rect class="op" x="195" y="316" width="130" height="36" rx="6"/><text class="op-nome" x="260" y="334">sqrt</text>
+<polyline class="seta" points="260,352 260,396" marker-end="url(#do1)"/>
+<text class="tipo" x="260.0" y="414">Number</text>
+</svg>
+```
+:::
+::: {.column width="56%"}
+```{.pyret .code-overflow-wrap}
+fun distancia-origem(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem (0,0)."
+    sqrt(sqr(p.coord-x) + sqr(p.coord-y))
+where:
+    distancia-origem(ponto2d(2,0)) is 2
+    distancia-origem(ponto2d(3,4)) is 5
+end
+```
+:::
+::::
+
+## distancia-origem
+
+:::: {.columns}
+::: {.column width="50%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função distancia-origem-2d: soma os quadrados de coord-x e coord-y e tira a raiz quadrada.">
+<defs><marker id="do2d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="60" width="500" height="310" rx="18"/><rect class="aba" x="10" y="40" width="244.5" height="40" rx="6"/><text class="aba-nome" x="132.25" y="60">distancia-origem-2d</text>
+<text x="270.0" y="14"><tspan class="var">p</tspan><tspan class="tipo"> :: Ponto</tspan></text>
+<polyline class="seta" points="270,28 270,88"/>
+<polyline class="seta" points="270,88 215,122" marker-end="url(#do2d)"/>
+<rect class="op" x="120" y="122" width="130" height="36" rx="6"/><text class="op-nome" x="185" y="140">.coord-x</text>
+<polyline class="seta" points="185,158 185,186" marker-end="url(#do2d)"/>
+<rect class="op" x="120" y="186" width="130" height="36" rx="6"/><text class="op-nome" x="185" y="204">sqr</text>
+<polyline class="seta" points="185,222 235,252" marker-end="url(#do2d)"/>
+<polyline class="seta" points="270,88 325,122" marker-end="url(#do2d)"/>
+<rect class="op" x="290" y="122" width="130" height="36" rx="6"/><text class="op-nome" x="355" y="140">.coord-y</text>
+<polyline class="seta" points="355,158 355,186" marker-end="url(#do2d)"/>
+<rect class="op" x="290" y="186" width="130" height="36" rx="6"/><text class="op-nome" x="355" y="204">sqr</text>
+<polyline class="seta" points="355,222 305,252" marker-end="url(#do2d)"/>
+<rect class="op" x="205" y="252" width="130" height="36" rx="6"/><text class="op-nome" x="270" y="270">+</text>
+<polyline class="seta" points="270,288 270,316" marker-end="url(#do2d)"/>
+<rect class="op" x="205" y="316" width="130" height="36" rx="6"/><text class="op-nome" x="270" y="334">sqrt</text>
+<polyline class="seta" points="270,352 270,396" marker-end="url(#do2d)"/>
+<text class="tipo" x="270.0" y="414">Number</text>
+</svg>
+```
+:::
+::: {.column width="50%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 540 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função distancia-origem-3d: soma os quadrados de coord-x, coord-y e coord-z e tira a raiz quadrada.">
+<defs><marker id="do3d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="60" width="500" height="310" rx="18"/><rect class="aba" x="10" y="40" width="244.5" height="40" rx="6"/><text class="aba-nome" x="132.25" y="60">distancia-origem-3d</text>
+<text x="270.0" y="14"><tspan class="var">p</tspan><tspan class="tipo"> :: Ponto</tspan></text>
+<polyline class="seta" points="270,28 270,92" marker-end="url(#do3d)"/>
+<polyline class="seta" points="270,88 135,122" marker-end="url(#do3d)"/>
+<rect class="op" x="40" y="122" width="130" height="36" rx="6"/><text class="op-nome" x="105" y="140">.coord-x</text>
+<polyline class="seta" points="105,158 105,186" marker-end="url(#do3d)"/>
+<rect class="op" x="40" y="186" width="130" height="36" rx="6"/><text class="op-nome" x="105" y="204">sqr</text>
+<polyline class="seta" points="105,222 205,262" marker-end="url(#do3d)"/>
+<polyline class="seta" points="270,88 270,122" marker-end="url(#do3d)"/>
+<rect class="op" x="205" y="122" width="130" height="36" rx="6"/><text class="op-nome" x="270" y="140">.coord-y</text>
+<polyline class="seta" points="270,158 270,186" marker-end="url(#do3d)"/>
+<rect class="op" x="205" y="186" width="130" height="36" rx="6"/><text class="op-nome" x="270" y="204">sqr</text>
+<polyline class="seta" points="270,222 270,252" marker-end="url(#do3d)"/>
+<polyline class="seta" points="270,88 405,122" marker-end="url(#do3d)"/>
+<rect class="op" x="370" y="122" width="130" height="36" rx="6"/><text class="op-nome" x="435" y="140">.coord-z</text>
+<polyline class="seta" points="435,158 435,186" marker-end="url(#do3d)"/>
+<rect class="op" x="370" y="186" width="130" height="36" rx="6"/><text class="op-nome" x="435" y="204">sqr</text>
+<polyline class="seta" points="435,222 335,262" marker-end="url(#do3d)"/>
+<rect class="op" x="205" y="252" width="130" height="36" rx="6"/><text class="op-nome" x="270" y="270">+</text>
+<polyline class="seta" points="270,288 270,316" marker-end="url(#do3d)"/>
+<rect class="op" x="205" y="316" width="130" height="36" rx="6"/><text class="op-nome" x="270" y="334">sqrt</text>
+<polyline class="seta" points="270,352 270,396" marker-end="url(#do3d)"/>
+<text class="tipo" x="270.0" y="414">Number</text>
+</svg>
+```
+:::
+::::
+
+:::: {.columns style="font-size: 0.62em; align-items: center;"}
+::: {.column width="50%"}
+[distancia-origem-2d]{.azul}([ponto]{.verde}) = $\sqrt{\begin{array}{c}(\text{coord x do ponto})^2 \\ + \\ (\text{coord y do ponto})^2\end{array}}$
+:::
+::: {.column width="50%"}
+[distancia-origem-3d]{.azul}([ponto]{.verde}) = $\sqrt{\begin{array}{c}(\text{coord x do ponto})^2 \\ + \\ (\text{coord y do ponto})^2 \\ + \\ (\text{coord z do ponto})^2\end{array}}$
+:::
+::::
+
+## distancia-origem
+
+::: {.pyret-live .codigo-m data-height="520"}
+::: {style="display: none;"}
+```pyret
+# Definição do slide anterior (necessária para executar as funções)
+data Ponto:
+  # Um elemento do conjunto Ponto tem o formato:
+  | ponto2d(
+      coord-x :: Number,   # Coordenada x do ponto
+      coord-y :: Number    # Coordenada y do ponto
+    )
+  # Ou:
+  | ponto3d(
+      coord-x :: Number,   # Coordenada x do ponto
+      coord-y :: Number,   # Coordenada y do ponto
+      coord-z :: Number    # Coordenada z do ponto
+    )
+end
+```
+:::
+
+```pyret
+fun distancia-origem-2d(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem."
+    sqrt(sqr(p.coord-x) + sqr(p.coord-y))
+where:
+    distancia-origem-2d(ponto2d(2,0)) is 2
+    distancia-origem-2d(ponto2d(3,4)) is 5
+end
+```
+
+::: {.fragment}
+```pyret
+fun distancia-origem-3d(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem."
+    sqrt(sqr(p.coord-x) + sqr(p.coord-y) + sqr(p.coord-z))
+where:
+    distancia-origem-3d(ponto3d(1, 2, 2)) is 3
+end
+```
+:::
+:::
+
+:::: {.columns style="font-size: 0.6em; align-items: center;"}
+::: {.column width="50%"}
+[distancia-origem-2d]{.azul}([ponto]{.verde}) = $\sqrt{\begin{array}{c}(\text{coord x do ponto})^2 \\ + \\ (\text{coord y do ponto})^2\end{array}}$
+:::
+::: {.column width="50%"}
+[distancia-origem-3d]{.azul}([ponto]{.verde}) = $\sqrt{\begin{array}{c}(\text{coord x do ponto})^2 \\ + \\ (\text{coord y do ponto})^2 \\ + \\ (\text{coord z do ponto})^2\end{array}}$
+:::
+::::
+
+## distancia-origem
+
+<br>
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 880 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função distancia-origem: se p é ponto2d, usa distancia-origem-2d; se p é ponto3d, usa distancia-origem-3d.">
+<defs><marker id="dc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="60" width="480" height="290" rx="18"/><rect class="aba" x="10" y="40" width="210" height="40" rx="6"/><text class="aba-nome" x="115" y="60">distancia-origem</text>
+<text x="260" y="14"><tspan class="var">p</tspan><tspan class="tipo"> :: Ponto</tspan></text>
+<polyline class="seta" points="260,28 260,105" marker-end="url(#dc1)"/>
+<rect class="ramo" x="40" y="105" width="220" height="215" rx="6"/>
+<rect class="cond" x="44" y="109" width="212" height="40" rx="6"/><text class="cond-nome" x="150" y="129">p é ponto2d?</text>
+<polyline class="seta" points="150,149 150,190" marker-end="url(#dc1)"/>
+<text class="var" x="166" y="170">p</text>
+<rect class="op" x="65" y="188" width="170" height="66" rx="6"/><text class="op-nome" x="150" y="209">distancia-</text><text class="op-nome" x="150" y="233">origem-2d</text>
+<polyline class="seta" points="150,254 150,300" marker-end="url(#dc1)"/>
+<rect class="ramo" x="260" y="105" width="220" height="215" rx="6"/>
+<rect class="cond" x="264" y="109" width="212" height="40" rx="6"/><text class="cond-nome" x="370" y="129">p é ponto3d?</text>
+<polyline class="seta" points="370,149 370,190" marker-end="url(#dc1)"/>
+<text class="var" x="386" y="170">p</text>
+<rect class="op" x="285" y="188" width="170" height="66" rx="6"/><text class="op-nome" x="370" y="209">distancia-</text><text class="op-nome" x="370" y="233">origem-3d</text>
+<polyline class="seta" points="370,254 370,300" marker-end="url(#dc1)"/>
+<polyline class="seta" points="260,320 260,394" marker-end="url(#dc1)"/>
+<text class="tipo" x="260" y="412">Number</text>
+<text class="valor" x="700" y="116">Como podemos checar qual</text>
+<text class="valor" x="700" y="142">a <tspan class="nota">variante</tspan> do ponto?</text>
+<polyline class="seta" points="476,129 560,129" marker-end="url(#dc1)"/>
+</svg>
+```
+
+## Expressão cases
+
+Em [Pyret]{.azul}, distinguimos as variantes de um dado condicional com a expressão **cases**:
+
+::: {.r-stack}
+::: {.fragment .fade-out fragment-index="1" style="width: 100%;"}
+```pyret
+cases (Ponto) p:
+  | ponto2d(x, y) => distancia-origem-2d(p)
+  | ponto3d(x, y, z) => distancia-origem-3d(p)
+end
+```
+:::
+
+::: {.fragment fragment-index="1" style="width: 100%;"}
+```pyret
+cases (Ponto) p:
+  | ponto2d(x, y) => sqrt(sqr(x) + sqr(y))
+  | ponto3d(x, y, z) => sqrt(sqr(x) + sqr(y) + sqr(z))
+end
+```
+:::
+:::
+
+- [p]{.verde} é uma expressão que avalia para um valor do tipo [Ponto]{.roxo}
+- [x]{.verde}, [y]{.verde}, [z]{.verde} são nomes dados para os atributos de ponto2d/ponto3d
+- O lado direito de todo "[=>]{.vermelho}" é uma [expressão]{.azul}
+
+## Expressão cases
+
+Em Pyret, distinguimos as variantes de um dado condicional com a expressão **cases**:
+
+```pyret
+cases (Tipo) e:
+  | variante-1(x, y) => <expressão>
+  | ...
+  | variante-n(x, y, z) => <expressão>
+end
+```
+
+- [e]{.verde} é uma expressão que avalia para um valor do tipo [Tipo]{.roxo}
+- Primeiro, [e]{.verde} é avaliado e é checado se [e]{.verde} é do tipo [Tipo]{.roxo}. Se não for, [erro de execução]{.vermelho}.
+- Se é do [Tipo]{.roxo}, checa qual variante, e retorna a expressão à direita do [=>]{.vermelho} correspondente.
+
+## distancia-origem
+
+:::: {.columns .codigo-p style="align-items: center;"}
+::: {.column width="43%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 520 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função distancia-origem: se p é ponto2d, usa distancia-origem-2d; se p é ponto3d, usa distancia-origem-3d.">
+<defs><marker id="dc2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="60" width="480" height="290" rx="18"/><rect class="aba" x="10" y="40" width="210" height="40" rx="6"/><text class="aba-nome" x="115" y="60">distancia-origem</text>
+<text x="260" y="14"><tspan class="var">p</tspan><tspan class="tipo"> :: Ponto</tspan></text>
+<polyline class="seta" points="260,28 260,105" marker-end="url(#dc2)"/>
+<rect class="ramo" x="40" y="105" width="220" height="215" rx="6"/>
+<rect class="cond" x="44" y="109" width="212" height="40" rx="6"/><text class="cond-nome" x="150" y="129">p é ponto2d?</text>
+<polyline class="seta" points="150,149 150,190" marker-end="url(#dc2)"/>
+<text class="var" x="166" y="170">p</text>
+<rect class="op" x="65" y="188" width="170" height="66" rx="6"/><text class="op-nome" x="150" y="209">distancia-</text><text class="op-nome" x="150" y="233">origem-2d</text>
+<polyline class="seta" points="150,254 150,300" marker-end="url(#dc2)"/>
+<rect class="ramo" x="260" y="105" width="220" height="215" rx="6"/>
+<rect class="cond" x="264" y="109" width="212" height="40" rx="6"/><text class="cond-nome" x="370" y="129">p é ponto3d?</text>
+<polyline class="seta" points="370,149 370,190" marker-end="url(#dc2)"/>
+<text class="var" x="386" y="170">p</text>
+<rect class="op" x="285" y="188" width="170" height="66" rx="6"/><text class="op-nome" x="370" y="209">distancia-</text><text class="op-nome" x="370" y="233">origem-3d</text>
+<polyline class="seta" points="370,254 370,300" marker-end="url(#dc2)"/>
+<polyline class="seta" points="260,320 260,394" marker-end="url(#dc2)"/>
+<text class="tipo" x="260" y="412">Number</text>
+</svg>
+```
+:::
+::: {.column width="57%"}
+::: {.pyret-live data-height="430" style="padding-top: 1.4em;"}
+::: {style="display: none;"}
+```pyret
+# Definições dos slides anteriores (necessárias para executar a função)
+data Ponto:
+  # Um elemento do conjunto Ponto tem o formato:
+  | ponto2d(
+      coord-x :: Number,   # Coordenada x do ponto
+      coord-y :: Number    # Coordenada y do ponto
+    )
+  # Ou:
+  | ponto3d(
+      coord-x :: Number,   # Coordenada x do ponto
+      coord-y :: Number,   # Coordenada y do ponto
+      coord-z :: Number    # Coordenada z do ponto
+    )
+end
+
+fun distancia-origem-2d(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem."
+    sqrt(sqr(p.coord-x) + sqr(p.coord-y))
+end
+
+fun distancia-origem-3d(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem."
+    sqrt(sqr(p.coord-x) + sqr(p.coord-y) + sqr(p.coord-z))
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun distancia-origem(p :: Ponto) -> Number:
+  doc: "Calcula a distância do ponto p até a origem."
+  cases (Ponto) p:
+    | ponto2d(x, y) => distancia-origem-2d(p)
+    | ponto3d(x, y, z) => distancia-origem-3d(p)
+  end
+where:
+  distancia-origem(ponto2d(2, 0)) is 2
+  distancia-origem(ponto3d(1, 2, 2)) is 3
+end
+```
+:::
+:::
+::::
+
+## Teste de Tipo
+
+Pyret oferece funções para testar tipos:
+
+- [is-number]{.azul} :: [Any → Boolean]{.roxo}
+- [is-boolean]{.azul} :: [Any → Boolean]{.roxo}
+- [is-string]{.azul} :: [Any → Boolean]{.roxo}
+- [is-image]{.azul} :: [Any → Boolean]{.roxo}
+
+Para cada dado estruturado definido, também é criada automaticamente uma função:
+
+- [is-ponto2d]{.azul} :: [Any → Boolean]{.roxo}
+- [is-ponto3d]{.azul} :: [Any → Boolean]{.roxo}
+- [is-musico]{.azul} :: [Any → Boolean]{.roxo}
+
+"[Any]{.roxo}" significa qualquer tipo.
+
+## Listas
+
+- Listas em Pyret também são definidas como dados condicionais!
+
+<br>
+
+```pyret
+data NumList:
+    | nl-empty
+    | nl-link(
+       first :: Number,
+       rest :: NumList)
+end
+```
+
+## Enumerações
+
+- Podemos usar dados condicionais para definir enumerações:
+
+::: {.pyret-live .codigo-m data-height="480"}
+```pyret
+data EstadoSemaforo:
+    | VERMELHO
+    | AMARELO
+    | VERDE
+end
+```
+
+::: {.fragment}
+```{.pyret .code-overflow-wrap}
+fun aviso-semaforo(e :: EstadoSemaforo) -> String:
+    doc: "Dado um estado de semáforo, retorna o aviso correspondente."
+    cases (EstadoSemaforo) e:
+        | VERMELHO => "Pare!"
+        | AMARELO => "Atenção!"
+        | VERDE => "Vá!"
+    end
+end
+```
+:::
+:::
+
+## Exemplo
+
+Um supermercado tem produtos [perecíveis]{.azul} e [não-perecíveis]{.azul}. Todos os produtos têm um [nome]{.azul}, [código]{.azul} e [preço]{.azul}. Para os produtos não perecíveis, registra-se a [quantidade em estoque]{.azul}, enquanto que para os perecíveis, registram-se as [quantidades que vencem no mês corrente, no próximo mês, e nos meses seguintes]{.azul}.
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dois exemplos de Produto. O primeiro: nome &quot;caderno&quot;, cod 2999, preço 3.00 e quant 103. O segundo: nome &quot;azeite&quot;, cod 3547, preço 7.45 e quant com um VencPerecível de mes 50, prox 330 e seg 500.">
+<defs><marker id="sm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="tipo" x="215" y="16">Produto</text>
+<polyline class="seta" points="191,30 60,142" marker-end="url(#sm)"/>
+<text class="nota" x="93" y="77">nome</text>
+<text class="valor" x="60" y="156">&quot;caderno&quot;</text>
+<polyline class="seta" points="207,30 165,142" marker-end="url(#sm)"/>
+<text class="nota" x="149" y="108">cod</text>
+<text class="valor" x="165" y="156">2999</text>
+<polyline class="seta" points="223,30 275,142" marker-end="url(#sm)"/>
+<text class="nota" x="301" y="108">preço</text>
+<text class="valor" x="275" y="156">3.00</text>
+<polyline class="seta" points="239,30 410,142" marker-end="url(#sm)"/>
+<text class="nota" x="363" y="77">quant</text>
+<text class="valor" x="410" y="156">103</text>
+<text class="tipo" x="700" y="16">Produto</text>
+<polyline class="seta" points="676,30 545,142" marker-end="url(#sm)"/>
+<text class="nota" x="578" y="77">nome</text>
+<text class="valor" x="545" y="156">&quot;azeite&quot;</text>
+<polyline class="seta" points="692,30 650,142" marker-end="url(#sm)"/>
+<text class="nota" x="634" y="108">cod</text>
+<text class="valor" x="650" y="156">3547</text>
+<polyline class="seta" points="708,30 755,142" marker-end="url(#sm)"/>
+<text class="nota" x="782" y="108">preço</text>
+<text class="valor" x="755" y="156">7.45</text>
+<polyline class="seta" points="724,30 870,142" marker-end="url(#sm)"/>
+<text class="nota" x="835" y="77">quant</text>
+<text class="tipo" x="870" y="156">VencPerecível</text>
+<polyline class="seta" points="854,170 775,292" marker-end="url(#sm)"/>
+<text class="nota" x="789" y="221">mes</text>
+<text class="valor" x="775" y="306">50</text>
+<polyline class="seta" points="870,170 870,292" marker-end="url(#sm)"/>
+<text class="nota" x="901" y="255">prox</text>
+<text class="valor" x="870" y="306">330</text>
+<polyline class="seta" points="886,170 965,292" marker-end="url(#sm)"/>
+<text class="nota" x="951" y="221">seg</text>
+<text class="valor" x="965" y="306">500</text>
+</svg>
+```
+
+## Conjunto [QuantidadeVencimento]{.roxo}
+
+<br>
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap}
+data QuantidadeVencimento:
+  | quant(n :: Number)
+  # Onde n é a quantidade de itens não perecíveis
+  | venc-perecivel(mes :: Number, prox :: Number, seg :: Number)
+  # Onde mes, prox e seg são a quantidade de itens que vencem
+  # no mês, próximo mês e meses seguintes.
+end
+```
+:::
+
+## Conjunto [Produto]{.roxo}
+
+<br>
+
+::: {.codigo-m}
+```pyret
+data Produto:
+  produto(
+    nome :: String,                 # Nome do produto
+    cod :: Number,                  # Código do produto
+    preco :: Number,                # Preço do produto
+    quant :: QuantidadeVencimento   # Quantidade e vencimento do produto
+  )
+end
+```
+:::
+
+## Exercícios
+
+::: {style="font-size: 0.85em;"}
+1. Definir constantes com os elementos dos conjuntos [QuantidadeVencimento]{.roxo} e [Produto]{.roxo}.
+2. Construa as funções a seguir:
+    a) Dado um produto, devolve seu preço.
+    b) Dado um elemento de [QuantidadeVencimento]{.roxo}, devolve a quantidade total de produtos.
+    c) Dado um produto, devolve o valor do estoque deste produto.
+    d) Dado um produto, baixa o preço em 30% se o produto for perecível e o estoque de produtos com vencimento no mês for maior que 30. O registro fica inalterado caso contrário.
+    e) Dado um produto, se ele for perecível, zera o estoque de produtos que vencem no mês.
+    f) Dados dois produtos, se os dois forem perecíveis, devolve o número de itens que vencem neste mês de cada produto, caso contrário, devolve a mensagem "Erro: produto não perecível".
+:::
+
+## Funções
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Funções disponíveis. Seletores: .preco, .quant, .nome, .cod, .prox, .mes, .seg. Construtores: produto, quant, venc-perecivel. Testes de tipo: is-produto, is-venc-perecivel, is-quant. Condicionais: ask, cases. Operações: +, *, and, &gt;.">
+<defs><marker id="fn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="var" x="130" y="16">Seletores</text>
+<rect class="op" x="15" y="37" width="230" height="42" rx="6"/><text class="op-nome" x="130" y="58">.preco</text>
+<rect class="op" x="15" y="89" width="230" height="42" rx="6"/><text class="op-nome" x="130" y="110">.quant</text>
+<rect class="op" x="15" y="141" width="230" height="42" rx="6"/><text class="op-nome" x="130" y="162">.nome</text>
+<rect class="op" x="15" y="193" width="230" height="42" rx="6"/><text class="op-nome" x="130" y="214">.cod</text>
+<rect class="op" x="15" y="297" width="230" height="42" rx="6"/><text class="op-nome" x="130" y="318">.prox</text>
+<rect class="op" x="15" y="349" width="230" height="42" rx="6"/><text class="op-nome" x="130" y="370">.mes</text>
+<rect class="op" x="15" y="401" width="230" height="42" rx="6"/><text class="op-nome" x="130" y="422">.seg</text>
+<text class="var" x="450" y="16">Construtores</text>
+<rect class="op" x="335" y="37" width="230" height="42" rx="6"/><text class="op-nome" x="450" y="58">produto</text>
+<rect class="op" x="335" y="89" width="230" height="42" rx="6"/><text class="op-nome" x="450" y="110">quant</text>
+<rect class="op" x="335" y="141" width="230" height="42" rx="6"/><text class="op-nome" x="450" y="162">venc-perecivel</text>
+<text class="var" x="450" y="264">Testes de Tipo</text>
+<rect class="op" x="335" y="285" width="230" height="42" rx="6"/><text class="op-nome" x="450" y="306">is-produto</text>
+<rect class="op" x="335" y="337" width="230" height="42" rx="6"/><text class="op-nome" x="450" y="358">is-venc-perecivel</text>
+<rect class="op" x="335" y="389" width="230" height="42" rx="6"/><text class="op-nome" x="450" y="410">is-quant</text>
+<text class="var" x="770" y="16">Condicionais</text>
+<rect class="op" x="655" y="37" width="230" height="42" rx="6"/><text class="op-nome" x="770" y="58">ask</text>
+<rect class="op" x="655" y="89" width="230" height="42" rx="6"/><text class="op-nome" x="770" y="110">cases</text>
+<text class="var" x="770" y="212">Operações</text>
+<rect class="op" x="655" y="233" width="230" height="42" rx="6"/><text class="op-nome" x="770" y="254">+</text>
+<rect class="op" x="655" y="285" width="230" height="42" rx="6"/><text class="op-nome" x="770" y="306">*</text>
+<rect class="op" x="655" y="337" width="230" height="42" rx="6"/><text class="op-nome" x="770" y="358">and</text>
+<rect class="op" x="655" y="389" width="230" height="42" rx="6"/><text class="op-nome" x="770" y="410">&gt;</text>
+</svg>
+```
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::

@@ -1,0 +1,898 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 16 – Funções de Alta-Ordem"
+subtitle: "Aula 16 – Funções de Alta-Ordem"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+## Generalização
+
+- [Generalização]{.azul} é uma das técnicas fundamentais que nos permitem [reutilizar soluções]{.azul} em outros contextos.
+
+<br>
+
+- Construímos [soluções genéricas]{.azul} que se tornarão [específicas]{.vermelho} na hora do uso.
+
+## Tem Copas?
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="64%"}
+::: {.problema data-nome="Tem Copas?"}
+[Dada uma pilha de cartas, verificar se há uma carta de copas.]{.objetivo}
+
+[Uma pilha de cartas.]{.entrada}
+
+[Verdadeiro caso haja carta de copas, falso caso contrário.]{.saida}
+:::
+:::
+::: {.column width="36%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div><span class="verde">p</span> <span class="roxo">:: PilhaDeCartas</span></div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">tem-copas</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Boolean</div>
+</div>
+```
+:::
+::::
+
+::: {.center}
+![](images/aula16/copas-na-pilha.png){.nostretch fig-alt="Uma pilha de cartas e, ao lado, uma carta de copas: ela está na pilha?" width=55%}
+:::
+
+## Conjunto [Carta]{.roxo}
+
+```pyret
+data Carta:
+    carta(
+        naipe  :: String, # Naipe da carta
+        numero :: Number  # Número da carta
+    )
+end
+```
+
+<br>
+
+```pyret
+# Exemplos de elementos de Carta:
+AS-COPAS = carta("copas", 1)
+DEZ-OUROS = carta("ouro", 10)
+RAINHA-PAUS = carta("paus", 12)
+```
+
+:::: {.columns style="width: 60%; margin: 0.5em auto 0;"}
+::: {.column width="33%"}
+![](images/aula16/as-copas.png){.nostretch fig-alt="Ás de copas" width=120px}
+:::
+::: {.column width="33%"}
+![](images/aula16/dez-ouros.png){.nostretch fig-alt="Dez de ouros" width=120px}
+:::
+::: {.column width="33%"}
+![](images/aula16/rainha-paus.png){.nostretch fig-alt="Rainha de paus" width=120px}
+:::
+::::
+
+## Definição de Pilha de Cartas
+
+```pyret
+data PilhaDeCartas:
+    | vazia
+    | elo(first :: Carta, rest :: PilhaDeCartas)
+end
+```
+
+<br>
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="55%"}
+```pyret
+elo(RAINHA-PAUS,
+    elo(DEZ-OUROS,
+        elo(AS-COPAS,
+            vazia)))
+```
+:::
+::: {.column width="45%"}
+::: {style="position: relative; height: 215px;"}
+![](images/aula16/as-copas.png){.nostretch .absolute left=170 top=30 width=140 fig-alt="Ás de copas, embaixo da pilha"}
+![](images/aula16/dez-ouros.png){.nostretch .absolute left=140 top=15 width=140 fig-alt="Dez de ouros, no meio da pilha"}
+![](images/aula16/rainha-paus.png){.nostretch .absolute left=110 top=0 width=140 fig-alt="Rainha de paus, no topo da pilha"}
+:::
+:::
+::::
+
+## tem-copas
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função tem-copas: se p é vazia, false; se a primeira carta de p é de copas, true; caso contrário, tem-copas aplicada ao resto. À direita, a condição aberta: string-equal entre o naipe da primeira carta e o naipe procurado">
+<defs><marker id="tem-copas-aberta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="520" height="400" rx="18"/><rect class="aba" x="10" y="70" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="90">tem-copas</text>
+<text x="280" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="280,45 280,128" marker-end="url(#tem-copas-aberta)"/>
+<rect class="ramo" x="40" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="200" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="360" y="130" width="160" height="340" rx="6"/>
+<rect class="cond" x="40" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="120" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="200" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="280" y="148">a primeira</text><text class="cond-nome" x="280" y="172">carta de <tspan class="var">p</tspan> é</text><text class="cond-nome" x="280" y="196"><tspan class="valor">de copas</tspan>?</text>
+<rect class="cond" x="360" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="440" y="160">caso</text><text class="cond-nome" x="440" y="184">contrário</text>
+<text class="valor" x="120" y="245">false</text>
+<polyline class="seta" points="120,262 120,468" marker-end="url(#tem-copas-aberta)"/>
+<text class="valor" x="280" y="245">true</text>
+<polyline class="seta" points="280,262 280,468" marker-end="url(#tem-copas-aberta)"/>
+<text class="var" x="440" y="240">p</text>
+<polyline class="seta" points="440,253 440,272" marker-end="url(#tem-copas-aberta)"/>
+<rect class="op" x="404" y="273" width="72" height="42" rx="6"/><text class="op-nome" x="440" y="294">rest</text>
+<polyline class="seta" points="440,316 440,368" marker-end="url(#tem-copas-aberta)"/>
+<rect class="op" x="367" y="369" width="146" height="42" rx="6"/><text class="op-nome" x="440" y="390">tem-copas</text>
+<polyline class="seta" points="440,412 440,468" marker-end="url(#tem-copas-aberta)"/>
+<polyline class="seta" points="280,470 280,524" marker-end="url(#tem-copas-aberta)"/>
+<text class="tipo" x="280" y="543">Boolean</text>
+<g class="fragment" data-fragment-index="1"><path class="nota" fill-rule="evenodd" d="M196,126h168v92h-168z M200,130h160v84h-160z"/></g>
+<g class="fragment" data-fragment-index="1"><polyline class="seta" stroke-dasharray="7 5" points="330,126 330,110 648,110" marker-end="url(#tem-copas-aberta)"/></g>
+<g class="fragment" data-fragment-index="2"><text x="805" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="805,45 805,88" marker-end="url(#tem-copas-aberta)"/>
+<rect class="funcao" x="650" y="90" width="310" height="400" rx="18"/>
+<text class="var" x="735" y="120">p</text>
+<polyline class="seta" points="735,134 735,158" marker-end="url(#tem-copas-aberta)"/>
+<rect class="op" x="693.25" y="159" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="180">first</text>
+<polyline class="seta" points="735,202 735,238" marker-end="url(#tem-copas-aberta)"/>
+<rect class="op" x="693.25" y="239" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="260">naipe</text>
+<text class="valor" x="880" y="260">&quot;copas&quot;</text>
+<polyline class="seta" points="745,282 775,336" marker-end="url(#tem-copas-aberta)"/>
+<polyline class="seta" points="872,277 838,336" marker-end="url(#tem-copas-aberta)"/>
+<rect class="op" x="720" y="339" width="170" height="42" rx="6"/><text class="op-nome" x="805" y="360">string-equal</text>
+<polyline class="seta" points="805,382 805,524" marker-end="url(#tem-copas-aberta)"/>
+<text class="tipo" x="805" y="543">Boolean</text></g>
+</svg>
+```
+
+## tem-copas
+
+::::: {.pyret-live .codigo-m data-height="560"}
+::: {style="display: none;"}
+```pyret
+data Carta:
+    carta(
+        naipe  :: String, # Naipe da carta
+        numero :: Number  # Número da carta
+    )
+end
+
+AS-COPAS = carta("copas", 1)
+DEZ-OUROS = carta("ouro", 10)
+RAINHA-PAUS = carta("paus", 12)
+
+data PilhaDeCartas:
+    | vazia
+    | elo(first :: Carta, rest :: PilhaDeCartas)
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun tem-copas(p :: PilhaDeCartas) -> Boolean:
+    doc: "Dada uma pilha de cartas, verifica se há uma carta de copas."
+    cases (PilhaDeCartas) p:
+        # Se a pilha é vazia, devolver false
+        | vazia => false
+        | elo(f, r) =>
+            ask:
+                # Se o naipe da primeira carta é copas, devolver true
+                | string-equal(f.naipe, "copas") then: true
+                # Senão, verificar se tem copas no resto da pilha p
+                | otherwise: tem-copas(r)
+            end
+    end
+where:
+    tem-copas(elo(RAINHA-PAUS, elo(DEZ-OUROS, elo(AS-COPAS, vazia)))) is true
+    tem-copas(vazia) is false
+end
+```
+:::::
+
+## Tem Espadas?
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="64%"}
+::: {.problema data-nome="Tem Espadas?"}
+[Dada uma pilha de cartas, verificar se há uma carta de [espadas]{.vermelho}.]{.objetivo}
+
+[Uma pilha de cartas.]{.entrada}
+
+[Verdadeiro caso haja carta de [espadas]{.vermelho}, falso caso contrário.]{.saida}
+:::
+:::
+::: {.column width="36%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div><span class="verde">p</span> <span class="roxo">:: PilhaDeCartas</span></div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">tem-espadas</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Boolean</div>
+</div>
+```
+:::
+::::
+
+::: {.center}
+![](images/aula16/espadas-na-pilha.png){.nostretch fig-alt="Uma pilha de cartas e, ao lado, uma carta de espadas: ela está na pilha?" width=55%}
+:::
+
+## tem-copas
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função tem-copas: se p é vazia, false; se a primeira carta de p é de copas, true; caso contrário, tem-copas aplicada ao resto. À direita, a condição aberta: string-equal entre o naipe da primeira carta e o naipe procurado">
+<defs><marker id="tem-copas-marca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="520" height="400" rx="18"/><rect class="aba" x="10" y="70" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="90">tem-copas</text>
+<text x="280" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="280,45 280,128" marker-end="url(#tem-copas-marca)"/>
+<rect class="ramo" x="40" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="200" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="360" y="130" width="160" height="340" rx="6"/>
+<rect class="cond" x="40" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="120" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="200" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="280" y="148">a primeira</text><text class="cond-nome" x="280" y="172">carta de <tspan class="var">p</tspan> é</text><text class="cond-nome" x="280" y="196"><tspan class="valor">de copas</tspan>?</text>
+<rect class="cond" x="360" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="440" y="160">caso</text><text class="cond-nome" x="440" y="184">contrário</text>
+<text class="valor" x="120" y="245">false</text>
+<polyline class="seta" points="120,262 120,468" marker-end="url(#tem-copas-marca)"/>
+<text class="valor" x="280" y="245">true</text>
+<polyline class="seta" points="280,262 280,468" marker-end="url(#tem-copas-marca)"/>
+<text class="var" x="440" y="240">p</text>
+<polyline class="seta" points="440,253 440,272" marker-end="url(#tem-copas-marca)"/>
+<rect class="op" x="404" y="273" width="72" height="42" rx="6"/><text class="op-nome" x="440" y="294">rest</text>
+<polyline class="seta" points="440,316 440,368" marker-end="url(#tem-copas-marca)"/>
+<rect class="op" x="367" y="369" width="146" height="42" rx="6"/><text class="op-nome" x="440" y="390">tem-copas</text>
+<polyline class="seta" points="440,412 440,468" marker-end="url(#tem-copas-marca)"/>
+<polyline class="seta" points="280,470 280,524" marker-end="url(#tem-copas-marca)"/>
+<text class="tipo" x="280" y="543">Boolean</text>
+<text x="805" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="805,45 805,88" marker-end="url(#tem-copas-marca)"/>
+<rect class="funcao" x="650" y="90" width="310" height="400" rx="18"/>
+<text class="var" x="735" y="120">p</text>
+<polyline class="seta" points="735,134 735,158" marker-end="url(#tem-copas-marca)"/>
+<rect class="op" x="693.25" y="159" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="180">first</text>
+<polyline class="seta" points="735,202 735,238" marker-end="url(#tem-copas-marca)"/>
+<rect class="op" x="693.25" y="239" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="260">naipe</text>
+<text class="valor" x="880" y="260">&quot;copas&quot;</text>
+<polyline class="seta" points="745,282 775,336" marker-end="url(#tem-copas-marca)"/>
+<polyline class="seta" points="872,277 838,336" marker-end="url(#tem-copas-marca)"/>
+<rect class="op" x="720" y="339" width="170" height="42" rx="6"/><text class="op-nome" x="805" y="360">string-equal</text>
+<polyline class="seta" points="805,382 805,524" marker-end="url(#tem-copas-marca)"/>
+<text class="tipo" x="805" y="543">Boolean</text>
+<path class="nota" d="M880,238l-20,-22h11v-28h18v28h11z"/>
+</svg>
+```
+
+## tem-espadas
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função tem-espadas: se p é vazia, false; se a primeira carta de p é de espadas, true; caso contrário, tem-espadas aplicada ao resto. À direita, a condição aberta: string-equal entre o naipe da primeira carta e o naipe procurado">
+<defs><marker id="tem-espadas-marca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="520" height="400" rx="18"/><rect class="aba" x="10" y="70" width="152.5" height="40" rx="6"/><text class="aba-nome" x="86.25" y="90">tem-espadas</text>
+<text x="280" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="280,45 280,128" marker-end="url(#tem-espadas-marca)"/>
+<rect class="ramo" x="40" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="200" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="360" y="130" width="160" height="340" rx="6"/>
+<rect class="cond" x="40" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="120" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="200" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="280" y="148">a primeira</text><text class="cond-nome" x="280" y="172">carta de <tspan class="var">p</tspan> é</text><text class="cond-nome" x="280" y="196"><tspan class="nota">de espadas</tspan>?</text>
+<rect class="cond" x="360" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="440" y="160">caso</text><text class="cond-nome" x="440" y="184">contrário</text>
+<text class="valor" x="120" y="245">false</text>
+<polyline class="seta" points="120,262 120,468" marker-end="url(#tem-espadas-marca)"/>
+<text class="valor" x="280" y="245">true</text>
+<polyline class="seta" points="280,262 280,468" marker-end="url(#tem-espadas-marca)"/>
+<text class="var" x="440" y="240">p</text>
+<polyline class="seta" points="440,253 440,272" marker-end="url(#tem-espadas-marca)"/>
+<rect class="op" x="404" y="273" width="72" height="42" rx="6"/><text class="op-nome" x="440" y="294">rest</text>
+<polyline class="seta" points="440,316 440,368" marker-end="url(#tem-espadas-marca)"/>
+<rect class="op" x="367" y="369" width="146" height="42" rx="6"/><text class="op-nome" x="440" y="390">tem-espadas</text>
+<polyline class="seta" points="440,412 440,468" marker-end="url(#tem-espadas-marca)"/>
+<polyline class="seta" points="280,470 280,524" marker-end="url(#tem-espadas-marca)"/>
+<text class="tipo" x="280" y="543">Boolean</text>
+<text x="805" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="805,45 805,88" marker-end="url(#tem-espadas-marca)"/>
+<rect class="funcao" x="650" y="90" width="310" height="400" rx="18"/>
+<text class="var" x="735" y="120">p</text>
+<polyline class="seta" points="735,134 735,158" marker-end="url(#tem-espadas-marca)"/>
+<rect class="op" x="693.25" y="159" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="180">first</text>
+<polyline class="seta" points="735,202 735,238" marker-end="url(#tem-espadas-marca)"/>
+<rect class="op" x="693.25" y="239" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="260">naipe</text>
+<text class="valor" x="880" y="260">&quot;espadas&quot;</text>
+<polyline class="seta" points="745,282 775,336" marker-end="url(#tem-espadas-marca)"/>
+<polyline class="seta" points="872,277 838,336" marker-end="url(#tem-espadas-marca)"/>
+<rect class="op" x="720" y="339" width="170" height="42" rx="6"/><text class="op-nome" x="805" y="360">string-equal</text>
+<polyline class="seta" points="805,382 805,524" marker-end="url(#tem-espadas-marca)"/>
+<text class="tipo" x="805" y="543">Boolean</text>
+<path class="nota" d="M880,238l-20,-22h11v-28h18v28h11z"/>
+</svg>
+```
+
+::: {.fragment .balao}
+[Como construir uma função mais [genérica]{.vermelho}?]{.azul}
+:::
+
+## Generalização via Parâmetros
+
+::: {.incremental}
+- Uma forma de tornar uma função mais [genérica]{.vermelho} é através de [parâmetros (argumentos)]{.azul} que controlam seu comportamento.
+
+- Dependendo do valor de um determinado parâmetro, a função irá resolver uma variação diferente do problema.
+
+- [P.]{.azul} Como generalizar `tem-copas`, `tem-espadas`, `tem-ouros`, `tem-reis`, `tem-7`, ... ?
+:::
+
+## tem-naipe
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função tem-naipe: se p é vazia, false; se a primeira carta de p é do naipe dado, true; caso contrário, tem-naipe aplicada ao resto. À direita, a condição aberta: string-equal entre o naipe da primeira carta e o naipe procurado">
+<defs><marker id="tem-naipe-aberta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="520" height="400" rx="18"/><rect class="aba" x="10" y="70" width="129.5" height="40" rx="6"/><text class="aba-nome" x="74.75" y="90">tem-naipe</text>
+<text x="230" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="230,45 230,88" marker-end="url(#tem-naipe-aberta)"/>
+<text x="430" y="28"><tspan class="var">naipe</tspan><tspan class="tipo"> :: String</tspan></text>
+<polyline class="seta" points="430,45 430,88" marker-end="url(#tem-naipe-aberta)"/>
+<rect class="ramo" x="40" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="200" y="130" width="160" height="340" rx="6"/>
+<rect class="ramo" x="360" y="130" width="160" height="340" rx="6"/>
+<rect class="cond" x="40" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="120" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="200" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="280" y="148">a primeira</text><text class="cond-nome" x="280" y="172">carta de <tspan class="var">p</tspan> é</text><text class="cond-nome" x="280" y="196">de <tspan class="var">naipe</tspan>?</text>
+<rect class="cond" x="360" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="440" y="160">caso</text><text class="cond-nome" x="440" y="184">contrário</text>
+<text class="valor" x="120" y="245">false</text>
+<polyline class="seta" points="120,262 120,468" marker-end="url(#tem-naipe-aberta)"/>
+<text class="valor" x="280" y="245">true</text>
+<polyline class="seta" points="280,262 280,468" marker-end="url(#tem-naipe-aberta)"/>
+<text class="var" x="415" y="240">p</text>
+<polyline class="seta" points="415,253 415,272" marker-end="url(#tem-naipe-aberta)"/>
+<rect class="op" x="379" y="273" width="72" height="42" rx="6"/><text class="op-nome" x="415" y="294">rest</text>
+<polyline class="seta" points="415,316 415,368" marker-end="url(#tem-naipe-aberta)"/>
+<rect class="op" x="367" y="369" width="146" height="42" rx="6"/><text class="op-nome" x="440" y="390">tem-naipe</text>
+<polyline class="seta" points="440,412 440,468" marker-end="url(#tem-naipe-aberta)"/>
+<text class="var" x="484" y="330">naipe</text>
+<polyline class="seta" points="484,345 484,368" marker-end="url(#tem-naipe-aberta)"/>
+<polyline class="seta" points="280,470 280,524" marker-end="url(#tem-naipe-aberta)"/>
+<text class="tipo" x="280" y="543">Boolean</text>
+<text x="735" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<text x="910" y="28"><tspan class="var">naipe</tspan><tspan class="tipo"> :: String</tspan></text>
+<polyline class="seta" points="735,45 735,88" marker-end="url(#tem-naipe-aberta)"/>
+<polyline class="seta" points="910,45 910,88" marker-end="url(#tem-naipe-aberta)"/>
+<rect class="funcao" x="650" y="90" width="310" height="400" rx="18"/>
+<text class="var" x="735" y="120">p</text>
+<polyline class="seta" points="735,134 735,158" marker-end="url(#tem-naipe-aberta)"/>
+<rect class="op" x="693.25" y="159" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="180">first</text>
+<polyline class="seta" points="735,202 735,238" marker-end="url(#tem-naipe-aberta)"/>
+<rect class="op" x="693.25" y="239" width="83.5" height="42" rx="6"/><text class="op-nome" x="735" y="260">naipe</text>
+<text class="var" x="880" y="260">naipe</text>
+<polyline class="seta" points="745,282 775,336" marker-end="url(#tem-naipe-aberta)"/>
+<polyline class="seta" points="872,277 838,336" marker-end="url(#tem-naipe-aberta)"/>
+<rect class="op" x="720" y="339" width="170" height="42" rx="6"/><text class="op-nome" x="805" y="360">string-equal</text>
+<polyline class="seta" points="805,382 805,524" marker-end="url(#tem-naipe-aberta)"/>
+<text class="tipo" x="805" y="543">Boolean</text>
+</svg>
+```
+
+## tem-copas
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap}
+fun tem-copas(p :: PilhaDeCartas) -> Boolean:
+    doc: "Dada uma pilha de cartas, verifica se há uma carta de copas."
+    cases (PilhaDeCartas) p:
+        # Se a pilha é vazia, devolver false
+        | vazia => false
+        | elo(f, r) =>
+            ask:
+                # Se o naipe da primeira carta é copas, devolver true
+                | string-equal(f.naipe, "copas") then: true
+                # Senão, verificar se tem copas no resto da pilha p
+                | otherwise: tem-copas(r)
+            end
+    end
+where:
+    tem-copas(elo(RAINHA-PAUS, elo(DEZ-OUROS, elo(AS-COPAS, vazia)))) is true
+    tem-copas(vazia) is false
+end
+```
+:::
+
+## tem-naipe
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap code-line-numbers="1-17|1,9,11"}
+fun tem-naipe(p :: PilhaDeCartas, naipe :: String) -> Boolean:
+    doc: "Dada uma pilha de cartas e um naipe, verifica se há uma carta deste naipe."
+    cases (PilhaDeCartas) p:
+        # Se a pilha é vazia, devolver false
+        | vazia => false
+        | elo(f, r) =>
+            ask:
+                # Se o naipe da primeira carta é naipe, devolver true
+                | string-equal(f.naipe, naipe) then: true
+                # Senão, verificar se tem naipe no resto da pilha p
+                | otherwise: tem-naipe(r, naipe)
+            end
+    end
+where:
+    tem-naipe(elo(RAINHA-PAUS, elo(DEZ-OUROS, elo(AS-COPAS, vazia))), "copas") is true
+    tem-naipe(vazia, "copas") is false
+end
+```
+:::
+
+## Considerações
+
+::: {.incremental}
+- A função `tem-naipe` é mais [genérica]{.vermelho} que `tem-copas`?
+
+- Para obter esta generalização, tivemos que adicionar um argumento à função.
+
+- Podemos usar `tem-naipe` para saber se há ás de copas na pilha? Por quê?
+:::
+
+## Filtra Ouros
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="64%"}
+::: {.problema data-nome="Filtra Ouros"}
+[Dada uma pilha de cartas, remover todas as cartas que não são de ouros.]{.objetivo}
+
+[Uma pilha de cartas.]{.entrada}
+
+[Uma pilha de cartas apenas com as cartas de ouros.]{.saida}
+:::
+:::
+::: {.column width="36%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div><span class="verde">p</span> <span class="roxo">:: PilhaDeCartas</span></div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">filtra-ouros</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">PilhaDeCartas</div>
+</div>
+```
+:::
+::::
+
+## filtra-ouros
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="56%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função filtra-ouros: se p é vazia, vazia; se a primeira carta é de ouros, elo da primeira carta com filtra-ouros aplicada ao resto; caso contrário, filtra-ouros aplicada ao resto">
+<defs><marker id="filtra-ouros-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="580" height="440" rx="18"/><rect class="aba" x="10" y="70" width="164" height="40" rx="6"/><text class="aba-nome" x="92" y="90">filtra-ouros</text>
+<text x="310" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<rect class="ramo" x="40" y="130" width="130" height="380" rx="6"/>
+<rect class="ramo" x="170" y="130" width="250" height="380" rx="6"/>
+<rect class="ramo" x="420" y="130" width="160" height="380" rx="6"/>
+<rect class="cond" x="40" y="130" width="130" height="84" rx="6"/><text class="cond-nome" x="105" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="420" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="500" y="160">caso</text><text class="cond-nome" x="500" y="184">contrário</text>
+<text class="valor" x="105" y="248">vazia</text>
+<polyline class="seta" points="105,265 105,508" marker-end="url(#filtra-ouros-a)"/>
+<text class="var" x="225" y="240">p</text>
+<polyline class="seta" points="225,253 225,276" marker-end="url(#filtra-ouros-a)"/>
+<rect class="op" x="190" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="225" y="297">first</text>
+<polyline class="seta" points="225,318 225,417" marker-end="url(#filtra-ouros-a)"/>
+<text class="var" x="345" y="240">p</text>
+<polyline class="seta" points="345,253 345,276" marker-end="url(#filtra-ouros-a)"/>
+<rect class="op" x="310" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="345" y="297">rest</text>
+<polyline class="seta" points="345,318 345,342" marker-end="url(#filtra-ouros-a)"/>
+<rect class="op" x="277" y="342" width="136" height="42" rx="6"/><text class="op-nome" x="345" y="363">filtra-ouros</text>
+<polyline class="seta" points="320,384 320,417" marker-end="url(#filtra-ouros-a)"/>
+<rect class="op" x="195" y="417" width="150" height="42" rx="6"/><text class="op-nome" x="270" y="438">elo</text>
+<polyline class="seta" points="270,459 270,508" marker-end="url(#filtra-ouros-a)"/>
+<text class="var" x="500" y="240">p</text>
+<polyline class="seta" points="500,253 500,276" marker-end="url(#filtra-ouros-a)"/>
+<rect class="op" x="465" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="500" y="297">rest</text>
+<polyline class="seta" points="500,318 500,366" marker-end="url(#filtra-ouros-a)"/>
+<rect class="op" x="430" y="367" width="140" height="42" rx="6"/><text class="op-nome" x="500" y="388">filtra-ouros</text>
+<polyline class="seta" points="500,410 500,508" marker-end="url(#filtra-ouros-a)"/>
+<polyline class="seta" points="310,510 310,564" marker-end="url(#filtra-ouros-a)"/>
+<text class="tipo" x="310" y="583">PilhaDeCartas</text>
+<rect class="cond" x="170" y="130" width="250" height="84" rx="6"/><text class="cond-nome" x="295" y="160">a primeira carta</text><text class="cond-nome" x="295" y="184">de <tspan class="var">p</tspan> é <tspan class="valor">de ouros</tspan>?</text>
+<polyline class="seta" points="310,45 310,128" marker-end="url(#filtra-ouros-a)"/>
+</svg>
+```
+:::
+::: {.column width="44%" .codigo-p}
+```{.pyret .code-overflow-wrap}
+fun eh-ouros(c :: Carta) -> Boolean:
+    doc: "Dada uma carta, verifica se o seu naipe é ouro."
+    string-equal(c.naipe, "ouro")
+end
+```
+:::
+::::
+
+## filtra-ouros
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap}
+fun filtra-ouros(p :: PilhaDeCartas) -> PilhaDeCartas:
+    doc: "Dada uma pilha de cartas, devolve uma nova pilha contendo apenas as cartas de ouros."
+    cases (PilhaDeCartas) p:
+        # Se a pilha é vazia, devolver vazia
+        | vazia => vazia
+        | elo(f, r) =>
+            ask:
+                # Se o naipe da primeira carta é ouro,
+                # construir uma nova pilha com esta carta
+                # e com as cartas de ouros do resto da pilha p
+                | eh-ouros(f) then: elo(f, filtra-ouros(r))
+                # Senão, devolver as cartas de ouros do resto da pilha
+                | otherwise: filtra-ouros(r)
+            end
+    end
+end
+```
+:::
+
+::: {.quadro .center}
+[Como fazer para filtrar copas?]{.azul}
+:::
+
+## filtra-copas
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap}
+fun filtra-copas(p :: PilhaDeCartas) -> PilhaDeCartas:
+    doc: "Dada uma pilha de cartas, devolve uma nova pilha contendo apenas as cartas de copas."
+    cases (PilhaDeCartas) p:
+        # Se a pilha é vazia, devolver vazia
+        | vazia => vazia
+        | elo(f, r) =>
+            ask:
+                # Se o naipe da primeira carta é copas,
+                # construir uma nova pilha com esta carta
+                # e com as cartas de copas do resto da pilha p
+                | eh-copas(f) then: elo(f, filtra-copas(r))
+                # Senão, devolver as cartas de copas do resto da pilha
+                | otherwise: filtra-copas(r)
+            end
+    end
+end
+```
+:::
+
+::: {.quadro .center}
+[Como generalizar?]{.azul}
+:::
+
+## filtra-ouros
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 620 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função filtra-ouros: se p é vazia, vazia; se eh-ouros(p.first), elo da primeira carta com filtra-ouros aplicada ao resto; caso contrário, filtra-ouros aplicada ao resto">
+<defs><marker id="filtra-ouros-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="580" height="440" rx="18"/><rect class="aba" x="10" y="70" width="164" height="40" rx="6"/><text class="aba-nome" x="92" y="90">filtra-ouros</text>
+<text x="310" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<rect class="ramo" x="40" y="130" width="130" height="380" rx="6"/>
+<rect class="ramo" x="170" y="130" width="250" height="380" rx="6"/>
+<rect class="ramo" x="420" y="130" width="160" height="380" rx="6"/>
+<rect class="cond" x="40" y="130" width="130" height="84" rx="6"/><text class="cond-nome" x="105" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="420" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="500" y="160">caso</text><text class="cond-nome" x="500" y="184">contrário</text>
+<text class="valor" x="105" y="248">vazia</text>
+<polyline class="seta" points="105,265 105,508" marker-end="url(#filtra-ouros-b)"/>
+<text class="var" x="225" y="240">p</text>
+<polyline class="seta" points="225,253 225,276" marker-end="url(#filtra-ouros-b)"/>
+<rect class="op" x="190" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="225" y="297">first</text>
+<polyline class="seta" points="225,318 225,417" marker-end="url(#filtra-ouros-b)"/>
+<text class="var" x="345" y="240">p</text>
+<polyline class="seta" points="345,253 345,276" marker-end="url(#filtra-ouros-b)"/>
+<rect class="op" x="310" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="345" y="297">rest</text>
+<polyline class="seta" points="345,318 345,342" marker-end="url(#filtra-ouros-b)"/>
+<rect class="op" x="277" y="342" width="136" height="42" rx="6"/><text class="op-nome" x="345" y="363">filtra-ouros</text>
+<polyline class="seta" points="320,384 320,417" marker-end="url(#filtra-ouros-b)"/>
+<rect class="op" x="195" y="417" width="150" height="42" rx="6"/><text class="op-nome" x="270" y="438">elo</text>
+<polyline class="seta" points="270,459 270,508" marker-end="url(#filtra-ouros-b)"/>
+<text class="var" x="500" y="240">p</text>
+<polyline class="seta" points="500,253 500,276" marker-end="url(#filtra-ouros-b)"/>
+<rect class="op" x="465" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="500" y="297">rest</text>
+<polyline class="seta" points="500,318 500,366" marker-end="url(#filtra-ouros-b)"/>
+<rect class="op" x="430" y="367" width="140" height="42" rx="6"/><text class="op-nome" x="500" y="388">filtra-ouros</text>
+<polyline class="seta" points="500,410 500,508" marker-end="url(#filtra-ouros-b)"/>
+<polyline class="seta" points="310,510 310,564" marker-end="url(#filtra-ouros-b)"/>
+<text class="tipo" x="310" y="583">PilhaDeCartas</text>
+<rect class="cond" x="170" y="130" width="250" height="84" rx="6"/><text class="cond-nome" x="295" y="172"><tspan class="nota">eh-ouros</tspan>(<tspan class="var">p</tspan>.first)</text>
+<polyline class="seta" points="310,45 310,128" marker-end="url(#filtra-ouros-b)"/>
+</svg>
+```
+
+## filtra
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função filtra: se p é vazia, vazia; se ???(p.first), elo da primeira carta com filtra aplicada ao resto; caso contrário, filtra aplicada ao resto">
+<defs><marker id="filtra-pergunta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="580" height="440" rx="18"/><rect class="aba" x="10" y="70" width="95" height="40" rx="6"/><text class="aba-nome" x="57.5" y="90">filtra</text>
+<text x="310" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<rect class="ramo" x="40" y="130" width="130" height="380" rx="6"/>
+<rect class="ramo" x="170" y="130" width="250" height="380" rx="6"/>
+<rect class="ramo" x="420" y="130" width="160" height="380" rx="6"/>
+<rect class="cond" x="40" y="130" width="130" height="84" rx="6"/><text class="cond-nome" x="105" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="420" y="130" width="160" height="84" rx="6"/><text class="cond-nome" x="500" y="160">caso</text><text class="cond-nome" x="500" y="184">contrário</text>
+<text class="valor" x="105" y="248">vazia</text>
+<polyline class="seta" points="105,265 105,508" marker-end="url(#filtra-pergunta)"/>
+<text class="var" x="225" y="240">p</text>
+<polyline class="seta" points="225,253 225,276" marker-end="url(#filtra-pergunta)"/>
+<rect class="op" x="190" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="225" y="297">first</text>
+<polyline class="seta" points="225,318 225,417" marker-end="url(#filtra-pergunta)"/>
+<text class="var" x="345" y="240">p</text>
+<polyline class="seta" points="345,253 345,276" marker-end="url(#filtra-pergunta)"/>
+<rect class="op" x="310" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="345" y="297">rest</text>
+<polyline class="seta" points="345,318 345,342" marker-end="url(#filtra-pergunta)"/>
+<rect class="op" x="277" y="342" width="136" height="42" rx="6"/><text class="op-nome" x="345" y="363">filtra</text>
+<polyline class="seta" points="320,384 320,417" marker-end="url(#filtra-pergunta)"/>
+<rect class="op" x="195" y="417" width="150" height="42" rx="6"/><text class="op-nome" x="270" y="438">elo</text>
+<polyline class="seta" points="270,459 270,508" marker-end="url(#filtra-pergunta)"/>
+<text class="var" x="500" y="240">p</text>
+<polyline class="seta" points="500,253 500,276" marker-end="url(#filtra-pergunta)"/>
+<rect class="op" x="465" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="500" y="297">rest</text>
+<polyline class="seta" points="500,318 500,366" marker-end="url(#filtra-pergunta)"/>
+<rect class="op" x="430" y="367" width="140" height="42" rx="6"/><text class="op-nome" x="500" y="388">filtra</text>
+<polyline class="seta" points="500,410 500,508" marker-end="url(#filtra-pergunta)"/>
+<polyline class="seta" points="310,510 310,564" marker-end="url(#filtra-pergunta)"/>
+<text class="tipo" x="310" y="583">PilhaDeCartas</text>
+<rect class="cond" x="170" y="130" width="250" height="84" rx="6"/><text class="cond-nome" x="295" y="172"><tspan class="nota">???</tspan>(<tspan class="var">p</tspan>.first)</text>
+<polyline class="seta" points="310,45 310,128" marker-end="url(#filtra-pergunta)"/>
+<polyline class="seta" stroke-dasharray="7 5" points="380,130 380,110 648,110" marker-end="url(#filtra-pergunta)"/>
+<text class="nota" x="815" y="60">O que vai aqui?</text>
+<rect class="op" x="676" y="91" width="118" height="42" rx="6"/><text class="op-nome" x="735" y="112">eh-ouros</text>
+<rect class="op" x="836" y="91" width="118" height="42" rx="6"/><text class="op-nome" x="895" y="112">eh-copas</text>
+<rect class="op" x="681.75" y="147" width="106.5" height="42" rx="6"/><text class="op-nome" x="735" y="168">eh-ases</text>
+<rect class="op" x="847.5" y="147" width="95" height="42" rx="6"/><text class="op-nome" x="895" y="168">eh-rei</text>
+<rect class="op" x="721.5" y="203" width="187" height="42" rx="6"/><text class="op-nome" x="815" y="224">eh-maior-que10</text>
+<text class="nota" x="815" y="290">O que essas funções</text>
+<text class="nota" x="815" y="316">têm em comum?</text>
+<g class="fragment" data-fragment-index="1"><rect class="funcao" x="690" y="370" width="250" height="90" rx="18"/><text x="815" y="401">Funções</text><text class="tipo" x="815" y="430">Carta → Boolean</text></g>
+</svg>
+```
+
+## filtra
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função filtra com dois argumentos: a pilha p e a função criterio, de Carta para Boolean. A condição do segundo ramo é criterio(p.first), e criterio é repassado às chamadas recursivas">
+<defs><marker id="filtra-criterio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="90" width="760" height="440" rx="18"/><rect class="aba" x="10" y="70" width="95" height="40" rx="6"/><text class="aba-nome" x="57.5" y="90">filtra</text>
+<text x="260" y="28"><tspan class="var">p</tspan><tspan class="tipo"> :: PilhaDeCartas</tspan></text>
+<polyline class="seta" points="260,45 260,88" marker-end="url(#filtra-criterio)"/>
+<g class="fragment fade-out" data-fragment-index="1"><text x="560" y="28"><tspan class="var">criterio</tspan> :: <tspan class="nota">???</tspan></text></g>
+<g class="fragment" data-fragment-index="1"><text x="560" y="28"><tspan class="var">criterio</tspan> :: <tspan class="tipo">(Carta → Boolean)</tspan></text></g>
+<polyline class="seta" points="560,45 560,88" marker-end="url(#filtra-criterio)"/>
+<rect class="ramo" x="40" y="130" width="140" height="380" rx="6"/>
+<rect class="ramo" x="180" y="130" width="320" height="380" rx="6"/>
+<rect class="ramo" x="500" y="130" width="260" height="380" rx="6"/>
+<rect class="cond" x="40" y="130" width="140" height="84" rx="6"/><text class="cond-nome" x="110" y="172"><tspan class="var">p</tspan> é vazia?</text>
+<rect class="cond" x="180" y="130" width="320" height="84" rx="6"/><text class="cond-nome" x="340" y="172"><tspan class="var">criterio</tspan>(<tspan class="var">p</tspan>.first)</text>
+<rect class="cond" x="500" y="130" width="260" height="84" rx="6"/><text class="cond-nome" x="630" y="172">caso contrário</text>
+<text class="valor" x="110" y="248">vazia</text>
+<polyline class="seta" points="110,265 110,508" marker-end="url(#filtra-criterio)"/>
+<text class="var" x="235" y="240">p</text>
+<polyline class="seta" points="235,253 235,276" marker-end="url(#filtra-criterio)"/>
+<rect class="op" x="200" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="235" y="297">first</text>
+<text class="var" x="325" y="240">p</text>
+<polyline class="seta" points="325,253 325,276" marker-end="url(#filtra-criterio)"/>
+<rect class="op" x="290" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="325" y="297">rest</text>
+<polyline class="seta" points="235,318 235,417" marker-end="url(#filtra-criterio)"/>
+<polyline class="seta" points="325,318 325,342" marker-end="url(#filtra-criterio)"/>
+<text class="var" x="430" y="297">criterio</text>
+<polyline class="seta" points="430,312 430,342" marker-end="url(#filtra-criterio)"/>
+<rect class="op" x="290" y="342" width="180" height="42" rx="6"/><text class="op-nome" x="380" y="363">filtra</text>
+<polyline class="seta" points="335,384 335,417" marker-end="url(#filtra-criterio)"/>
+<rect class="op" x="215" y="417" width="150" height="42" rx="6"/><text class="op-nome" x="290" y="438">elo</text>
+<polyline class="seta" points="290,459 290,508" marker-end="url(#filtra-criterio)"/>
+<text class="var" x="580" y="240">p</text>
+<polyline class="seta" points="580,253 580,276" marker-end="url(#filtra-criterio)"/>
+<rect class="op" x="545" y="276" width="70" height="42" rx="6"/><text class="op-nome" x="580" y="297">rest</text>
+<polyline class="seta" points="580,318 580,376" marker-end="url(#filtra-criterio)"/>
+<text class="var" x="675" y="335">criterio</text>
+<polyline class="seta" points="675,350 675,376" marker-end="url(#filtra-criterio)"/>
+<rect class="op" x="543" y="377" width="170" height="42" rx="6"/><text class="op-nome" x="628" y="398">filtra</text>
+<polyline class="seta" points="628,420 628,508" marker-end="url(#filtra-criterio)"/>
+<polyline class="seta" points="400,510 400,564" marker-end="url(#filtra-criterio)"/>
+<text class="tipo" x="400" y="583">PilhaDeCartas</text>
+</svg>
+```
+
+## filtra-copas
+
+::: {.codigo-m}
+```{.pyret .code-overflow-wrap}
+fun filtra-copas(p :: PilhaDeCartas) -> PilhaDeCartas:
+    doc: "Dada uma pilha de cartas, devolve uma nova pilha contendo apenas as cartas de copas."
+    cases (PilhaDeCartas) p:
+        # Se a pilha é vazia, devolver vazia
+        | vazia => vazia
+        | elo(f, r) =>
+            ask:
+                # Se o naipe da primeira carta é copas,
+                # construir uma nova pilha com esta carta
+                # e com as cartas de copas do resto da pilha p
+                | eh-copas(f) then: elo(f, filtra-copas(r))
+                # Senão, devolver as cartas de copas do resto da pilha
+                | otherwise: filtra-copas(r)
+            end
+    end
+end
+```
+:::
+
+::: {.quadro .center}
+[Como generalizar?]{.azul}
+:::
+
+## filtra
+
+::::: {.pyret-live .codigo-p data-height="560"}
+::: {style="display: none;"}
+```pyret
+data Carta:
+    carta(
+        naipe  :: String, # Naipe da carta
+        numero :: Number  # Número da carta
+    )
+end
+
+AS-COPAS = carta("copas", 1)
+DEZ-OUROS = carta("ouro", 10)
+RAINHA-PAUS = carta("paus", 12)
+
+data PilhaDeCartas:
+    | vazia
+    | elo(first :: Carta, rest :: PilhaDeCartas)
+end
+
+fun eh-ouros(c :: Carta) -> Boolean:
+    doc: "Dada uma carta, verifica se o seu naipe é ouro."
+    string-equal(c.naipe, "ouro")
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun filtra(p :: PilhaDeCartas, criterio :: (Carta -> Boolean)) -> PilhaDeCartas:
+    doc: "Dada uma pilha de cartas e um critério, devolve uma nova pilha contendo apenas as cartas que satisfazem o critério."
+    cases (PilhaDeCartas) p:
+        # Se a pilha é vazia, devolver vazia
+        | vazia => vazia
+        | elo(f, r) =>
+            ask:
+                # Se a primeira carta satisfaz o critério,
+                # construir uma nova pilha com esta carta
+                # e com as cartas que satisfazem o critério do resto da pilha
+                | criterio(f) then: elo(f, filtra(r, criterio))
+                # Senão, devolver as cartas que satisfazem o critério do resto da pilha p
+                | otherwise: filtra(r, criterio)
+            end
+    end
+end
+```
+:::::
+
+## Funções de Alta Ordem
+
+- `filtra` é uma [função de alta ordem]{.vermelho}.
+
+<br>
+
+- Uma [função de alta-ordem]{.azul} é uma função que [recebe outra função como argumento]{.azul} ou [devolve uma função]{.azul}.
+
+## Comparação Filtra: Qual a mais Genérica?
+
+::: {.codigo-pp}
+```pyret
+fun filtra(p :: PilhaDeCartas, criterio :: (Carta -> Boolean)) -> PilhaDeCartas:
+    cases (PilhaDeCartas) p:
+        | vazia => vazia
+        | elo(f, r) =>
+            ask:
+                | criterio(f) then: elo(f, filtra(r, criterio))
+                | otherwise: filtra(r, criterio)
+            end
+    end
+end
+```
+
+```pyret
+fun filtraX(p :: PilhaDeCartas, s :: String) -> PilhaDeCartas:
+    cases (PilhaDeCartas) p:
+        | vazia => vazia
+        | elo(f, r) =>
+            ask:
+                | (s == "eh-ouros") and (f.naipe == "ouro") then: elo(f, filtraX(r, s))
+                | (s == "eh-copas") and (f.naipe == "copas") then: elo(f, filtraX(r, s))
+                | (s == "eh-paus") and (f.naipe == "paus") then: elo(f, filtraX(r, s))
+                | (s == "eh-espadas") and (f.naipe == "espadas") then: elo(f, filtraX(r, s))
+                | otherwise: filtraX(r, s)
+            end
+    end
+end
+```
+:::
+
+## Considerações
+
+::: {.incremental}
+- A função `filtra` é mais genérica que `filtraX`: `filtraX` só consegue filtrar segundo 4 critérios pré-estabelecidos, enquanto `filtra` é (quase) totalmente aberta quanto ao critério.
+
+- A restrição é que o critério de `filtra` deve ser uma função com contrato [(Carta → Boolean)]{.roxo}.
+  - Por quê?
+
+- O uso de [alta-ordem]{.vermelho} dá um [grande poder de expressão]{.azul} para a linguagem: com poucas e pequenas funções, pode-se realizar um número enorme de tarefas.
+:::
+
+## Meta-Programação
+
+::: {.incremental}
+- [Meta-programação]{.azul} é o uso de [funções de alta-ordem]{.azul}.
+  - A ideia é brilhante e simples, mas muito poderosa.
+
+- Esse conceito provê o fundamento para [computadores de propósito geral]{.azul}.
+  - Um sistema operacional é um programa que manipula outros programas.
+
+- Meta-programação também fundamenta o estudo dos [limites da Computação]{.azul}.
+  - Surgem a partir de paradoxos gerados por um programa analisar ele próprio...
+:::
+
+## Exercícios
+
+1. Crie uma função de alta ordem [calculadora]{.azul} que realize operações aritméticas sobre um par de números.
+
+2. Crie uma função [mapeia]{.azul} que, dadas uma função unária sobre números e uma lista de números, gera uma lista com os resultados da função aplicada a cada elemento da lista original.
+
+    Ex.: `mapeia(num-sqr, [list: 2, 5, 10, 3])`{.pyret} produz `[list: 4, 25, 100, 9]`{.pyret}
+
+3. Apresente uma função [filtra-num]{.azul} que é usada para selecionar elementos de uma lista de números. A função deve receber uma função que recebe um número e retorna um booleano e uma lista e produzir uma lista contendo somente os elementos da lista original para os quais a função fornecida retorna `true`{.pyret}. Teste a função usando uma função que verifica se um número é par.
+
+## Próxima Aula
+
+- Funções Anônimas - Expressões Lambda
+
+<br>
+
+- Funções de Alta-Ordem:
+  - Filter
+  - Map
+  - Fold
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::

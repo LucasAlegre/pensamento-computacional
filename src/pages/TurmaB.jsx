@@ -1,8 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { cronogramaTurmaC } from '../data/cronogramaTurmaC';
+import { cronogramaTurmaB } from '../data/cronogramaTurmaB';
+import { semesters } from '../data/labsConfig';
 
 const BASE = import.meta.env.BASE_URL;
+
+const { semestreId } = cronogramaTurmaB;
+const labsPublicados = semesters.find(({ id }) => id === semestreId)?.labs ?? [];
 
 const SlidesLink = ({ arquivo }) => {
     if (!arquivo) return null;
@@ -15,8 +19,8 @@ const SlidesLink = ({ arquivo }) => {
 };
 
 const Assunto = ({ item }) => {
-    if (item.lab) {
-        return <Link to={`/labs/2026-2/${item.lab}`}>{item.assunto}</Link>;
+    if (labsPublicados.some(({ id }) => id === item.lab)) {
+        return <Link to={`/labs/${semestreId}/${item.lab}`}>{item.assunto}</Link>;
     }
     if (item.link) {
         return <a href={item.link} target="_blank" rel="noopener noreferrer">{item.assunto}</a>;
@@ -24,14 +28,14 @@ const Assunto = ({ item }) => {
     return item.assunto;
 };
 
-const TurmaC = () => {
-    const { semestre, turma, professor, semanas } = cronogramaTurmaC;
+const TurmaB = () => {
+    const { semestre, turma, professor, horario, semanas } = cronogramaTurmaB;
 
     return (
         <div className="page-content cronograma">
             <h1>Cronograma e Slides — Turma {turma}</h1>
             <p className="cron-aviso">
-                Esta página é específica para a <strong>Turma {turma}</strong> ({professor}), semestre {semestre}.
+                Esta página é específica para a <strong>Turma {turma}</strong> ({professor}), semestre {semestre}, com aulas {horario}.
                 Os slides e locais podem ser diferentes nas demais turmas.
             </p>
             <p className="intro">
@@ -75,4 +79,4 @@ const TurmaC = () => {
     );
 };
 
-export default TurmaC;
+export default TurmaB;

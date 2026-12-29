@@ -451,3 +451,273 @@ $pyret-light: (
   color: $pc-vermelho;
   font-size: 0.6em;
 }
+
+
+// ═══ Componentes semânticos ════════════════════════════════════════════════
+// Os decks dizem O QUE cada elemento é; a aparência fica só aqui, para poder
+// ser mudada em todas as aulas de uma vez. Não use cores nos decks.
+
+// ── Problema (nome, objetivo, restrições, entrada e saída) ─────────────────
+//   ::: {.problema data-nome="area-anel"}
+//   [Dados os raios de um anel, calcular a sua área.]{.objetivo}
+//
+//   [O raio externo deve ser maior que o interno.]{.restricoes}
+//
+//   [Dois números.]{.entrada}
+//
+//   [Um número.]{.saida}
+//   :::
+$comp-azul:       #2e75b6;
+$comp-azul-fundo: #ddeaf6;
+$comp-ouro:       #bf8f00;
+$comp-ouro-fundo: #fff2cc;
+
+.reveal .problema[data-nome],
+.reveal .definicao {
+  position: relative;
+  margin: 1.5em 0 0.7em;
+  padding: 1.35em 0.9em 0.6em;
+  background: $comp-azul-fundo;
+  border: 2px solid $comp-azul;
+  border-radius: 0.7em;
+  font-size: 0.8em;
+  line-height: 1.35;
+
+  &::before {
+    content: attr(data-nome);
+    position: absolute;
+    top: -0.85em;
+    left: 0.9em;
+    padding: 0.2em 1em;
+    background: $comp-azul;
+    border-radius: 0.3em;
+    color: #fff;
+    font-weight: 600;
+  }
+  > p { margin: 0.35em 0; }
+}
+.reveal .problema[data-nome] {
+  .objetivo, .restricoes, .entrada, .saida {
+    display: block;
+    padding: 0.3em 0.6em;
+    background: #fff;
+    border-radius: 0.25em;
+    &::before { font-weight: 600; }
+  }
+  .objetivo::before   { content: "Objetivo: ";   color: $pc-azul; }
+  .restricoes::before { content: "Restrições: "; color: $comp-ouro; }
+  .entrada::before    { content: "Entrada: ";    color: $pc-verde; }
+  .saida::before      { content: "Saída: ";      color: $pc-vermelho; }
+}
+
+// ── Quadro: frase ou lista de destaque ─────────────────────────────────────
+//   ::: {.quadro}  (.grande para uma frase sozinha no slide)
+.reveal .quadro {
+  margin: 0.7em 0;
+  padding: 0.5em 1em;
+  background: $comp-azul-fundo;
+  border: 2px solid $comp-azul;
+  border-radius: 0.7em;
+  > :first-child { margin-top: 0; }
+  > :last-child  { margin-bottom: 0; }
+  &.grande {
+    margin: 22vh auto 0;
+    padding: 1em;
+    width: 82%;
+    font-size: 1.35em;
+    line-height: 1.4;
+    text-align: center;
+  }
+}
+
+// ── Diagrama de função: a caixa aberta, com a decomposição dentro ──────────
+// SVG embutido só com classes (sem cores nem fontes no deck):
+//   .funcao (contorno), .aba/.aba-nome (nome), .op/.op-nome (função usada),
+//   .cond/.cond-nome (condição), .ramo (caminho de um condicional),
+//   .var, .tipo, .valor, .nota (textos), .seta e .ponta
+.reveal svg.diagrama-funcao {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  margin: 0 auto;
+  font-family: "Lexend", "Gill Sans", Arial, sans-serif;
+  font-size: 20px;
+
+  text { dominant-baseline: central; text-anchor: middle; fill: #23373b; }
+  .funcao    { fill: $comp-azul-fundo; stroke: $comp-azul; stroke-width: 2; }
+  .aba, .op  { fill: $comp-azul; stroke: #1f4e79; }
+  .aba-nome,
+  .op-nome   { fill: #fff; }
+  .cond      { fill: #ffc000; stroke: $comp-ouro; }
+  .cond-nome { fill: #23373b; }
+  .ramo      { fill: $comp-ouro-fundo; stroke: $comp-ouro; stroke-width: 1.5; }
+  .var       { fill: $pc-verde; }
+  .tipo      { fill: $pc-roxo; }
+  .valor     { fill: $pc-azul; }
+  .nota      { fill: $pc-vermelho; }
+  .seta      { fill: none; stroke: #23373b; stroke-width: 2; }
+  .ponta     { fill: #23373b; }
+}
+
+// ── Tamanho do código ──────────────────────────────────────────────────────
+// Um div .codigo-m, .codigo-p, .codigo-pp ou .codigo-ppp em volta do bloco (ou das colunas)
+// reduz só o código; o texto em volta não muda.
+$codigo-tamanhos: (m: 0.9, p: 0.8, pp: 0.68, ppp: 0.6);
+@each $nome, $escala in $codigo-tamanhos {
+  .reveal .codigo-#{$nome} div.sourceCode { font-size: #{$escala}em; }
+}
+// O reveal limita o código a 500px de altura; aqui cabe o slide inteiro
+.reveal div.sourceCode pre code { max-height: 620px; }
+// ```{.pyret .code-overflow-wrap}: quebra linhas longas (doc:) em vez de rolar,
+// alinhando a continuação com o início do código (depois do número da linha)
+.reveal pre.code-overflow-wrap code { white-space: pre-wrap; }
+.reveal pre.code-overflow-wrap.numberSource code > span {
+  padding-left: 4.45em;
+  text-indent: -4.45em;
+  > a:first-child::before { text-indent: 0; }
+}
+
+
+// ── Registro: um valor estruturado, desenhado como uma tabelinha ───────────
+//   [[5]{.v} [2]{.v}]{.registro}                        só os valores
+//   [[5]{.v} [2]{.v}]{.registro data-nome="ponto2d"}    com o nome embaixo
+//   [[String]{.t data-campo="Modelo"} ...]{.registro}   tipo e nome do atributo
+// .v = valor do atributo; .t = tipo do atributo; data-campo = rótulo acima.
+// Funciona dentro de texto; o tamanho acompanha o texto em volta. Use .pequeno
+// para registros longos dentro de expressões ou ao lado de diagramas.
+.reveal .registro {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+  font-size: 0.8em;
+  line-height: 1.35;
+  text-align: center;
+
+  .v, .t {
+    display: table-cell;
+    position: relative;
+    padding: 0.1em 0.5em;
+    border: 1px solid #1f4e79;
+    white-space: nowrap;
+  }
+  .v { background: $comp-azul; color: #fff; }
+  .t { padding: 0.1em 0.85em; background: #fff; color: $pc-roxo; }
+
+  &[data-nome]::after {
+    content: attr(data-nome);
+    display: table-caption;
+    caption-side: bottom;
+    padding: 0.05em 0.3em;
+    background: $comp-azul-fundo;
+    border: 1px solid #1f4e79;
+    border-top: 0;
+    color: $comp-azul;
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+  &:has([data-campo]) { margin-top: 1.5em; }
+  [data-campo]::before {
+    content: attr(data-campo);
+    position: absolute;
+    bottom: 105%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: $pc-vermelho;
+  }
+  &.pequeno { font-size: 0.58em; }
+}
+
+// ── Conjunto: elipse com elementos posicionados dentro ─────────────────────
+//   ::: {.conjunto}
+//   [ ... ]{.elemento style="left: 30%; top: 40%;"}
+//   :::
+.reveal .conjunto {
+  position: relative;
+  height: 400px;
+  margin: 0 auto;
+  border: 2px solid #1f4e79;
+  border-radius: 50%;
+  > p { margin: 0; }
+}
+.reveal .elemento {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  &, code { white-space: nowrap; }
+}
+
+// ── Plano cartesiano com registros ao lado dos pontos ──────────────────────
+.reveal .plano {
+  position: relative;
+  width: 520px;
+  height: 420px;
+  .elemento { transform: none; }
+  svg { position: absolute; inset: 0; }
+  .marca { fill: $comp-azul; stroke: #1f4e79; }
+}
+
+// ── Diagrama: qual caixa está sendo aberta ao lado; linha de anotação ──────
+.reveal svg.diagrama-funcao {
+  .foco, .anotacao {
+    fill: none;
+    stroke: $pc-vermelho;
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+  }
+  .juncao { fill: none; stroke: #23373b; stroke-width: 2; }
+}
+
+// ── Diagrama à esquerda, registro de entrada em cima e de saída embaixo ────
+.reveal .par-entrada-saida {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  > p { margin: 0; }
+}
+
+// Editor Pyret em coluna estreita: o botão fica acima do código, sem cobri-lo
+.reveal .pyret-live.botao-acima .pyret-live-barra {
+  position: static;
+  justify-content: flex-end;
+  margin-bottom: 0.3em;
+}
+
+// ── Rótulo de um bloco de código (some quando o editor é aberto) ───────────
+.reveal .titulo-codigo { font-weight: 700; margin: 0.3em 0 0.1em; }
+.reveal .pyret-live.aberto .titulo-codigo { display: none; }
+
+// ── Legenda que troca a cada etapa do code-line-numbers ────────────────────
+// Cada filho de .legenda-codigo aparece com uma etapa do código do mesmo slide;
+// a primeira etapa (código inteiro) não tem legenda. Não precisa de .fragment.
+//   ::: {.legenda-codigo}
+//   legenda da 2ª etapa
+//
+//   legenda da 3ª etapa
+//   :::
+.reveal .legenda-codigo {
+  margin-top: 0.8em;
+  color: $pc-azul;
+  text-align: center;
+  display: grid;
+  > * { grid-area: 1 / 1; margin: 0; opacity: 0; }
+}
+@for $i from 1 through 8 {
+  .reveal section:has(pre > code.current-fragment:nth-child(#{$i + 1})) .legenda-codigo > :nth-child(#{$i}) { opacity: 1; }
+}
+
+
+// ── Parte em foco: contorno em volta do trecho que está sendo explicado ────
+//   [texto]{.em-foco}   [Recursos...]{.entrada .em-foco}
+//   ::: {.problema .nome-em-foco data-nome="..."}   (contorna a aba)
+// Para só ganhar o contorno num clique: {.em-foco .fragment .custom}
+.reveal {
+  .em-foco { display: block; }
+  .em-foco:not(.fragment),
+  .em-foco.fragment.visible,
+  .problema.nome-em-foco::before {
+    outline: 3px solid $pc-vermelho;
+    outline-offset: 0.15em;
+    border-radius: 0.25em;
+  }
+}

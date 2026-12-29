@@ -1,0 +1,1287 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 13 – Dados Estruturados"
+subtitle: "Aula 13 – Dados Estruturados"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+## Tipos Básicos
+
+Até agora, vimos alguns [tipos básicos]{.azul}:
+
+- [Number]{.roxo}
+  - `2`{.pyret}, `45`{.pyret}, `2.3`{.pyret}, `-1.0651`{.pyret}
+- [Boolean]{.roxo}
+  - `true`{.pyret}, `false`{.pyret}
+- [String]{.roxo}
+  - `"A"`{.pyret}, `"casa"`{.pyret}, `"10"`{.pyret}
+- [Image]{.roxo}
+
+![](images/aula13/pikachu.jpg){.nostretch height="130px" fig-alt="Imagem do Pikachu de óculos escuros."} ![](images/aula13/caveira-pirata.png){.nostretch height="130px" fig-alt="Imagem de uma caveira de pirata com tapa-olho."}
+
+## Como construir novos tipos?
+
+::: {.quadro .grande}
+[Definir estruturas (registros) é uma maneira!]{.vermelho}
+:::
+
+## Dados Estruturados
+
+Em geral, queremos representar [dados]{.azul} que possuem diversos [atributos (partes)]{.azul}.
+
+- Uma música tem diversos atributos:
+  - Um nome, um artista, um gênero, uma duração, ...
+
+![](images/aula13/musica-black.png){.nostretch width="88%" fig-alt="Linha de um tocador de música: capa, nome Black, artista Pearl Jam, 335 milhões de execuções, álbum Ten."}
+
+- Um email tem diversos atributos:
+  - Um destinatário, assunto, mensagem, anexo, ...
+
+![](images/aula13/email.png){.nostretch width="96%" fig-alt="Linha de uma caixa de entrada: remetente, assunto, início da mensagem, anexo e data."}
+
+- O mesmo vale para cadastros de pessoas, objetos, etc.
+
+## Estruturas
+
+- Em linguagens de programação, usamos [estruturas]{.azul} para representar [dados não-atômicos]{.azul}, i.e., dados compostos de mais de um valor:
+  - Um ponto no plano é composto de 2 coordenadas (x e y)
+  - Um cadastro de aluno contém várias informações
+  - Um objeto tem muitos atributos
+  - ...
+
+. . .
+
+- Vamos agora fazer um programa para fazer operações com pontos 2D.
+
+## Dados Estruturados – Ponto 2D
+
+- Vamos fazer um programa para operar sobre pontos em um plano 2D.
+  - Que informações precisamos guardar?
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="62%"}
+::: {.plano}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano cartesiano com os pontos (0,0), (1,2), (5,2) e (5,5)">
+<defs><marker id="d13p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polyline class="seta" points="60,410 60,12" marker-end="url(#d13p)"/>
+<polyline class="seta" points="30,380 490,380" marker-end="url(#d13p)"/>
+<text class="var" x="36" y="22">y</text><text class="var" x="484" y="403">x</text>
+<circle class="marca" cx="60" cy="380" r="7"/><circle class="marca" cx="125" cy="250" r="7"/>
+<circle class="marca" cx="385" cy="250" r="7"/><circle class="marca" cx="385" cy="55" r="7"/>
+</svg>
+```
+
+[[[0]{.v} [0]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 74px; top: 306px;"}
+[[[1]{.v} [2]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 139px; top: 178px;"}
+[[[5]{.v} [2]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 399px; top: 178px;"}
+[[[5]{.v} [5]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 399px; top: 0;"}
+:::
+:::
+::: {.column width="38%"}
+[Um ponto2d tem]{.azul}
+
+- [coord-x]{.azul}
+- [coord-y]{.azul}
+:::
+::::
+
+## Dados Estruturados – Ponto 2D
+
+- Ao definir um novo dado estruturado, estamos definindo um [Conjunto]{.roxo}!
+
+::: {.conjunto style="width: 66%;"}
+[...]{.elemento style="left: 25%; top: 26%;"}
+[[[5]{.v} [5]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 65%; top: 17%;"}
+[[[1]{.v} [2]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 40%; top: 50%;"}
+[[[5]{.v} [2]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 68%; top: 50%;"}
+[[[0]{.v} [0]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 27%; top: 74%;"}
+:::
+
+## distancia-origem
+
+::: {.problema data-nome="distancia-origem"}
+[Dado um ponto no plano, retorna a [distância]{.azul} deste ponto à origem (ponto [[0]{.v} [0]{.v}]{.registro}).]{.objetivo}
+:::
+
+- [Exemplos:]{.azul}
+  - [distancia-origem]{.azul}( [[2]{.v} [0]{.v}]{.registro} ) `is 2`{.pyret}
+  - [distancia-origem]{.azul}( [[3]{.v} [4]{.v}]{.registro} ) `is 5`{.pyret}
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="roxo">Ponto</div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">distancia-origem</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Number</div>
+</div>
+```
+
+<br>
+
+::: {.explicacao}
+[distancia-origem]{.azul}([ponto]{.verde}) = $\sqrt{(\text{coordenada } x \text{ do ponto})^2 + (\text{coordenada } y \text{ do ponto})^2}$
+:::
+
+## distancia-origem
+
+::: {.explicacao}
+[distancia-origem]{.azul}([ponto]{.verde}) = $\sqrt{(\text{coordenada } x \text{ do ponto})^2 + (\text{coordenada } y \text{ do ponto})^2}$
+:::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="48%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 400 435" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="distancia-origem: as duas coordenadas de p são elevadas ao quadrado (sqr), somadas e passadas a sqrt">
+<defs><marker id="d13a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="75" width="370" height="290" rx="18"/><rect class="aba" x="10" y="55" width="210" height="40" rx="6"/><text class="aba-nome" x="115" y="75">distancia-origem</text>
+<text x="260" y="18"><tspan class="var">p</tspan><tspan class="tipo"> :: Ponto</tspan></text>
+<polyline class="seta" points="260,32 260,73" marker-end="url(#d13a)"/>
+<polyline class="seta" points="260,78 198,114" marker-end="url(#d13a)"/>
+<rect class="op" x="143" y="115" width="110" height="42" rx="6"/><text class="op-nome" x="198" y="136">coord-x</text>
+<polyline class="seta" points="198,157 198,178" marker-end="url(#d13a)"/>
+<rect class="op" x="143" y="178" width="110" height="42" rx="6"/><text class="op-nome" x="198" y="199">sqr</text>
+<polyline class="seta" points="198,220 225.9,243" marker-end="url(#d13a)"/>
+<polyline class="seta" points="260,78 322,114" marker-end="url(#d13a)"/>
+<rect class="op" x="267" y="115" width="110" height="42" rx="6"/><text class="op-nome" x="322" y="136">coord-y</text>
+<polyline class="seta" points="322,157 322,178" marker-end="url(#d13a)"/>
+<rect class="op" x="267" y="178" width="110" height="42" rx="6"/><text class="op-nome" x="322" y="199">sqr</text>
+<polyline class="seta" points="322,220 294.1,243" marker-end="url(#d13a)"/>
+<rect class="op" x="205" y="243" width="110" height="42" rx="6"/><text class="op-nome" x="260" y="264">+</text>
+<polyline class="seta" points="260,285 260,306" marker-end="url(#d13a)"/>
+<rect class="op" x="205" y="306" width="110" height="42" rx="6"/><text class="op-nome" x="260" y="327">sqrt</text>
+<polyline class="seta" points="260,348 260,404" marker-end="url(#d13a)"/>
+<text class="tipo" x="260" y="421">Number</text>
+</svg>
+```
+:::
+::: {.column width="52%"}
+::: {.quadro}
+Para construir esse programa, precisamos definir o [Conjunto/Tipo]{.vermelho .forte} [Ponto]{.roxo .forte}!
+:::
+:::
+::::
+
+## Definição do Conjunto [Ponto]{.roxo}
+
+Para definir este conjunto/tipo, precisamos:
+
+::: {.incremental}
+1. Definir o [nome]{.azul} do tipo: [Ponto]{.roxo .forte}.
+2. Definir os [atributos]{.verde} de cada elemento do conjunto [Ponto]{.roxo .forte} e dar um [nome para cada atributo]{.azul}.
+3. Definir a [forma sintática]{.azul} dos elementos do conjunto [Ponto]{.roxo .forte}.
+4. Definir o [tipo de cada atributo]{.azul} de um elemento de [Ponto]{.roxo .forte}.
+5. Definir a [semântica dos atributos]{.azul} de um [Ponto]{.roxo .forte} (primeiro atributo representa a coordenada x e segundo a coordenada y).
+:::
+
+## Definição do Conjunto [Ponto]{.roxo}
+
+<br>
+
+```{.pyret code-line-numbers="1-7|1|4-5|3-6|4-5|4-5"}
+data Ponto:
+    # Um elemento do conjunto Ponto tem o formato:
+    ponto2d(
+        coord-x :: Number,  # Coordenada x do ponto
+        coord-y :: Number   # Coordenada y do ponto
+    )
+end
+```
+
+::: {.legenda-codigo}
+1\. Nome do Tipo:<br>`Ponto`{.pyret}
+
+2\. Nome dos Atributos:<br>`coord-x`{.pyret} e `coord-y`{.pyret}
+
+3\. Forma sintática dos elementos do conjunto [Ponto]{.roxo}:<br>`ponto2d(..., ...)`{.pyret}
+
+4\. Tipo dos Atributos:<br>[Number]{.roxo} e [Number]{.roxo}
+
+5\. Interpretação dos atributos:<br>`# Coordenada x do ponto`{.pyret} e `# Coordenada y do ponto`{.pyret}
+:::
+
+## Conjunto [Ponto]{.roxo}
+
+::: {.codigo-m}
+```pyret
+data Ponto:
+    ponto2d(coord-x :: Number, coord-y :: Number)
+end
+```
+:::
+
+:::: {.columns}
+::: {.column width="50%"}
+::: {.conjunto style="width: 96%;"}
+[...]{.elemento style="left: 25%; top: 24%;"}
+[[[5]{.v} [5]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 68%; top: 20%;"}
+[[[1]{.v} [2]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 38%; top: 48%;"}
+[[[5]{.v} [2]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 74%; top: 52%;"}
+[[[0]{.v} [0]{.v}]{.registro data-nome="ponto2d"}]{.elemento style="left: 28%; top: 74%;"}
+:::
+:::
+::: {.column width="50%"}
+::: {.conjunto style="width: 96%;"}
+[...]{.elemento style="left: 25%; top: 24%;"}
+[`ponto2d(5, 5)`{.pyret}]{.elemento style="left: 64%; top: 20%;"}
+[`ponto2d(1, 2)`{.pyret}]{.elemento style="left: 32%; top: 46%;"}
+[`ponto2d(5, 2)`{.pyret}]{.elemento style="left: 70%; top: 56%;"}
+[`ponto2d(0, 0)`{.pyret}]{.elemento style="left: 34%; top: 74%;"}
+:::
+:::
+::::
+
+## Construtor
+
+::: {.codigo-m}
+```pyret
+data Ponto:
+    # Um elemento do conjunto Ponto tem o formato:
+    ponto2d(
+        coord-x :: Number,  # Coordenada x do ponto
+        coord-y :: Number   # Coordenada y do ponto
+    )
+end
+```
+:::
+
+- Na definição acima, `ponto2d`{.pyret} é um [construtor]{.vermelho .forte} do tipo [Ponto]{.roxo}.
+
+- A chamada `ponto2d(2, 5)`{.pyret} cria um [novo elemento do tipo]{.azul} [Ponto]{.roxo}, cujo valor de [coord-x]{.verde} é [2]{.azul} e cujo valor de [coord-y]{.verde} é [5]{.azul}.
+
+## Seletores de Atributos
+
+Já vimos:
+
+- Como criar um novo tipo estruturado; e
+- Como instanciar elementos deste tipo através do construtor.
+
+<br>
+
+[P.]{.azul} Como [acessamos um atributo]{.vermelho} de um [Ponto]{.roxo}?
+
+<br>
+
+[Exemplo:]{.azul}
+
+```pyret
+p1 :: Ponto = ponto2d(2, 0)
+```
+
+Como acessar a [coord-x]{.verde} ou [coord-y]{.verde} de `p1`{.pyret}?
+
+## Seletores de Atributos
+
+[Exemplo:]{.azul}
+
+```pyret
+p1 :: Ponto = ponto2d(2, 0)
+```
+
+[P.]{.azul} Como acessar a [coord-x]{.verde} ou [coord-y]{.verde} de `p1`{.pyret}?
+
+<br>
+
+Em [Pyret]{.azul} (e em muitas linguagens), podemos usar um [seletor de atributo]{.azul}, que é definido por um "`.`" seguido do nome do atributo:
+
+```pyret
+check:
+    p1.coord-x is 2
+    p1.coord-y is 0
+end
+```
+
+## Seletores de Atributos
+
+[Exemplo:]{.azul}
+
+```pyret
+p1 :: Ponto = ponto2d(2, 0)
+
+check:
+    p1.coord-x is 2
+    p1.coord-y is 0
+end
+```
+
+<br>
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="62%"}
+[.coord-x]{.azul} é uma [sintaxe]{.azul} especial para uma função do tipo:
+
+[Ponto → Number]{.roxo}
+:::
+::: {.column width="38%"}
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="roxo">Ponto</div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">.coord-x</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Number</div>
+</div>
+```
+:::
+::::
+
+## distancia-origem
+
+::: {.problema data-nome="distancia-origem"}
+[Dado um ponto no plano, retorna a [distância]{.azul} deste ponto à origem (`ponto2d(0, 0)`{.pyret}).]{.objetivo}
+:::
+
+- [Exemplos:]{.azul}
+  - `distancia-origem(ponto2d(2, 0)) is 2`{.pyret}
+  - `distancia-origem(ponto2d(3, 4)) is 5`{.pyret}
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="roxo">Ponto</div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">distancia-origem</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Number</div>
+</div>
+```
+
+<br>
+
+::: {.explicacao}
+[distancia-origem]{.azul}([ponto]{.verde}) = $\sqrt{(\text{coordenada } x \text{ do ponto})^2 + (\text{coordenada } y \text{ do ponto})^2}$
+:::
+
+## distancia-origem
+
+::: {.explicacao}
+[distancia-origem]{.azul}([ponto]{.verde}) = $\sqrt{(\text{coordenada } x \text{ do ponto})^2 + (\text{coordenada } y \text{ do ponto})^2}$
+:::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="44%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 400 435" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="distancia-origem: as duas coordenadas de p são elevadas ao quadrado (sqr), somadas e passadas a sqrt">
+<defs><marker id="d13b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="20" y="75" width="370" height="290" rx="18"/><rect class="aba" x="10" y="55" width="210" height="40" rx="6"/><text class="aba-nome" x="115" y="75">distancia-origem</text>
+<text x="260" y="18"><tspan class="var">p</tspan><tspan class="tipo"> :: Ponto</tspan></text>
+<polyline class="seta" points="260,32 260,73" marker-end="url(#d13b)"/>
+<polyline class="seta" points="260,78 198,114" marker-end="url(#d13b)"/>
+<rect class="op" x="143" y="115" width="110" height="42" rx="6"/><text class="op-nome" x="198" y="136">.coord-x</text>
+<polyline class="seta" points="198,157 198,178" marker-end="url(#d13b)"/>
+<rect class="op" x="143" y="178" width="110" height="42" rx="6"/><text class="op-nome" x="198" y="199">sqr</text>
+<polyline class="seta" points="198,220 225.9,243" marker-end="url(#d13b)"/>
+<polyline class="seta" points="260,78 322,114" marker-end="url(#d13b)"/>
+<rect class="op" x="267" y="115" width="110" height="42" rx="6"/><text class="op-nome" x="322" y="136">.coord-y</text>
+<polyline class="seta" points="322,157 322,178" marker-end="url(#d13b)"/>
+<rect class="op" x="267" y="178" width="110" height="42" rx="6"/><text class="op-nome" x="322" y="199">sqr</text>
+<polyline class="seta" points="322,220 294.1,243" marker-end="url(#d13b)"/>
+<rect class="op" x="205" y="243" width="110" height="42" rx="6"/><text class="op-nome" x="260" y="264">+</text>
+<polyline class="seta" points="260,285 260,306" marker-end="url(#d13b)"/>
+<rect class="op" x="205" y="306" width="110" height="42" rx="6"/><text class="op-nome" x="260" y="327">sqrt</text>
+<polyline class="seta" points="260,348 260,404" marker-end="url(#d13b)"/>
+<text class="tipo" x="260" y="421">Number</text>
+</svg>
+```
+:::
+::: {.column width="56%"}
+:::: {.r-stack .codigo-p}
+::: {.fragment .fade-out fragment-index="0"}
+```{.pyret .code-overflow-wrap}
+fun distancia-origem(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem (0,0)."
+
+where:
+    distancia-origem(ponto2d(2,0)) is 2
+    distancia-origem(ponto2d(3,4)) is 5
+end
+```
+:::
+::: {.fragment .fade-in-then-out fragment-index="0"}
+```{.pyret .code-overflow-wrap}
+fun distancia-origem(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem (0,0)."
+    sqrt( ... )
+where:
+    distancia-origem(ponto2d(2,0)) is 2
+    distancia-origem(ponto2d(3,4)) is 5
+end
+```
+:::
+::: {.fragment .fade-in-then-out fragment-index="1"}
+```{.pyret .code-overflow-wrap}
+fun distancia-origem(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem (0,0)."
+    sqrt( ... + ... )
+where:
+    distancia-origem(ponto2d(2,0)) is 2
+    distancia-origem(ponto2d(3,4)) is 5
+end
+```
+:::
+::: {.fragment .fade-in-then-out fragment-index="2"}
+```{.pyret .code-overflow-wrap}
+fun distancia-origem(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem (0,0)."
+    sqrt(sqr(...) + sqr(...))
+where:
+    distancia-origem(ponto2d(2,0)) is 2
+    distancia-origem(ponto2d(3,4)) is 5
+end
+```
+:::
+::: {.fragment fragment-index="3"}
+```{.pyret .code-overflow-wrap}
+fun distancia-origem(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem (0,0)."
+    sqrt(sqr(p.coord-x) + sqr(p.coord-y))
+where:
+    distancia-origem(ponto2d(2,0)) is 2
+    distancia-origem(ponto2d(3,4)) is 5
+end
+```
+:::
+::::
+:::
+::::
+
+## Definição de Tipos de Dados e Função
+
+::: {.pyret-live .codigo-m data-height="520"}
+[Dados]{.azul .titulo-codigo}
+
+```pyret
+data Ponto:
+    # Um elemento do conjunto Ponto tem o formato:
+    ponto2d(
+        coord-x :: Number,  # Coordenada x do ponto
+        coord-y :: Number   # Coordenada y do ponto
+    )
+end
+```
+
+[Função]{.vermelho .titulo-codigo}
+
+```pyret
+fun distancia-origem(p :: Ponto) -> Number:
+    doc: "Calcula a distância do ponto p até a origem (0,0)."
+    sqrt(sqr(p.coord-x) + sqr(p.coord-y))
+where:
+    distancia-origem(ponto2d(2,0)) is 2
+    distancia-origem(ponto2d(3,4)) is 5
+end
+```
+:::
+
+## Exercício
+
+- Escreva uma função [distancia-pontos]{.azul} :: ([p1]{.verde} :: [Ponto]{.roxo}, [p2]{.verde} :: [Ponto]{.roxo}) → [Number]{.roxo}, que recebe como entrada dois pontos e calcula a distância entre eles.
+
+<br>
+
+- Como podemos reescrever a função [distancia-origem]{.azul} usando apenas a função [distancia-pontos]{.azul}?
+
+## Definição de Estrutura
+
+<br>
+
+```pyret
+data NomeEstrutura:
+    # Um elemento do conjunto NomeEstrutura tem o formato:
+    nome-estrutura(
+        atr1 :: Tipo1,      # <Interpretação do atr1>
+        ...
+        atrn :: TipoN       # <Interpretação do atrn>
+    )
+end
+```
+
+## Como definir um tipo de dados para Carros?
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="34%"}
+:::
+::: {.column width="66%"}
+[[String]{.t data-campo="Modelo"} [String]{.t data-campo="Marca"} [Number]{.t data-campo="Ano"} [String]{.t data-campo="Cor"} [Number]{.t data-campo="Km"}]{.registro data-nome="carro"}
+:::
+::::
+
+<br>
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="34%"}
+![](images/aula13/ferrari.jpg){.nostretch width="90%" fig-alt="Uma Ferrari vermelha."}
+:::
+::: {.column width="66%"}
+[["GTB"]{.v} ["Ferrari"]{.v} [2024]{.v} ["vermelho"]{.v} [10.000]{.v}]{.registro data-nome="carro-ferrari"}
+:::
+::::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="34%"}
+![](images/aula13/fusca.jpg){.nostretch width="90%" fig-alt="Um Fusca azul."}
+:::
+::: {.column width="66%"}
+[["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [70.000]{.v}]{.registro data-nome="carro-fusca"}
+:::
+::::
+
+## Conjunto/Tipo [Carro]{.roxo}
+
+<br>
+
+```pyret
+data Carro:
+    # Um elemento do conjunto Carro tem o formato:
+    carro(
+        mod :: String, # modelo do carro
+        mar :: String, # marca do carro
+        ano :: Number, # ano do carro
+        cor :: String, # cor do carro
+        km :: Number   # quilometragem do carro
+    )
+end
+```
+
+## Conjunto/Tipo [Carro]{.roxo}
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="66%"}
+[["GTB"]{.v} ["Ferrari"]{.v} [2024]{.v} ["vermelho"]{.v} [10.000]{.v}]{.registro data-nome="carro-ferrari"}
+:::
+::: {.column width="34%"}
+![](images/aula13/ferrari.jpg){.nostretch width="80%" fig-alt="Uma Ferrari vermelha."}
+:::
+::::
+
+::: {.codigo-m}
+```pyret
+ferrari :: Carro = carro("GTB", "Ferrari", 2024, "vermelho", 10000)
+```
+:::
+
+<br>
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="66%"}
+[["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [70.000]{.v}]{.registro data-nome="carro-fusca"}
+:::
+::: {.column width="34%"}
+![](images/aula13/fusca.jpg){.nostretch width="80%" fig-alt="Um Fusca azul."}
+:::
+::::
+
+::: {.codigo-m}
+```pyret
+fusca :: Carro = carro("Fusca", "VW", 1972, "azul", 70000)
+```
+:::
+
+## aumenta-km
+
+::: {.problema data-nome="aumenta-km"}
+[Dado um [carro]{.azul}, se seu ano for menor que [2013]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="roxo">Carro</div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">aumenta-km</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Carro</div>
+</div>
+```
+
+[aumenta-km]{.azul}( [["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [70.000]{.v}]{.registro} )<br>`is`{.pyret} [["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [71.000]{.v}]{.registro}
+
+[aumenta-km]{.azul}( [["GTB"]{.v} ["Ferrari"]{.v} [2024]{.v} ["vermelho"]{.v} [10.000]{.v}]{.registro} )<br>`is`{.pyret} [["GTB"]{.v} ["Ferrari"]{.v} [2024]{.v} ["vermelho"]{.v} [10.000]{.v}]{.registro}
+
+## aumenta-km
+
+::: {.problema data-nome="aumenta-km"}
+[Dado um [carro]{.azul}, se seu ano for menor que [2013]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div class="roxo">Carro</div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">aumenta-km</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Carro</div>
+</div>
+```
+
+::: {.codigo-m}
+```pyret
+where:
+    aumenta-km(carro("Fusca", "VW", 1972, "azul", 70000))
+        is carro("Fusca", "VW", 1972, "azul", 71000)
+
+    aumenta-km(carro("GTB", "Ferrari", 2024, "vermelho", 10000))
+        is carro("GTB", "Ferrari", 2024, "vermelho", 10000)
+end
+```
+:::
+
+## aumenta-km
+
+::: {.problema data-nome="aumenta-km"}
+[Dado um [carro]{.azul}, se seu ano for menor que [2013]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+:::: {.columns style="display: flex; align-items: stretch;"}
+::: {.column width="49%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 440 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aumenta-km: se o ano de c é menor que 2013, aplica soma1000km a c; senão, devolve c">
+<defs><marker id="d13c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="15" y="75" width="410" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">aumenta-km</text>
+<text x="225" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="225,32 225,94" marker-end="url(#d13c)"/>
+<rect class="ramo" x="27" y="172" width="166" height="150" rx="6"/>
+<rect class="ramo" x="258" y="172" width="155" height="150" rx="6"/>
+<rect class="cond" x="132" y="96" width="186" height="42" rx="6"/><text class="cond-nome" x="225" y="117">ano de c &lt; 2013?</text>
+<polyline class="seta" points="132,117 110,117 110,170" marker-end="url(#d13c)"/>
+<text class="var" x="84" y="145">SIM</text>
+<polyline class="seta" points="318,117 335,117 335,170" marker-end="url(#d13c)"/>
+<text class="nota" x="366" y="145">NÃO</text>
+<text class="var" x="110" y="190">c</text>
+<polyline class="seta" points="110,202 110,228" marker-end="url(#d13c)"/>
+<rect class="op" x="39.5" y="229" width="141" height="42" rx="6"/><text class="op-nome" x="110" y="250">soma1000km</text>
+<text class="var" x="335" y="190">c</text>
+<polyline class="juncao" points="110,271 110,352 335,352 335,202"/>
+<polyline class="seta" points="225,352 225,425" marker-end="url(#d13c)"/>
+<text class="tipo" x="225" y="441">Carro</text>
+</svg>
+```
+:::
+::: {.column width="51%"}
+::: {.par-entrada-saida .fragment}
+[["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [70.000]{.v}]{.registro}
+
+[["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [71.000]{.v}]{.registro}
+:::
+:::
+::::
+
+## aumenta-km
+
+::: {.problema data-nome="aumenta-km"}
+[Dado um [carro]{.azul}, se seu ano for menor que [2013]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 940 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aumenta-km e, ao lado, menor2013: compara o ano de c com 2013">
+<defs><marker id="d13e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="15" y="75" width="410" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">aumenta-km</text>
+<text x="225" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="225,32 225,94" marker-end="url(#d13e)"/>
+<rect class="ramo" x="27" y="172" width="166" height="150" rx="6"/>
+<rect class="ramo" x="258" y="172" width="155" height="150" rx="6"/>
+<rect class="cond" x="132" y="96" width="186" height="42" rx="6"/><text class="cond-nome" x="225" y="117">ano de c &lt; 2013?</text>
+<polyline class="seta" points="132,117 110,117 110,170" marker-end="url(#d13e)"/>
+<text class="var" x="84" y="145">SIM</text>
+<polyline class="seta" points="318,117 335,117 335,170" marker-end="url(#d13e)"/>
+<text class="nota" x="366" y="145">NÃO</text>
+<text class="var" x="110" y="190">c</text>
+<polyline class="seta" points="110,202 110,228" marker-end="url(#d13e)"/>
+<rect class="op" x="39.5" y="229" width="141" height="42" rx="6"/><text class="op-nome" x="110" y="250">soma1000km</text>
+<text class="var" x="335" y="190">c</text>
+<polyline class="juncao" points="110,271 110,352 335,352 335,202"/>
+<polyline class="seta" points="225,352 225,425" marker-end="url(#d13e)"/>
+<text class="tipo" x="225" y="441">Carro</text>
+<g transform="translate(475,0)">
+<rect class="funcao" x="70" y="75" width="290" height="250" rx="18"/><rect class="aba" x="60" y="55" width="129.5" height="40" rx="6"/><text class="aba-nome" x="124.75" y="75">menor2013</text>
+<text x="240" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="240,32 240,73" marker-end="url(#d13e)"/>
+<text class="var" x="240" y="98">c</text>
+<polyline class="seta" points="240,110 240,134" marker-end="url(#d13e)"/>
+<rect class="op" x="200" y="135" width="80" height="42" rx="6"/><text class="op-nome" x="240" y="156">ano</text>
+<polyline class="seta" points="240,177 240,228" marker-end="url(#d13e)"/>
+<rect class="op" x="200" y="229" width="80" height="42" rx="6"/><text class="op-nome" x="240" y="250">&lt;</text>
+<text class="valor" x="318" y="196">2013</text>
+<polyline class="seta" points="302,210 278,228" marker-end="url(#d13e)"/>
+<polyline class="seta" points="240,271 240,365" marker-end="url(#d13e)"/>
+<text class="tipo" x="240" y="382">Boolean</text>
+
+</g>
+<rect class="foco" x="126" y="90" width="198" height="54" rx="8"/>
+<rect class="foco" x="530" y="50" width="140" height="50" rx="8"/>
+</svg>
+```
+
+## aumenta-km
+
+::: {.problema data-nome="aumenta-km"}
+[Dado um [carro]{.azul}, se seu ano for menor que [2013]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 940 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aumenta-km e, ao lado, soma1000km ainda incompleta: soma 1000 ao km de c, mas falta saber como montar o carro">
+<defs><marker id="d13f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="15" y="75" width="410" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">aumenta-km</text>
+<text x="225" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="225,32 225,94" marker-end="url(#d13f)"/>
+<rect class="ramo" x="27" y="172" width="166" height="150" rx="6"/>
+<rect class="ramo" x="258" y="172" width="155" height="150" rx="6"/>
+<rect class="cond" x="132" y="96" width="186" height="42" rx="6"/><text class="cond-nome" x="225" y="117">ano de c &lt; 2013?</text>
+<polyline class="seta" points="132,117 110,117 110,170" marker-end="url(#d13f)"/>
+<text class="var" x="84" y="145">SIM</text>
+<polyline class="seta" points="318,117 335,117 335,170" marker-end="url(#d13f)"/>
+<text class="nota" x="366" y="145">NÃO</text>
+<text class="var" x="110" y="190">c</text>
+<polyline class="seta" points="110,202 110,228" marker-end="url(#d13f)"/>
+<rect class="op" x="39.5" y="229" width="141" height="42" rx="6"/><text class="op-nome" x="110" y="250">soma1000km</text>
+<text class="var" x="335" y="190">c</text>
+<polyline class="juncao" points="110,271 110,352 335,352 335,202"/>
+<polyline class="seta" points="225,352 225,425" marker-end="url(#d13f)"/>
+<text class="tipo" x="225" y="441">Carro</text>
+<g transform="translate(475,0)">
+<rect class="funcao" x="15" y="75" width="440" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">soma1000km</text>
+<text x="235" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="235,32 235,73" marker-end="url(#d13f)"/>
+<text class="var" x="405" y="108">c</text>
+<polyline class="seta" points="405,120 405,144" marker-end="url(#d13f)"/>
+<rect class="op" x="366" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="405" y="165">km</text>
+<polyline class="seta" points="405,185 405,228" marker-end="url(#d13f)"/>
+<rect class="op" x="380" y="229" width="50" height="42" rx="6"/><text class="op-nome" x="405" y="250">+</text>
+<text class="valor" x="351" y="212">1000</text>
+<polyline class="seta" points="365,225 379,238" marker-end="url(#d13f)"/>
+<polyline class="seta" points="405,271 405,332 295,332" marker-end="url(#d13f)"/>
+<text class="var" x="235" y="332">???</text>
+<polyline class="seta" points="235,385 235,425" marker-end="url(#d13f)"/>
+<text class="tipo" x="235" y="441">Carro</text>
+</g>
+<rect class="foco" x="33" y="223" width="154" height="54" rx="8"/>
+<rect class="foco" x="475" y="50" width="151" height="50" rx="8"/>
+</svg>
+```
+
+## aumenta-km
+
+::: {.problema data-nome="aumenta-km"}
+[Dado um [carro]{.azul}, se seu ano for menor que [2013]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 940 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aumenta-km e, ao lado, soma1000km: seletores obtêm os atributos de c, soma 1000 ao km e o construtor carro monta o resultado">
+<defs><marker id="d13g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="15" y="75" width="410" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">aumenta-km</text>
+<text x="225" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="225,32 225,94" marker-end="url(#d13g)"/>
+<rect class="ramo" x="27" y="172" width="166" height="150" rx="6"/>
+<rect class="ramo" x="258" y="172" width="155" height="150" rx="6"/>
+<rect class="cond" x="132" y="96" width="186" height="42" rx="6"/><text class="cond-nome" x="225" y="117">ano de c &lt; 2013?</text>
+<polyline class="seta" points="132,117 110,117 110,170" marker-end="url(#d13g)"/>
+<text class="var" x="84" y="145">SIM</text>
+<polyline class="seta" points="318,117 335,117 335,170" marker-end="url(#d13g)"/>
+<text class="nota" x="366" y="145">NÃO</text>
+<text class="var" x="110" y="190">c</text>
+<polyline class="seta" points="110,202 110,228" marker-end="url(#d13g)"/>
+<rect class="op" x="39.5" y="229" width="141" height="42" rx="6"/><text class="op-nome" x="110" y="250">soma1000km</text>
+<text class="var" x="335" y="190">c</text>
+<polyline class="juncao" points="110,271 110,352 335,352 335,202"/>
+<polyline class="seta" points="225,352 225,425" marker-end="url(#d13g)"/>
+<text class="tipo" x="225" y="441">Carro</text>
+<g transform="translate(475,0)">
+<rect class="funcao" x="15" y="75" width="440" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">soma1000km</text>
+<text x="235" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="235,32 235,73" marker-end="url(#d13g)"/>
+<text class="var" x="62" y="108">c</text>
+<polyline class="seta" points="62,120 62,144" marker-end="url(#d13g)"/>
+<rect class="op" x="23" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="62" y="165">mod</text>
+<text class="var" x="150" y="108">c</text>
+<polyline class="seta" points="150,120 150,144" marker-end="url(#d13g)"/>
+<rect class="op" x="111" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="150" y="165">mar</text>
+<text class="var" x="235" y="108">c</text>
+<polyline class="seta" points="235,120 235,144" marker-end="url(#d13g)"/>
+<rect class="op" x="196" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="235" y="165">ano</text>
+<text class="var" x="320" y="108">c</text>
+<polyline class="seta" points="320,120 320,144" marker-end="url(#d13g)"/>
+<rect class="op" x="281" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="320" y="165">cor</text>
+<text class="var" x="405" y="108">c</text>
+<polyline class="seta" points="405,120 405,144" marker-end="url(#d13g)"/>
+<rect class="op" x="366" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="405" y="165">km</text>
+<polyline class="seta" points="405,185 405,228" marker-end="url(#d13g)"/>
+<rect class="op" x="380" y="229" width="50" height="42" rx="6"/><text class="op-nome" x="405" y="250">+</text>
+<text class="valor" x="351" y="212">1000</text>
+<polyline class="seta" points="365,225 379,238" marker-end="url(#d13g)"/>
+<rect class="op" x="177" y="311" width="116" height="42" rx="6"/><text class="op-nome" x="235" y="332">carro</text>
+<polyline class="seta" points="62,185 191.518,309" marker-end="url(#d13g)"/>
+<polyline class="seta" points="150,185 218.435,309" marker-end="url(#d13g)"/>
+<polyline class="seta" points="235,185 235,309" marker-end="url(#d13g)"/>
+<polyline class="seta" points="320,185 257.776,309" marker-end="url(#d13g)"/>
+<polyline class="seta" points="405,271 405,332 295,332" marker-end="url(#d13g)"/>
+<polyline class="seta" points="235,353 235,425" marker-end="url(#d13g)"/>
+<text class="tipo" x="235" y="441">Carro</text>
+<rect class="foco" x="18" y="140" width="431" height="50" rx="8"/>
+<text class="nota" x="375" y="50">seletores</text>
+<polyline class="anotacao" points="427,50 449,50 449,140"/>
+<text class="nota" x="80" y="425">construtor</text>
+<polyline class="anotacao" points="105,412 177,350"/>
+</g>
+<rect class="foco" x="33" y="223" width="154" height="54" rx="8"/>
+<rect class="foco" x="475" y="50" width="151" height="50" rx="8"/>
+</svg>
+```
+
+## soma1000km
+
+::: {.problema data-nome="soma1000km"}
+[Dado um [carro]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+:::: {.columns style="display: flex; align-items: stretch;"}
+::: {.column width="66%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 650 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="soma1000km aplicada ao Fusca: cada seletor obtém um atributo de c e o construtor carro monta o novo registro, com 1000 km a mais">
+<defs><marker id="d13h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="15" y="75" width="620" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">soma1000km</text>
+<text x="320" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="320,32 320,73" marker-end="url(#d13h)"/>
+<text class="var" x="85" y="108">c</text>
+<polyline class="seta" points="85,120 85,144" marker-end="url(#d13h)"/>
+<rect class="op" x="46" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="85" y="165">mod</text>
+<text class="var" x="205" y="108">c</text>
+<polyline class="seta" points="205,120 205,144" marker-end="url(#d13h)"/>
+<rect class="op" x="166" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="205" y="165">mar</text>
+<text class="var" x="320" y="108">c</text>
+<polyline class="seta" points="320,120 320,144" marker-end="url(#d13h)"/>
+<rect class="op" x="281" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="320" y="165">ano</text>
+<text class="var" x="435" y="108">c</text>
+<polyline class="seta" points="435,120 435,144" marker-end="url(#d13h)"/>
+<rect class="op" x="396" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="435" y="165">cor</text>
+<text class="var" x="555" y="108">c</text>
+<polyline class="seta" points="555,120 555,144" marker-end="url(#d13h)"/>
+<rect class="op" x="516" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="555" y="165">km</text>
+<polyline class="seta" points="555,185 555,228" marker-end="url(#d13h)"/>
+<rect class="op" x="530" y="229" width="50" height="42" rx="6"/><text class="op-nome" x="555" y="250">+</text>
+<text class="valor" x="501" y="212">1000</text>
+<polyline class="seta" points="515,225 529,238" marker-end="url(#d13h)"/>
+<rect class="op" x="262" y="311" width="116" height="42" rx="6"/><text class="op-nome" x="320" y="332">carro</text>
+<polyline class="seta" points="85,185 260.706,309" marker-end="url(#d13h)"/>
+<polyline class="seta" points="205,185 297.412,309" marker-end="url(#d13h)"/>
+<polyline class="seta" points="320,185 320,309" marker-end="url(#d13h)"/>
+<polyline class="seta" points="435,185 351.059,309" marker-end="url(#d13h)"/>
+<polyline class="seta" points="555,271 555,332 380,332" marker-end="url(#d13h)"/>
+<polyline class="seta" points="320,353 320,425" marker-end="url(#d13h)"/>
+<text class="tipo" x="320" y="441">Carro</text>
+<g class="fragment" data-fragment-index="0"><text class="valor" x="90" y="240">&quot;Fusca&quot;</text></g>
+<g class="fragment" data-fragment-index="0"><text class="valor" x="200" y="240">&quot;VW&quot;</text></g>
+<g class="fragment" data-fragment-index="0"><text class="valor" x="348" y="240">1972</text></g>
+<g class="fragment" data-fragment-index="0"><text class="valor" x="442" y="240">&quot;azul&quot;</text></g>
+<g class="fragment" data-fragment-index="0"><text class="valor" x="597" y="207">70000</text></g>
+<g class="fragment" data-fragment-index="1"><text class="valor" x="470" y="313">71000</text></g>
+</svg>
+```
+:::
+::: {.column width="34%"}
+::: {.par-entrada-saida}
+[["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [70.000]{.v}]{.registro .pequeno}
+
+[["Fusca"]{.v} ["VW"]{.v} [1972]{.v} ["azul"]{.v} [71.000]{.v}]{.registro .pequeno .fragment fragment-index="1"}
+:::
+:::
+::::
+
+## aumenta-km
+
+::: {.problema data-nome="aumenta-km"}
+[Dado um [carro]{.azul}, se seu ano for menor que [2013]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="43%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 440 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="aumenta-km: se o ano de c é menor que 2013, aplica soma1000km a c; senão, devolve c">
+<defs><marker id="d13d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="15" y="75" width="410" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">aumenta-km</text>
+<text x="225" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="225,32 225,94" marker-end="url(#d13d)"/>
+<rect class="ramo" x="27" y="172" width="166" height="150" rx="6"/>
+<rect class="ramo" x="258" y="172" width="155" height="150" rx="6"/>
+<rect class="cond" x="132" y="96" width="186" height="42" rx="6"/><text class="cond-nome" x="225" y="117">ano de c &lt; 2013?</text>
+<polyline class="seta" points="132,117 110,117 110,170" marker-end="url(#d13d)"/>
+<text class="var" x="84" y="145">SIM</text>
+<polyline class="seta" points="318,117 335,117 335,170" marker-end="url(#d13d)"/>
+<text class="nota" x="366" y="145">NÃO</text>
+<text class="var" x="110" y="190">c</text>
+<polyline class="seta" points="110,202 110,228" marker-end="url(#d13d)"/>
+<rect class="op" x="39.5" y="229" width="141" height="42" rx="6"/><text class="op-nome" x="110" y="250">soma1000km</text>
+<text class="var" x="335" y="190">c</text>
+<polyline class="juncao" points="110,271 110,352 335,352 335,202"/>
+<polyline class="seta" points="225,352 225,425" marker-end="url(#d13d)"/>
+<text class="tipo" x="225" y="441">Carro</text>
+</svg>
+```
+:::
+::: {.column width="57%"}
+::: {.codigo-p}
+```{.pyret .code-overflow-wrap}
+fun aumenta-km(c :: Carro) -> Carro:
+    doc: "Dado um carro, aumenta sua quilometragem em 1000km se o ano for menor que 2013."
+    ask:
+        # Se o ano do carro for menor que 2013, soma 1000km em c
+        | menor2013(c) then: soma1000km(c)
+        # Se não, retorna o carro c sem alterações
+        | otherwise: c
+    end
+end
+```
+:::
+:::
+::::
+
+## menor2013
+
+::: {.problema data-nome="menor2013"}
+[Dado um [carro]{.azul}, diz se o seu ano é menor que [2013]{.azul}.]{.objetivo}
+:::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="42%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="menor2013: compara o ano de c com 2013">
+<defs><marker id="d13j" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="40" y="75" width="290" height="250" rx="18"/><rect class="aba" x="30" y="55" width="129.5" height="40" rx="6"/><text class="aba-nome" x="94.75" y="75">menor2013</text>
+<text x="210" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="210,32 210,73" marker-end="url(#d13j)"/>
+<text class="var" x="210" y="98">c</text>
+<polyline class="seta" points="210,110 210,134" marker-end="url(#d13j)"/>
+<rect class="op" x="170" y="135" width="80" height="42" rx="6"/><text class="op-nome" x="210" y="156">ano</text>
+<polyline class="seta" points="210,177 210,228" marker-end="url(#d13j)"/>
+<rect class="op" x="170" y="229" width="80" height="42" rx="6"/><text class="op-nome" x="210" y="250">&lt;</text>
+<text class="valor" x="288" y="196">2013</text>
+<polyline class="seta" points="272,210 248,228" marker-end="url(#d13j)"/>
+<polyline class="seta" points="210,271 210,365" marker-end="url(#d13j)"/>
+<text class="tipo" x="210" y="382">Boolean</text>
+</svg>
+```
+:::
+::: {.column width="58%"}
+::: {.codigo-p}
+```{.pyret .code-overflow-wrap}
+fun menor2013(c :: Carro) -> Boolean:
+    doc: "Dado um carro, diz se o ano é menor que 2013."
+    c.ano < 2013
+end
+```
+:::
+:::
+::::
+
+## soma1000km
+
+::: {.problema data-nome="soma1000km"}
+[Dado um [carro]{.azul}, aumentar quilometragem em [1000]{.azul}.]{.objetivo}
+:::
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="50%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 470 455" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="soma1000km: seletores obtêm os atributos de c, soma 1000 ao km e o construtor carro monta o resultado">
+<defs><marker id="d13i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="15" y="75" width="440" height="310" rx="18"/><rect class="aba" x="5" y="55" width="141" height="40" rx="6"/><text class="aba-nome" x="75.5" y="75">soma1000km</text>
+<text x="235" y="18"><tspan class="var">c</tspan><tspan class="tipo"> :: Carro</tspan></text>
+<polyline class="seta" points="235,32 235,73" marker-end="url(#d13i)"/>
+<text class="var" x="62" y="108">c</text>
+<polyline class="seta" points="62,120 62,144" marker-end="url(#d13i)"/>
+<rect class="op" x="23" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="62" y="165">mod</text>
+<text class="var" x="150" y="108">c</text>
+<polyline class="seta" points="150,120 150,144" marker-end="url(#d13i)"/>
+<rect class="op" x="111" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="150" y="165">mar</text>
+<text class="var" x="235" y="108">c</text>
+<polyline class="seta" points="235,120 235,144" marker-end="url(#d13i)"/>
+<rect class="op" x="196" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="235" y="165">ano</text>
+<text class="var" x="320" y="108">c</text>
+<polyline class="seta" points="320,120 320,144" marker-end="url(#d13i)"/>
+<rect class="op" x="281" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="320" y="165">cor</text>
+<text class="var" x="405" y="108">c</text>
+<polyline class="seta" points="405,120 405,144" marker-end="url(#d13i)"/>
+<rect class="op" x="366" y="145" width="78" height="40" rx="6"/><text class="op-nome" x="405" y="165">km</text>
+<polyline class="seta" points="405,185 405,228" marker-end="url(#d13i)"/>
+<rect class="op" x="380" y="229" width="50" height="42" rx="6"/><text class="op-nome" x="405" y="250">+</text>
+<text class="valor" x="351" y="212">1000</text>
+<polyline class="seta" points="365,225 379,238" marker-end="url(#d13i)"/>
+<rect class="op" x="177" y="311" width="116" height="42" rx="6"/><text class="op-nome" x="235" y="332">carro</text>
+<polyline class="seta" points="62,185 191.518,309" marker-end="url(#d13i)"/>
+<polyline class="seta" points="150,185 218.435,309" marker-end="url(#d13i)"/>
+<polyline class="seta" points="235,185 235,309" marker-end="url(#d13i)"/>
+<polyline class="seta" points="320,185 257.776,309" marker-end="url(#d13i)"/>
+<polyline class="seta" points="405,271 405,332 295,332" marker-end="url(#d13i)"/>
+<polyline class="seta" points="235,353 235,425" marker-end="url(#d13i)"/>
+<text class="tipo" x="235" y="441">Carro</text>
+</svg>
+```
+:::
+::: {.column width="50%"}
+::: {.pyret-live .codigo-p .botao-acima data-height="430"}
+::: {style="display: none;"}
+```pyret
+data Carro:
+    # Um elemento do conjunto Carro tem o formato:
+    carro(
+        mod :: String, # modelo do carro
+        mar :: String, # marca do carro
+        ano :: Number, # ano do carro
+        cor :: String, # cor do carro
+        km :: Number   # quilometragem do carro
+    )
+end
+
+ferrari :: Carro = carro("GTB", "Ferrari", 2024, "vermelho", 10000)
+fusca :: Carro = carro("Fusca", "VW", 1972, "azul", 70000)
+
+fun menor2013(c :: Carro) -> Boolean:
+    doc: "Dado um carro, diz se o ano é menor que 2013."
+    c.ano < 2013
+end
+
+fun aumenta-km(c :: Carro) -> Carro:
+    doc: "Dado um carro, aumenta sua quilometragem em 1000km se o ano for menor que 2013."
+    ask:
+        # Se o ano do carro for menor que 2013, soma 1000km em c
+        | menor2013(c) then: soma1000km(c)
+        # Se não, retorna o carro c sem alterações
+        | otherwise: c
+    end
+where:
+    aumenta-km(fusca) is carro("Fusca", "VW", 1972, "azul", 71000)
+    aumenta-km(ferrari) is carro("GTB", "Ferrari", 2024, "vermelho", 10000)
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun soma1000km(c :: Carro) -> Carro:
+    doc: "Soma em 1000km a quilometragem de um carro."
+    carro(
+        c.mod,
+        c.mar,
+        c.ano,
+        c.cor,
+        c.km + 1000
+    )
+end
+```
+:::
+
+- [construtor]{.vermelho}: `carro(...)`{.pyret}
+- [seletores]{.vermelho}: `c.mod`{.pyret}, `c.mar`{.pyret}, `c.ano`{.pyret}, `c.cor`{.pyret}, `c.km`{.pyret}
+:::
+::::
+
+## Exercícios
+
+::: {.small}
+1. Definir a estrutura [Musico]{.roxo}, que contém o [nome]{.vermelho}, [gênero musical]{.vermelho} e nome da [gravadora]{.vermelho} de um músico.
+
+2. Imagine que a gravadora **Som Livre** encerrou o contrato com alguns artistas e a gravadora **Universal Music** passou a representá-los. Construa uma função que, dado um registro de músico, **altere o nome da gravadora para "Universal Music"** caso a gravadora do músico seja **"Som Livre"**.<br>O registro deve permanecer **inalterado** caso a gravadora seja diferente.
+
+3. Modifique a função do exercício 2 para que ela receba como parâmetros, além do registro do músico, o nome da gravadora que está sendo substituída e o nome da nova gravadora.
+
+- Explique: Qual é a vantagem dessa nova versão da função em relação à função do exercício 2?
+:::
+
+## Dados Estruturados
+
+- Dados de [Musico]{.roxo}
+
+:::: {.columns style="display: flex; align-items: center;"}
+::: {.column width="46%"}
+![](images/aula13/musicos.jpg){.nostretch width="95%" fig-alt="Silhueta de cinco músicos com seus instrumentos."}
+:::
+::: {.column width="54%"}
+[[String]{.t data-campo="Nome"} [String]{.t data-campo="Gênero"} [String]{.t data-campo="Gravadora"}]{.registro data-nome="musico"}
+
+<br>
+
+[["Rogério Águas"]{.v} ["Rock"]{.v} ["Som Livre"]{.v}]{.registro}
+
+<br>
+
+[["Dona Gagá"]{.v} ["Pop"]{.v} ["Warner Music"]{.v}]{.registro}
+:::
+::::
+
+## Exercícios
+
+1. Definir a estrutura [Musico]{.roxo}, que contém o [nome]{.vermelho}, [gênero musical]{.vermelho} e nome da [gravadora]{.vermelho} de um músico.
+
+::: {.codigo-m}
+```pyret
+data Musico:
+    # Um elemento do conjunto Musico tem o formato:
+    musico(
+        nome :: String,         # Nome do músico
+        genero :: String,       # Gênero musical do artista
+        gravadora :: String     # Nome da gravadora
+    )
+end
+
+# Exemplos de elemento do conjunto Musico
+rogerio :: Musico = musico("Rogério Águas", "Rock", "Som Livre")
+bruno :: Musico = musico("Bruninho Marte", "Pop", "Warner Music")
+gaga :: Musico = musico("Dona Gagá", "Pop", "Warner Music")
+```
+:::
+
+## Exercícios
+
+::: {.tiny}
+Imagine que a gravadora **Som Livre** encerrou o contrato com alguns artistas e a gravadora **Universal Music** passou a representá-los. Construa uma função que, dado um registro de músico, **altere o nome da gravadora para "Universal Music"** caso a gravadora do músico seja **"Som Livre"**. O registro deve permanecer **inalterado** caso a gravadora seja diferente.
+:::
+
+::: {.pyret-live .codigo-p data-height="430"}
+::: {style="display: none;"}
+```pyret
+data Musico:
+    # Um elemento do conjunto Musico tem o formato:
+    musico(
+        nome :: String,         # Nome do músico
+        genero :: String,       # Gênero musical do artista
+        gravadora :: String     # Nome da gravadora
+    )
+end
+
+# Exemplos de elemento do conjunto Musico
+rogerio :: Musico = musico("Rogério Águas", "Rock", "Som Livre")
+bruno :: Musico = musico("Bruninho Marte", "Pop", "Warner Music")
+gaga :: Musico = musico("Dona Gagá", "Pop", "Warner Music")
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun atualiza-gravadora(m :: Musico) -> Musico:
+    doc: "Dado um musico, modifica a gravadora para Universal Music caso a gravadora seja Som Livre."
+    ask:
+        # Se a gravadora do músico for Som Livre, atualiza para Universal Music
+        | (m.gravadora == "Som Livre") then: musico(m.nome, m.genero, "Universal Music")
+        # Se não, deixa o músico m sem alterações
+        | otherwise: m
+    end
+where:
+    atualiza-gravadora(rogerio) is musico("Rogério Águas", "Rock", "Universal Music")
+    atualiza-gravadora(bruno) is musico("Bruninho Marte", "Pop", "Warner Music")
+end
+```
+:::
+
+## Exercícios
+
+::: {.tiny}
+Imagine que a gravadora **Som Livre** encerrou o contrato com alguns artistas e a gravadora **Universal Music** passou a representá-los. Construa uma função que, dado um registro de músico, **altere o nome da gravadora para "Universal Music"** caso a gravadora do músico seja **"Som Livre"**. O registro deve permanecer **inalterado** caso a gravadora seja diferente.
+:::
+
+::: {.pyret-live .codigo-p data-height="430"}
+::: {style="display: none;"}
+```pyret
+data Musico:
+    # Um elemento do conjunto Musico tem o formato:
+    musico(
+        nome :: String,         # Nome do músico
+        genero :: String,       # Gênero musical do artista
+        gravadora :: String     # Nome da gravadora
+    )
+end
+
+# Exemplos de elemento do conjunto Musico
+rogerio :: Musico = musico("Rogério Águas", "Rock", "Som Livre")
+bruno :: Musico = musico("Bruninho Marte", "Pop", "Warner Music")
+gaga :: Musico = musico("Dona Gagá", "Pop", "Warner Music")
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun atualiza-gravadora(m :: Musico) -> Musico:
+    doc: "Dado um musico, modifica a gravadora para Universal Music caso a gravadora seja Som Livre."
+    ask:
+        # Se a gravadora do músico for Som Livre, atualiza para Universal Music
+        | string-equal(m.gravadora, "Som Livre") then: musico(m.nome, m.genero, "Universal Music")
+        # Se não, deixa o músico m sem alterações
+        | otherwise: m
+    end
+where:
+    atualiza-gravadora(rogerio) is musico("Rogério Águas", "Rock", "Universal Music")
+    atualiza-gravadora(bruno) is musico("Bruninho Marte", "Pop", "Warner Music")
+end
+```
+:::
+
+## Exercícios
+
+::: {.pyret-live .codigo-m .botao-acima data-height="430"}
+::: {style="display: none;"}
+```pyret
+data Musico:
+    # Um elemento do conjunto Musico tem o formato:
+    musico(
+        nome :: String,         # Nome do músico
+        genero :: String,       # Gênero musical do artista
+        gravadora :: String     # Nome da gravadora
+    )
+end
+
+# Exemplos de elemento do conjunto Musico
+rogerio :: Musico = musico("Rogério Águas", "Rock", "Som Livre")
+bruno :: Musico = musico("Bruninho Marte", "Pop", "Warner Music")
+gaga :: Musico = musico("Dona Gagá", "Pop", "Warner Music")
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun atualiza-gravadora2(m :: Musico, gravadora-antiga :: String, gravadora-nova :: String) -> Musico:
+    doc: "Dado um musico, a gravadora que está fechando e o nome da gravadora nova, atualiza a gravadora do musico caso ele esteja na gravadora antiga. Caso contrário, não faz alterações."
+    ask:
+        # Se a gravadora do músico for gravadora-antiga, atualiza para gravadora-nova
+        | (m.gravadora == gravadora-antiga) then:
+            musico(m.nome, m.genero, gravadora-nova)
+        # Se não, deixa o músico m sem alterações
+        | otherwise: m
+    end
+end
+```
+:::
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::

@@ -11,7 +11,7 @@ import Lists from './pages/Lists';
 import Topics from './pages/Topics';
 import Learning from './pages/Learning';
 import DataTypes from './pages/DataTypes';
-import TurmaC from './pages/TurmaC';
+import TurmaB from './pages/TurmaB';
 
 function App() {
   return (
@@ -28,7 +28,7 @@ function App() {
           <Route path="/labs/:semesterId/:labId" element={<LabPage />} />
           <Route path="/exercises" element={<Lists />} />
           <Route path="/exercises/:id" element={<ExercisePage />} />
-          <Route path="/turma-c" element={<TurmaC />} />
+          <Route path="/turma-b" element={<TurmaB />} />
         </Routes>
 
       </Layout>

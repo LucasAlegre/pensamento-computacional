@@ -1,0 +1,1220 @@
+---
+title: "Pensamento Computacional<br>INF05008"
+pagetitle: "Aula 07 – Recursão, Indução e Listas"
+subtitle: "Aula 07 – Recursão, Indução e Listas"
+author: "Lucas Nunes Alegre"
+institute: |
+  Universidade Federal do Rio Grande do Sul  <br>
+  Instituto de Informática <br> Departamento de Informática Teórica
+  <br><br><br>
+  <span style="display:inline-block; max-width:50%; font-size:0.5em; color: #757575;">Slides parcialmente baseados no material da Profa. Leila Ribeiro.</span>
+date: ""
+lang: pt-BR
+
+format:
+  revealjs:
+    theme: [default, metropolis.scss, pensamento.scss]
+    slide-number: true
+    progress: true
+    transition: fade
+    width: 1024
+    height: 768
+    margin: 0.1
+    html-math-method: katex
+    title-slide-attributes:
+      data-background-color: "#ffffff"
+    center: false
+    highlight-style: github
+    syntax-definitions:
+      - pyret.xml
+    fig-align: center
+    embed-resources: false
+    preview-links: true
+    include-in-header:
+      - pyret-highlight.html
+      - pyret-live.html
+    resources:
+      - pyret-mode.js
+    chalkboard:
+      theme: whiteboard
+      boardmarker-width: 5
+      buttons: false
+---
+
+# Recursão
+
+## Tipos de Dados
+
+- Nesta disciplina, já vimos/veremos alguns [tipos de dados]{.azul}:
+  - Básicos
+    - Números
+    - Strings
+    - Booleanos
+    - Imagens
+  - Estruturados (Próximas aulas)
+
+::: {.fragment .quadro}
+[P.]{.azul} Como definir um [conjunto infinito]{.vermelho} sem usar outro conjunto infinito como base?
+:::
+
+## Conjuntos Infinitos
+
+- Conjuntos definidos por [enumeração]{.azul} são finitos.
+  - Exemplo: Semáforo = {"verde", "vermelho", "amarelo"}
+
+. . .
+
+- Conjuntos definidos através de produto cartesiano ou união serão infinitos se um dos componentes for infinito (e, no produto, nenhum for vazio).
+
+::: {.fragment .quadro}
+[P.]{.azul} Como definir um [conjunto infinito]{.vermelho} sem usar outro conjunto infinito como base?
+:::
+
+## Infinito
+
+[Infinito]{.azul} é o conceito de algo [ilimitado]{.azul}, [sem fim]{.azul}, [sem fronteiras]{.azul}.
+
+O símbolo do infinito foi inventado pelo matemático inglês John Wallis em 1655.
+
+![](images/aula07/simbolo-infinito.png){.nostretch fig-align="center" fig-alt="Símbolo do infinito." width=190px}
+
+::: {.fragment}
+Podemos pensar em 3 tipos de infinito:
+
+- [Matemático:]{.azul} Por exemplo, número de pontos em uma reta, números naturais, ...
+
+- [Físico:]{.azul} Infinitos de espaço, tempo, dimensões (tamanho do Universo), ...
+
+- [Metafísico:]{.azul} O Absoluto (Deus, entidade suprema) é infinito? Outros seres podem ser infinitos?
+:::
+
+## Infinito Matemático
+
+[Grécia Antiga:]{.azul}
+
+- [Platão]{.azul} e [Aristóteles]{.azul} rejeitavam o ["infinito real"]{.azul} (de espaço ou tempo), mas aceitavam o ["infinito potencial"]{.azul} (por exemplo, ser possível contar sem fim).
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 90px;"}
+![](images/aula07/simbolo-infinito.png){.nostretch fig-alt="Símbolo do infinito." width=230px}
+
+![](images/aula07/platao-aristoteles.jpg){.nostretch fig-alt="Platão e Aristóteles conversando, detalhe da pintura A Escola de Atenas." height=380px}
+:::
+
+## Infinito Matemático
+
+:::: {.columns}
+::: {.column width="63%"}
+[Século XVII:]{.azul}
+
+- [Newton]{.azul} e [Leibniz]{.azul} descobrem os números infinitamente pequenos (infinitesimais), que dão origem ao [cálculo]{.azul}. Foram muito criticados na época.
+
+- [Galileu]{.azul} expressa um suposto [paradoxo]{.azul} sobre conjuntos:
+  - Um conjunto infinito pode conter um subconjunto infinito, e os dois terem o [mesmo tamanho]{.vermelho}!
+  - [Exemplo:]{.azul} O conjunto dos números naturais tem o mesmo tamanho que o conjunto dos números pares.
+:::
+::: {.column width="37%"}
+![](images/aula07/newton-leibniz.jpg){.nostretch fig-align="center" fig-alt="Retratos de Isaac Newton e Gottfried Leibniz." width=290px}
+
+![](images/aula07/galileu.jpg){.nostretch fig-align="center" fig-alt="Retrato de Galileu Galilei." width=290px}
+:::
+::::
+
+## Infinitos Matemáticos
+
+[1873:]{.azul}
+
+- [Georg Cantor]{.azul} mostra que nem todos os infinitos são iguais.
+
+- O tamanho de ["conjuntos contáveis"]{.azul} (números naturais) é menor que o de ["conjuntos incontáveis"]{.azul} (números reais).
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 60px;"}
+![](images/aula07/infinito-naturais-menor-reais.png){.nostretch fig-alt="O infinito dos naturais é menor que o infinito dos reais." width=490px}
+
+![](images/aula07/cantor.jpg){.nostretch fig-alt="Retrato de Georg Cantor." height=330px}
+:::
+
+## Infinitos Matemáticos
+
+- Existem muitos infinitos, mas alguns são mais tratáveis que outros.
+
+![](images/aula07/infinito-naturais-menor-reais.png){.nostretch fig-align="center" fig-alt="O infinito dos naturais é menor que o infinito dos reais." width=400px}
+
+[P.]{.azul} Por que queremos tratar infinitos?
+
+- Para construir modelos da realidade, que potencialmente é composta de conjuntos infinitos
+
+- Para analisar modelos da realidade
+
+- Para construir e analisar novas realidades
+
+## Como definir conjuntos infinitos?
+
+Queremos definir um [conjunto infinito]{.azul}:
+
+- De maneira finita;
+
+- Sem usar outro conjunto infinito na definição;
+
+- De forma a ser possível verificar propriedades dos elementos deste conjunto.
+
+## Conjunto dos Naturais
+
+- Considere a seguinte tentativa de definição dos números naturais:
+
+$$\mathbb{N} = \{0, 1, 2, 3, \ldots\}$$
+
+::: {style="text-align: center;"}
+[Não é uma definição precisa!]{.vermelho}
+:::
+
+<br>
+
+[P.]{.azul} Como definir estes conjuntos de forma precisa?
+
+## Indução e Recursão
+
+![](images/aula07/moeda-inducao-recursao.jpg){.nostretch fig-align="center" fig-alt="Duas moedas de um real sobrepostas: em uma está escrito INDUÇÃO, na outra RECURSÃO." width=640px}
+
+## Recursão
+
+Uma definição recursiva [define algo em termos de si próprio]{.azul}.
+
+<br>
+
+Uma [definição recursiva]{.azul} tem [3 partes]{.azul}:
+
+1. [Base]{.vermelho .forte}
+
+2. [Passo]{.verde .forte}
+
+3. [Cláusula de exclusão]{.azul .forte}
+
+## Conjunto Naturais
+
+O conjunto dos [números naturais]{.azul} pode ser definido pelas 3 regras a seguir:
+
+::: {.quadro}
+[R1.]{.azul} $0 \in \mathbb{N}$ [(caso base)]{.vermelho .forte .italico}
+
+[R2.]{.azul} Se $n \in \mathbb{N}$, o sucessor de $n$ pertence a $\mathbb{N}$ [(passo)]{.verde .forte .italico}
+
+[R3.]{.azul} Somente elementos obtidos a partir das regras R1 e R2 pertencem a $\mathbb{N}$ [(exclusão)]{.azul .forte .italico}
+:::
+
+## Conjunto Naturais
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 780 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conjunto dos naturais: elementos gerados pelas regras R1 e R2 dentro da elipse; 2.1, A e -4 ficam fora, pela regra R3">
+<defs><marker id="cj-nat-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="funcao" cx="190" cy="250" rx="185" ry="245"/>
+<text class="var" x="95" y="95" font-size="34">ℕ</text>
+<text class="valor" x="190" y="445">0</text>
+<text class="valor" x="190" y="366">1</text>
+<text class="valor" x="190" y="287">2</text>
+<text class="valor" x="190" y="208">3</text>
+<text class="valor" x="190" y="129">...</text>
+<polyline class="seta" points="190,429 190,385" marker-end="url(#cj-nat-1)"/>
+<polyline class="seta" points="190,350 190,306" marker-end="url(#cj-nat-1)"/>
+<polyline class="seta" points="190,271 190,227" marker-end="url(#cj-nat-1)"/>
+<polyline class="seta" points="190,192 190,148" marker-end="url(#cj-nat-1)"/>
+<polyline class="seta" points="420,445 210,445" marker-end="url(#cj-nat-1)"/>
+<polyline class="seta" points="420,366 208,366" marker-end="url(#cj-nat-1)"/>
+<text class="nota forte italico" x="432" y="445" style="text-anchor: start">Regra R1 (caso base)</text>
+<text class="var forte italico" x="432" y="366" style="text-anchor: start">Regra R2 (passo)</text>
+<text class="valor forte italico" x="530" y="130" style="text-anchor: start">Regra R3 (exclusão)</text>
+<text class="valor" x="475" y="80">2.1</text>
+<text class="valor" x="435" y="145">A</text>
+<text class="valor" x="490" y="190">-4</text>
+</svg>
+```
+
+## Conjunto Naturais
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 780 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conjunto dos naturais: elementos gerados pelas regras R1 e R2 dentro da elipse; 2.1, A e -4 ficam fora, pela regra R3">
+<defs><marker id="cj-nat-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="funcao" cx="190" cy="250" rx="185" ry="245"/>
+<text class="var" x="95" y="95" font-size="34">ℕ</text>
+<text class="valor" x="190" y="445">0</text>
+<text class="valor" x="190" y="366">s(0)</text>
+<text class="valor" x="190" y="287">s(s(0))</text>
+<text class="valor" x="190" y="208">s(s(s(0)))</text>
+<text class="valor" x="190" y="129">...</text>
+<polyline class="seta" points="190,429 190,385" marker-end="url(#cj-nat-2)"/>
+<polyline class="seta" points="190,350 190,306" marker-end="url(#cj-nat-2)"/>
+<polyline class="seta" points="190,271 190,227" marker-end="url(#cj-nat-2)"/>
+<polyline class="seta" points="190,192 190,148" marker-end="url(#cj-nat-2)"/>
+<polyline class="seta" points="420,445 210,445" marker-end="url(#cj-nat-2)"/>
+<polyline class="seta" points="420,366 222,366" marker-end="url(#cj-nat-2)"/>
+<text class="nota forte italico" x="432" y="445" style="text-anchor: start">Regra R1 (caso base)</text>
+<text class="var forte italico" x="432" y="366" style="text-anchor: start">Regra R2 (passo)</text>
+<text class="valor forte italico" x="530" y="130" style="text-anchor: start">Regra R3 (exclusão)</text>
+<text class="valor" x="475" y="80">2.1</text>
+<text class="valor" x="435" y="145">A</text>
+<text class="valor" x="490" y="190">-4</text>
+</svg>
+```
+
+## Definição Recursiva
+
+::: {.incremental}
+- Permite descrever [conjuntos infinitos]{.azul}
+
+- Constrói conjuntos estruturados:
+  - Existe sempre pelo menos um elemento [(base)]{.vermelho}
+  - Existe uma relação de ordem (parcial) entre os elementos do conjunto ([passo]{.verde})
+
+- Além disso, ela pode ser usada para:
+  - [Provar propriedades]{.azul} usando [provas por indução]{.forte}
+  - [Manipular dados de tamanho arbitrário]{.azul} usando [programas recursivos]{.forte}
+:::
+
+# Listas
+
+## Listas {.hide-header}
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 14px;"}
+![](images/aula07/lista-compras.jpg){.nostretch fig-alt="Lista de compras escrita à mão." height=310px}
+
+![](images/aula07/lista-musicas.jpg){.nostretch fig-alt="Lista de músicas em um aplicativo de streaming." height=310px}
+
+![](images/aula07/feed-rede-social.jpg){.nostretch fig-alt="Feed de uma rede social no celular, com uma lista de postagens." height=310px}
+:::
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 14px;"}
+![](images/aula07/carrinho-compras.jpg){.nostretch fig-alt="Carrinho de uma loja virtual, com a lista de produtos escolhidos." height=290px}
+
+![](images/aula07/lista-contatos.jpg){.nostretch fig-alt="Lista de contatos no celular." height=290px}
+
+![](images/aula07/cardapio.jpg){.nostretch fig-alt="Cardápio de um café escrito em um quadro na calçada." height=290px}
+:::
+
+## Lista
+
+::: {.incremental}
+- Uma lista é uma [estrutura fundamental na computação]{.azul} usada para agrupar elementos.
+
+- Possui [tamanho indeterminado]{.vermelho};
+
+- Não se pode acessar qualquer elemento diretamente;
+  - [É necessário percorrer a partir do primeiro elemento]{.vermelho}.
+
+- [Ordem:]{.azul} Os elementos [têm ordem definida]{.vermelho} (primeiro, segundo, último).
+
+- [Tipagem Homogênea:]{.azul} Todos os elementos de uma mesma lista são do [mesmo tipo]{.vermelho}.
+
+- [Dado Anônimo:]{.azul} A lista em si não diz "o que" ela representa (ex: idades? preços?). Você, como programador(a), é quem dá o [contexto]{.vermelho}.
+:::
+
+## Definindo uma Lista
+
+::: {.incremental}
+- Uma lista é um tipo de dado [recursivo]{.azul}
+
+- Como visto anteriormente, toda definição recursiva necessita de um [caso base e um passo indutivo]{.azul}
+:::
+
+::: {.fragment}
+[P.]{.azul} Qual o [caso base]{.vermelho} de uma lista?
+:::
+
+::: {.incremental}
+- [A lista vazia]{.azul}
+:::
+
+::: {.fragment}
+[P.]{.azul} Como [criamos uma lista a partir de uma lista vazia]{.vermelho}?
+:::
+
+::: {.incremental}
+- [Inserindo um elemento na lista vazia]{.azul}
+:::
+
+::: {.fragment}
+[P.]{.azul} Como [criamos novas listas a partir de uma lista]{.vermelho}?
+:::
+
+::: {.incremental}
+- [Inserindo (ou removendo) elementos]{.azul}
+:::
+
+## Definindo uma Lista
+
+- Vamos tentar definir uma [Lista de Números]{.azul}!
+
+:::: {.r-stack}
+::: {.fragment .fade-out fragment-index="2" style="width: 100%; margin: 0;"}
+```pyret
+data NumList:
+    |
+
+end
+```
+:::
+::: {.fragment fragment-index="2" style="width: 100%; margin: 0;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+
+end
+```
+:::
+::::
+
+::: {.fragment fragment-index="1"}
+- Primeiro, precisamos de um [caso base]{.azul}, a [lista vazia]{.azul}
+  - Vamos chamá-la de `nl-empty`{.pyret}
+:::
+
+::: {.fragment fragment-index="2"}
+- Poderíamos escolher outro nome, e.g., [vazia]{.italico}
+:::
+
+## Definindo uma Lista
+
+- Vamos tentar definir uma [Lista de Números]{.azul}!
+
+:::: {.r-stack .codigo-m}
+::: {.fragment .fade-out fragment-index="1" style="width: 100%; margin: 0;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+
+
+end
+```
+:::
+::: {.fragment .fade-in-then-out fragment-index="1" style="width: 100%; margin: 0;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: _____, rest :: ______)
+    # first é o primeiro número da lista, rest é o restante da lista
+end
+```
+:::
+::: {.fragment fragment-index="2" style="width: 100%; margin: 0;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+    # first é o primeiro número da lista, rest é o restante da lista
+end
+```
+:::
+::::
+
+- Agora, precisamos definir como construímos uma lista a partir de uma lista existente
+
+- Podemos "linkar" um elemento a uma lista, inserindo no início da lista
+
+::: {.fragment fragment-index="1"}
+- Qual o tipo de `first`{.pyret}? [[Number]{.roxo}]{.fragment fragment-index="2"}
+
+- Qual o tipo de `rest`{.pyret}? [[NumList]{.roxo}]{.fragment fragment-index="2"}
+:::
+
+## Definindo uma Lista
+
+- [Temos uma definição recursiva!]{.azul}
+
+::: {.codigo-m}
+```{.pyret code-line-numbers="1,3"}
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+    # first é o primeiro número da lista, rest é o restante da lista
+end
+```
+:::
+
+::: {.fragment}
+[Exemplos:]{.azul}
+
+```pyret
+nl-empty
+nl-link(3, nl-empty)
+nl-link(7, nl-link(3, nl-empty))
+nl-link(2, nl-link(7, nl-link(3, nl-empty)))
+```
+:::
+
+## Definindo uma Lista
+
+[Exemplo:]{.azul}
+
+::: {.codigo-m}
+```pyret
+nl-link(1,
+  nl-link(2,
+    nl-link(3,
+      nl-link(4,
+        nl-link(5,
+          nl-link(6,
+            nl-link(7,
+              nl-link(8,
+                nl-empty))))))))
+```
+:::
+
+::: {.incremental}
+- Acima, o argumento [rest]{.italico} é sempre uma [NumList]{.roxo} [válida]{.verde}.
+
+- Definições de dados que contêm campos do próprio tipo são chamadas de [dados recursivos]{.azul .italico}.
+
+- Definições de dados recursivos são poderosas porque nos permitem criar dados de [tamanho arbitrário]{.vermelho .italico}.
+:::
+
+## Conjunto [NumList]{.roxo}
+
+::: {.codigo-m}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+    # first é o primeiro número da lista, rest é o restante da lista
+end
+```
+:::
+
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Conjunto NumList: elipse com exemplos de listas, da vazia até a de três números, e reticências">
+<defs><marker id="cj-numlist" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<ellipse class="funcao" cx="400" cy="165" rx="392" ry="160"/>
+<text class="mono" x="400" y="40">...</text>
+<text class="mono" x="540" y="80">nl-empty</text>
+<text class="mono" x="250" y="112">nl-link(3, nl-empty)</text>
+<text class="mono" x="470" y="180">nl-link(7, nl-link(3, nl-empty))</text>
+<text class="mono" x="395" y="250">nl-link(2, nl-link(7, nl-link(3, nl-empty)))</text>
+</svg>
+```
+
+## Conjunto Naturais
+
+O conjunto dos [números naturais]{.azul} pode ser definido pelas 3 regras a seguir:
+
+::: {.quadro}
+[R1.]{.azul} $0 \in \mathbb{N}$ [(caso base)]{.vermelho .forte .italico}
+
+[R2.]{.azul} Se $n \in \mathbb{N}$, o sucessor de $n$ pertence a $\mathbb{N}$ [(passo)]{.verde .forte .italico}
+
+[R3.]{.azul} Somente elementos obtidos a partir das regras R1 e R2 pertencem a $\mathbb{N}$ [(exclusão)]{.azul .forte .italico}
+:::
+
+## Conjunto [NumList]{.roxo}
+
+O conjunto das Listas de Números pode ser definido pelas 3 regras a seguir:
+
+::: {.quadro}
+[R1.]{.azul} `nl-empty`{.pyret} $\in$ [NumList]{.roxo} [(caso base)]{.vermelho .forte .italico}
+
+[R2.]{.azul} Se $n \in$ [Number]{.roxo} e $l \in$ [NumList]{.roxo}, então `nl-link(n, l)`{.pyret} $\in$ [NumList]{.roxo} [(passo)]{.verde .forte .italico}
+
+[R3.]{.azul} Somente elementos obtidos a partir das regras R1 e R2 pertencem a [NumList]{.roxo} [(exclusão)]{.azul .forte .italico}
+:::
+
+::: {.codigo-m}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+    # first é o primeiro número da lista, rest é o restante da lista
+end
+```
+:::
+
+## Prova por Indução
+
+> [Teorema.]{.label-thm} Qualquer lista de números criada estritamente pelas regras `nl-empty`{.pyret} e `nl-link`{.pyret} tem um [tamanho finito]{.vermelho}.
+
+::: {.fragment}
+[Hipótese de Indução.]{.azul .forte}
+Vamos assumir que temos uma [lista $l$]{.verde} cujo [tamanho]{.azul} é [finito $k \in \mathbb{N}$]{.azul}.
+:::
+
+::: {.fragment}
+[Caso Base.]{.vermelho .forte} A lista `nl-empty`{.pyret} tem tamanho [$k = 0$]{.azul}, e [portanto]{.vermelho} é finita.
+:::
+
+::: {.fragment}
+[Passo de Indução.]{.verde .forte}
+:::
+
+## Prova por Indução
+
+[Passo de Indução.]{.verde .forte} Vamos assumir que temos uma [lista $l$]{.verde} cujo [tamanho]{.azul} é [finito $k \in \mathbb{N}$]{.azul}.
+
+::: {.fragment}
+A partir dessa lista, se adicionarmos um [novo número $c$]{.vermelho} através de `nl-link`{.pyret}, ela pode se tornar infinita de repente?
+:::
+
+::: {.fragment}
+- Temos que $\mathit{tamanho}(l) = k$
+:::
+
+::: {.fragment}
+- Se gerarmos uma nova lista adicionando $c$ à lista $l$ seu tamanho será:
+:::
+
+::: {.fragment}
+$$\mathit{tamanho}(\text{nl-link}(c,\, l)) = 1 + \mathit{tamanho}(l) = 1 + k$$
+:::
+
+::: {.fragment}
+- $1 + k$ [também é finito]{.azul}. Logo, [toda lista sempre tem um tamanho que é um número natural]{.forte}.
+:::
+
+# Mas como podemos construir um algoritmo para calcular o tamanho de uma lista?
+
+# Funções para Processar Dados Recursivos
+
+## Problema
+
+::: {.problema data-nome="Encontrar o Número 7"}
+[Dada uma lista de números, indicar se o número 7 está presente na lista.]{.objetivo}
+
+[Uma lista de números ([NumList]{.roxo}).]{.entrada}
+
+[[true]{.italico} caso o número 7 esteja na lista, [false]{.italico} caso contrário.]{.saida}
+:::
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div><span class="verde">nl</span> <span class="roxo">:: NumList</span></div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">contem-7</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Boolean</div>
+</div>
+```
+
+## Restrições
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div><span class="verde">nl</span> <span class="roxo">:: NumList</span></div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">contem-7</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Boolean</div>
+</div>
+```
+
+- As operações básicas que se pode realizar são:
+
+|  |  |
+|:-----------------------------------|:-------------|
+| Olhar o primeiro elemento da lista | `first`{.pyret} |
+| Retirar o primeiro elemento da lista | `rest`{.pyret} |
+| Verificar se um número é igual a 7 | `== 7`{.pyret} |
+| Condicionais | `if:`{.pyret} |
+
+## Contem 7
+
+:::: {.columns .codigo-p}
+::: {.column width="37%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 470 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função contem-7 aberta: recebe nl :: NumList e devolve Boolean. Interior ainda vazio.">
+<defs><marker id="c7-vazia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="12" y="90" width="446" height="430" rx="18"/><rect class="aba" x="2" y="70" width="118" height="40" rx="6"/><text class="aba-nome" x="61" y="90">contem-7</text>
+<text x="235.0" y="20"><tspan class="var">nl</tspan><tspan class="tipo"> :: NumList</tspan></text>
+<text class="tipo" x="235.0" y="582">Boolean</text>
+<polyline class="seta" points="235,36 235,150" marker-end="url(#c7-vazia)"/>
+<polyline class="seta" points="235,470 235,566" marker-end="url(#c7-vazia)"/>
+</svg>
+```
+:::
+::: {.column width="63%"}
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+end
+```
+:::
+::::
+
+## Contem 7
+
+:::: {.columns .codigo-p}
+::: {.column width="37%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 470 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função contem-7 aberta: recebe nl :: NumList e devolve Boolean. Se o primeiro elemento de nl é 7, true; caso contrário, em aberto.">
+<defs><marker id="c7-dois-ramos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="12" y="90" width="446" height="430" rx="18"/><rect class="aba" x="2" y="70" width="118" height="40" rx="6"/><text class="aba-nome" x="61" y="90">contem-7</text>
+<text x="235.0" y="20"><tspan class="var">nl</tspan><tspan class="tipo"> :: NumList</tspan></text>
+<text class="tipo" x="235.0" y="582">Boolean</text>
+<rect class="ramo" x="166" y="130" width="138" height="360" rx="6"/>
+<rect class="cond" x="166" y="130" width="138" height="84" rx="6"/><text class="cond-nome" x="235" y="148">o primeiro</text><text class="cond-nome" x="235" y="172">elemento</text><text class="cond-nome" x="235" y="196">de nl é 7?</text>
+<text class="valor" x="235.0" y="285">true</text>
+<polyline class="seta" points="235,302 235,488" marker-end="url(#c7-dois-ramos)"/>
+<rect class="ramo" x="308" y="130" width="138" height="360" rx="6"/>
+<rect class="cond" x="308" y="130" width="138" height="84" rx="6"/><text class="cond-nome" x="377" y="160">caso</text><text class="cond-nome" x="377" y="184">contrário</text>
+<polyline class="seta" points="235,36 235,129" marker-end="url(#c7-dois-ramos)"/>
+<polyline class="seta" points="235,490 235,566" marker-end="url(#c7-dois-ramos)"/>
+</svg>
+```
+:::
+::: {.column width="63%"}
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+
+  # Se o primeiro número da lista for 7, então retorna true
+  if nl.first == 7:
+    true
+  else:
+    ???
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+end
+```
+
+::: {.fragment style="text-align: center;"}
+[O primeiro do resto da lista é 7?]{.azul}
+:::
+:::
+::::
+
+## Contem 7
+
+::::: {.columns .codigo-pp}
+::: {.column width="37%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 470 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função contem-7 aberta: recebe nl :: NumList e devolve Boolean. Se o primeiro elemento de nl é 7, true; caso contrário, aplica rest a nl e passa nl.rest adiante.">
+<defs><marker id="c7-rest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="12" y="90" width="446" height="430" rx="18"/><rect class="aba" x="2" y="70" width="118" height="40" rx="6"/><text class="aba-nome" x="61" y="90">contem-7</text>
+<text x="235.0" y="20"><tspan class="var">nl</tspan><tspan class="tipo"> :: NumList</tspan></text>
+<text class="tipo" x="235.0" y="582">Boolean</text>
+<rect class="ramo" x="166" y="130" width="138" height="360" rx="6"/>
+<rect class="cond" x="166" y="130" width="138" height="84" rx="6"/><text class="cond-nome" x="235" y="148">o primeiro</text><text class="cond-nome" x="235" y="172">elemento</text><text class="cond-nome" x="235" y="196">de nl é 7?</text>
+<text class="valor" x="235.0" y="285">true</text>
+<polyline class="seta" points="235,302 235,488" marker-end="url(#c7-rest)"/>
+<rect class="ramo" x="308" y="130" width="138" height="360" rx="6"/>
+<rect class="cond" x="308" y="130" width="138" height="84" rx="6"/><text class="cond-nome" x="377" y="160">caso</text><text class="cond-nome" x="377" y="184">contrário</text>
+<text class="var" x="377.0" y="238">nl</text>
+<polyline class="seta" points="377,250 377,276" marker-end="url(#c7-rest)"/>
+<rect class="op" x="327" y="277" width="100" height="42" rx="6"/><text class="op-nome" x="377" y="298">rest</text>
+<text class="var" x="345.0" y="344">nl.rest</text>
+<polyline class="seta" points="399,320 399,366" marker-end="url(#c7-rest)"/>
+<rect class="op" x="318" y="367" width="118" height="42" rx="6"/><text class="op-nome" x="377" y="388">???</text>
+<polyline class="seta" points="377,410 377,488" marker-end="url(#c7-rest)"/>
+<polyline class="seta" points="235,36 235,129" marker-end="url(#c7-rest)"/>
+<polyline class="seta" points="235,490 235,566" marker-end="url(#c7-rest)"/>
+</svg>
+```
+:::
+:::: {.column width="63%"}
+::::: {.r-stack style="align-items: start;"}
+::: {.fragment .fade-out fragment-index="1" style="width: 100%; margin: 0;"}
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+
+  # Se o primeiro número da lista for 7, então retorna true
+  if nl.first == 7:
+    true
+  # Se não, verificar se o resto da lista contém o número 7
+  else:
+    ???(nl.rest)
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+end
+```
+
+::: {style="text-align: center;"}
+`rest`{.pyret}: [remover primeiro número da lista]{.azul}
+:::
+:::
+::: {.fragment .fade-in-then-out fragment-index="1" style="width: 100%; margin: 0;"}
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+
+  # Se o primeiro número da lista for 7, então retorna true
+  if nl.first == 7:
+    true
+  # Se não, verificar se o resto da lista contém o número 7
+  else:
+    if nl.rest.first == 7:
+      true
+    else:
+      ...
+    end
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+end
+```
+
+::: {style="text-align: center;"}
+[O primeiro do resto da lista é 7?]{.azul}
+:::
+:::
+::: {.fragment fragment-index="2" style="width: 100%; margin: 0;"}
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+
+  # Se o primeiro número da lista for 7, então retorna true
+  if nl.first == 7:
+    true
+  # Se não, verificar se o resto da lista contém o número 7
+  else:
+    if nl.rest.first == 7:
+      true
+    else:
+      if nl.rest.rest.first == 7:
+        true
+      else:
+        ...
+      end
+    end
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+end
+```
+
+::: {style="text-align: center;"}
+[O primeiro do resto do resto da lista é 7?]{.azul}
+[Quando parar?]{.vermelho .forte .fragment fragment-index="3"}
+:::
+:::
+:::::
+::::
+:::::
+
+## Contem 7
+
+::::: {.columns .codigo-p}
+::: {.column width="37%"}
+```{=html}
+<svg class="diagrama-funcao" viewBox="0 0 470 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Função contem-7 aberta: recebe nl :: NumList e devolve Boolean. Se nl é vazia, false; se o primeiro elemento de nl é 7, true; caso contrário, aplica contem-7 ao resto de nl.">
+<defs><marker id="c7-completa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path class="ponta" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="funcao" x="12" y="90" width="446" height="430" rx="18"/><rect class="aba" x="2" y="70" width="118" height="40" rx="6"/><text class="aba-nome" x="61" y="90">contem-7</text>
+<text x="235.0" y="20"><tspan class="var">nl</tspan><tspan class="tipo"> :: NumList</tspan></text>
+<text class="tipo" x="235.0" y="582">Boolean</text>
+<rect class="ramo" x="24" y="130" width="138" height="360" rx="6"/>
+<rect class="cond" x="24" y="130" width="138" height="84" rx="6"/><text class="cond-nome" x="93" y="160">nl é</text><text class="cond-nome" x="93" y="184">vazia?</text>
+<text class="valor" x="93.0" y="285">false</text>
+<polyline class="seta" points="93,302 93,488" marker-end="url(#c7-completa)"/>
+<rect class="ramo" x="166" y="130" width="138" height="360" rx="6"/>
+<rect class="cond" x="166" y="130" width="138" height="84" rx="6"/><text class="cond-nome" x="235" y="148">o primeiro</text><text class="cond-nome" x="235" y="172">elemento</text><text class="cond-nome" x="235" y="196">de nl é 7?</text>
+<text class="valor" x="235.0" y="285">true</text>
+<polyline class="seta" points="235,302 235,488" marker-end="url(#c7-completa)"/>
+<rect class="ramo" x="308" y="130" width="138" height="360" rx="6"/>
+<rect class="cond" x="308" y="130" width="138" height="84" rx="6"/><text class="cond-nome" x="377" y="160">caso</text><text class="cond-nome" x="377" y="184">contrário</text>
+<text class="var" x="377.0" y="238">nl</text>
+<polyline class="seta" points="377,250 377,276" marker-end="url(#c7-completa)"/>
+<rect class="op" x="327" y="277" width="100" height="42" rx="6"/><text class="op-nome" x="377" y="298">rest</text>
+<text class="var" x="345.0" y="344">nl.rest</text>
+<polyline class="seta" points="399,320 399,366" marker-end="url(#c7-completa)"/>
+<g class="fragment fade-out" data-fragment-index="1">
+<rect class="op" x="318" y="367" width="118" height="42" rx="6"/><text class="op-nome" x="377" y="388">???</text>
+</g>
+<g class="fragment" data-fragment-index="1"><rect class="op" x="318" y="367" width="118" height="42" rx="6"/><text class="op-nome" x="377" y="388">contem-7</text></g>
+<polyline class="seta" points="377,410 377,488" marker-end="url(#c7-completa)"/>
+<polyline class="seta" points="235,36 235,129" marker-end="url(#c7-completa)"/>
+<polyline class="seta" points="235,490 235,566" marker-end="url(#c7-completa)"/>
+</svg>
+```
+:::
+:::: {.column width="63%"}
+::::: {.r-stack style="align-items: start;"}
+::: {.fragment .fade-out fragment-index="1" style="width: 100%; margin: 0;"}
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+  cases (NumList) nl:
+    # Se a lista for vazia, ela não contém o número 7
+    | nl-empty => false
+    # Se a lista não for vazia:
+    | nl-link(primeiro, resto) =>
+        # Se o primeiro número da lista for 7
+        if primeiro == 7:
+          true
+        # Se não, verificar se o resto da lista contém o 7
+        else:
+          ???(resto)
+        end
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+end
+```
+
+::: {style="text-align: center;"}
+[Parar o quê?]{.vermelho .forte}
+:::
+:::
+::: {.fragment fragment-index="1" style="width: 100%; margin: 0;"}
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+  cases (NumList) nl:
+    # Se a lista for vazia, ela não contém o número 7
+    | nl-empty => false
+    # Se a lista não for vazia:
+    | nl-link(primeiro, resto) =>
+        # Se o primeiro número da lista for 7
+        if primeiro == 7:
+          true
+        # Se não, verificar se o resto da lista contém o 7
+        else:
+          contem-7(resto)
+        end
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+end
+```
+:::
+:::::
+::::
+:::::
+
+## Contem 7
+
+::: {.pyret-live .codigo-p data-height="560"}
+::: {style="display: none;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+end
+```
+:::
+
+```{.pyret .code-overflow-wrap}
+fun contem-7(nl :: NumList) -> Boolean:
+  doc: "Dado uma lista de números, retorna true se ela contém o número 7, e false caso contrário."
+  cases (NumList) nl:
+    # Se a lista for vazia, ela não contém o número 7
+    | nl-empty => false
+    # Se a lista não for vazia:
+    | nl-link(primeiro, resto) =>
+        # Se o primeiro número da lista for 7, então retorna true
+        if primeiro == 7:
+            true
+        # Se não, verificar se o resto da lista contém o número 7
+        else:
+            contem-7(resto)
+        end
+  end
+where:
+  contem-7(nl-empty) is false
+  contem-7(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is false
+  contem-7(nl-link(1, nl-link(7, nl-empty))) is true
+end
+```
+:::
+
+## Expressão `cases`{.pyret}
+
+- Listas são um tipo de dados com mais de uma variante (empty, e link).
+
+- Em [Pyret]{.azul} (e outras linguagens funcionais), há um tipo de expressão condicional especial para tratar cada variante: o `cases`{.pyret}
+
+## Expressão `cases`{.pyret}
+
+Em Pyret, distinguimos as variantes de um dado condicional com a expressão `cases`{.pyret}:
+
+```pyret
+cases (Tipo) e:
+  | variante-1(x, y) => <expressão>
+  | ...
+  | variante-n(x, y, z) => <expressão>
+end
+```
+
+- [e]{.verde} é uma expressão que avalia para um valor do tipo [Tipo]{.roxo}
+
+- Primeiro, [e]{.verde} é avaliado e é checado se [e]{.verde} é do tipo [Tipo]{.roxo}. Se não for, [erro de execução]{.vermelho}.
+
+- Se é do [Tipo]{.roxo}, checa qual variante, e retorna a expressão à direita do `=>`{.pyret} correspondente.
+
+## Expressão `cases`{.pyret}
+
+Em Pyret, distinguimos as variantes de um dado condicional com a expressão `cases`{.pyret}:
+
+```pyret
+cases (NumList) nl:
+  | nl-empty => <expressão>
+  | nl-link(f, r) => <expressão>
+end
+```
+
+- [nl]{.verde} é uma expressão que avalia para um valor do tipo [NumList]{.roxo}
+
+- `f`{.pyret} e `r`{.pyret} são nomes dados para os atributos `first`{.pyret} e `rest`{.pyret}
+
+- O lado direito de todo "`=>`{.pyret}" é uma expressão
+
+## Dado vs. Programa
+
+:::: {.columns .codigo-m}
+::: {.column width="44%"}
+```pyret
+data NumList:
+  | nl-empty
+
+  | nl-link(
+      first :: Number,
+      rest :: NumList)
+end
+```
+:::
+::: {.column width="56%"}
+```pyret
+cases (NumList) nl:
+  | nl-empty => <expressão>
+
+  | nl-link(f, r) => <expressão>
+
+
+end
+```
+:::
+::::
+
+## Execução
+
+Vamos simular a chamada:
+
+```pyret
+contem-7(nl-link(2, nl-link(3, nl-link(7, nl-empty))))
+```
+
+::: {.pyret-live .codigo-m data-height="430"}
+::: {style="display: none;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+end
+```
+:::
+
+```pyret
+fun contem-7(nl :: NumList) -> Boolean:
+  cases (NumList) nl:
+    # Se a lista for vazia, ela não contém o número 7
+    | nl-empty => false
+    # Se a lista não for vazia:
+    | nl-link(primeiro, resto) =>
+        # Se o primeiro número da lista for 7, então retorna true
+        if primeiro == 7:
+            true
+        # Se não, verificar se o resto da lista contém o número 7
+        else:
+            contem-7(resto)
+        end
+  end
+end
+```
+
+::: {style="display: none;"}
+```pyret
+contem-7(nl-link(2, nl-link(3, nl-link(7, nl-empty))))
+```
+:::
+:::
+
+## Problema
+
+::: {.problema data-nome="tamanho"}
+[Dada uma lista de números, retornar o seu tamanho.]{.objetivo}
+
+[Uma lista de números ([NumList]{.roxo}).]{.entrada}
+
+[O tamanho da lista, um número.]{.saida}
+:::
+
+```{=html}
+<div class="funcao-caixa-preta">
+  <div><span class="verde">nl</span> <span class="roxo">:: NumList</span></div>
+  <div class="seta">&#129123;</div>
+  <div class="caixa-funcao">tamanho</div>
+  <div class="seta">&#129123;</div>
+  <div class="roxo">Number</div>
+</div>
+```
+
+## Tamanho
+
+::: {.pyret-live .codigo-m data-height="430"}
+::: {style="display: none;"}
+```pyret
+data NumList:
+    | nl-empty  # lista vazia
+    | nl-link(first :: Number, rest :: NumList)
+end
+```
+:::
+
+```pyret
+fun tamanho(nl :: NumList) -> Number:
+  doc: "Dado uma lista de números, retorna seu tamanho."
+  cases (NumList) nl:
+    # Se a lista for vazia, ela tem tamanho 0
+    | nl-empty => 0
+    # Se a lista não for vazia:
+    | nl-link(primeiro, resto) => 1 + tamanho(resto)
+  end
+where:
+  tamanho(nl-empty) is 0
+  tamanho(nl-link(1, nl-link(2, nl-link(3, nl-empty)))) is 3
+  tamanho(nl-link(1, nl-link(7, nl-empty))) is 2
+end
+```
+:::
+
+## Recursão
+
+::: {.incremental}
+- Uma forma abstrata de construir soluções baseada em [decomposição]{.vermelho}
+
+- Ideia é [decompor (quebrar)]{.vermelho} um problema grande em problemas menores do mesmo tipo do problema original
+
+- Então montar a solução através da [combinação]{.vermelho} das soluções dos problemas menores [(composição)]{.vermelho}
+
+- Consideramos o [caso base (fim)]{.vermelho} e o [passo]{.verde}, [assumindo que o problema está resolvido para os problemas menores]{.azul .forte}, e pensando como [combinar]{.azul .forte} essas soluções para construir a solução do problema original.
+:::
+
+## Modelo da solução
+
+::: {.modelo-recursivo}
+::: {.trivial}
+se [problema trivial?]{.cond} [solução do problema trivial]{.res}
+:::
+
+::: {.dificil}
+se [problema difícil?]{.cond}
+
+[gerar problema menor 1]{.sub} [![](images/aula07/varinha-magica.png){.nostretch fig-alt="Varinha mágica: assumimos que o problema menor já está resolvido." height=28px} solução do problema menor 1]{.sol}
+
+[…]{.sub} […]{.sol}
+
+[gerar problema menor n]{.sub} [![](images/aula07/varinha-magica.png){.nostretch fig-alt="Varinha mágica: assumimos que o problema menor já está resolvido." height=28px} solução do problema menor n]{.sol}
+
+[combinar soluções]{.comb}
+:::
+:::
+
+::: {.quadro}
+Os subproblemas são instâncias menores do problema original
+:::
+
+## Template para Recursão de Listas
+
+```pyret
+fun num-list-fun(nl :: NumList) -> ???:
+  cases (NumList) nl:
+    | nl-empty => ...
+
+    | nl-link(first, rest) =>
+      ... first ...
+      ... num-list-fun(rest) ...
+  end
+end
+```
+
+- Ler: [https://dcic-world.org/2025-08-27/recursive-data.html](https://dcic-world.org/2025-08-27/recursive-data.html#%28part._.The_.Design_.Recipe%29)
+
+## Recursão na Matemática
+
+[Descrição abstrata:]{.vermelho .italico}
+
+::: {.quadro}
+$\displaystyle \text{factorial}(n) = \begin{cases} 1, & \text{se } n = 0 \\ n \times \text{factorial}(n-1), & \text{se } n > 0 \end{cases}$
+:::
+
+[Execução:]{.vermelho .italico}
+
+::: {.quadro}
+[= 6]{.forte style="float: right;"} ~~1, se 3 = 0~~ &emsp; 3 × factorial(2), se 3 > 0
+
+::: {.quadro}
+[= 2]{.forte style="float: right;"} ~~1, se 2 = 0~~ &emsp; 2 × factorial(1), se 2 > 0
+
+::: {.quadro}
+[= 1]{.forte style="float: right;"} ~~1, se 1 = 0~~ &emsp; 1 × factorial(0), se 1 > 0
+
+::: {.quadro}
+[= 1]{.forte style="float: right;"} 1, se 0 = 0 &emsp; ~~0 × factorial(-1), se 0 > 0~~
+:::
+:::
+:::
+:::
+
+## Recursão em Artes
+
+::: {style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px;"}
+![](images/aula07/triangulo-sierpinski.png){.nostretch fig-alt="Cinco etapas da construção do triângulo de Sierpinski." width=400px}
+
+![](images/aula07/escher-lagartos.jpg){.nostretch fig-alt="Gravura de Escher com lagartos que diminuem em direção ao centro." width=400px}
+
+![](images/aula07/fractal-espirais.jpg){.nostretch fig-alt="Fractal com espirais dentro de espirais." width=400px}
+
+![](images/aula07/escada-espiral-droste.jpg){.nostretch fig-alt="Fotografia de um prédio transformada em uma espiral que se repete dentro dela mesma." width=400px}
+:::
+
+## Recursão na Natureza
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 18px;"}
+![](images/aula07/plantas-l-system.png){.nostretch fig-alt="Oito etapas do crescimento de uma planta em que cada ramo repete a forma da planta inteira." height=300px}
+
+![](images/aula07/planta-florida-l-system.jpg){.nostretch fig-alt="Cinco etapas do crescimento de uma planta com flores." height=300px}
+:::
+
+![](images/aula07/desenvolvimento-celular.jpg){.nostretch fig-align="center" fig-alt="Nove etapas do desenvolvimento de um tecido por divisão de células." height=300px}
+
+## Recursão na Música
+
+:::: {.columns}
+::: {.column width="48%"}
+[Cânones:]{.azul .italico}
+
+![](images/aula07/canone-melodias.png){.nostretch fig-align="center" fig-alt="Esquema de um cânone: a melodia principal é repetida por outras duas que entram mais tarde." width=300px}
+
+![](images/aula07/canone-partitura.png){.nostretch fig-align="center" fig-alt="Partitura de um cânone a três vozes." width=390px}
+:::
+::: {.column width="52%"}
+[Fugas:]{.azul .italico}
+
+![](images/aula07/fuga-bach.jpg){.nostretch fig-align="center" fig-alt="Partitura anotada de uma fuga de Bach, com as repetições do tema marcadas." width=430px}
+:::
+::::
+
+## Recursão na Literatura
+
+::: {style="display: flex; justify-content: center; align-items: center; gap: 100px;"}
+![](images/aula07/inception.jpg){.nostretch fig-alt="Cartaz do filme Inception." height=480px}
+
+![](images/aula07/godel-escher-bach.jpg){.nostretch fig-alt="Capa do livro Gödel, Escher, Bach, de Douglas Hofstadter." height=480px}
+:::
+
+#
+
+::: {style="text-align: center; margin-top: 15vh;"}
+[?]{style="font-size: 5em; color: #d10000; font-weight: 700;"}
+:::

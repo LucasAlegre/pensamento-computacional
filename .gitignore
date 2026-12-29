@@ -31,6 +31,9 @@ notas
 # Slides gerados pelo Quarto (npm run slides); o deploy renderiza no CI
 /public/slides/
 
+# Editor Pyret copiado do pacote pyret-embed (npm run editor-pyret)
+/public/pyret-editor/
+
 # Originais dos slides (PowerPoint/PDF), grandes demais para o repositório
 src/data/slides/pptx/
 
