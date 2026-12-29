@@ -101,7 +101,7 @@
     code span.vs { color: #032f62; } /* VerbatimString */
     code span.wa { color: #ff5555; } /* Warning */
   </style>
-  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-d05cafa4f8466d2d6073fb19373ee902.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-92237a433df837359af741208490ccf5.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -331,7 +331,12 @@
   // sob demanda, então a apresentação continua funcionando offline. Com o editor
   // aberto, "Tela cheia" põe o bloco em tela cheia sem recarregar o editor.
   // Atributos opcionais no bloco: data-height="420" (altura em px), data-autorun="false".
-  const EMBED_URL = "https://cdn.jsdelivr.net/npm/@ironm00n/pyret-embed@0.0.1/dist/pyret.js";
+  // O editor é hospedado junto do site (ver scripts/copia-editor-pyret.mjs). Com o deck
+  // aberto direto do disco (file://), usa a cópia publicada.
+  const EDITOR_URL =
+    location.protocol === "file:"
+      ? "https://lucasalegre.github.io/pensamento-computacional/pyret-editor/"
+      : new URL("../pyret-editor/", location.href).href;
 
   function codigoDo(box) {
     const codigo = [...box.querySelectorAll("pre code")]
@@ -349,9 +354,10 @@
     box.append(editor);
     box.classList.add("aberto");
     try {
-      const { makeEmbedConfig } = await import(EMBED_URL);
+      const { makeEmbedConfig } = await import(`${EDITOR_URL}pyret.js`);
       const embed = await makeEmbedConfig({
         container: editor,
+        src: `${EDITOR_URL}editor.embed.html`,
         state: {
           editorContents: codigoDo(box),
           replContents: "",
